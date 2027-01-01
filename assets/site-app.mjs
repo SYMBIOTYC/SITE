@@ -1,5 +1,5 @@
 import { filterServices } from "./app.mjs";
-import { groupRoadmap, isValidRelease, isValidRoadmapItem, sortReleases } from "./site-data.mjs";
+import { groupRoadmap, isValidProduct, isValidRelease, isValidRoadmapItem, sortReleases } from "./site-data.mjs";
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -80,6 +80,29 @@ function renderReleases(data) {
   renderLatestRelease(valid);
 }
 
+
+function renderProducts(data) {
+  const target = document.querySelector("#product-grid");
+  const count = document.querySelector("#product-total");
+  if (!target) return;
+  const products = Array.isArray(data?.products) ? data.products.filter(isValidProduct) : [];
+  target.replaceChildren();
+  if (count) count.textContent = String(products.length);
+  for (const product of products) {
+    const link = element("a", "product-card");
+    link.href = "./products/" + product.slug + ".html";
+    link.setAttribute("aria-label", "View " + product.name);
+    const meta = element("div", "product-card-meta");
+    meta.append(element("span", "product-category", product.category));
+    const title = element("h3", "", product.name);
+    const description = element("p", "", product.summary);
+    const footer = element("span", "product-open", "Product details →");
+    link.append(meta, title, description, footer);
+    target.append(link);
+  }
+  if (!products.length) setMessage(target, "The product directory is being prepared.");
+}
+
 const ROADMAP_LABELS = {
   IN_PROGRESS: "In progress",
   IN_REVIEW: "In review",
@@ -118,18 +141,22 @@ function renderRoadmap(data) {
 async function loadPublicData() {
   const releaseTarget = document.querySelector("#release-list");
   const roadmapTarget = document.querySelector("#roadmap-board");
+  const productTarget = document.querySelector("#product-grid");
   try {
-    const [releaseResponse, roadmapResponse] = await Promise.all([
+    const [releaseResponse, roadmapResponse, productResponse] = await Promise.all([
       fetch("./data/releases.json", { cache: "no-cache" }),
       fetch("./data/roadmap.json", { cache: "no-cache" }),
+      fetch("./data/products.json", { cache: "no-cache" }),
     ]);
-    if (!releaseResponse.ok || !roadmapResponse.ok) throw new Error("Could not load public company updates.");
-    const [releaseData, roadmapData] = await Promise.all([releaseResponse.json(), roadmapResponse.json()]);
+    if (!releaseResponse.ok || !roadmapResponse.ok || !productResponse.ok) throw new Error("Could not load public company data.");
+    const [releaseData, roadmapData, productData] = await Promise.all([releaseResponse.json(), roadmapResponse.json(), productResponse.json()]);
     renderReleases(releaseData);
     renderRoadmap(roadmapData);
+    renderProducts(productData);
   } catch (error) {
     setMessage(releaseTarget, "Release information is temporarily unavailable.");
     setMessage(roadmapTarget, "Roadmap information is temporarily unavailable.");
+    setMessage(productTarget, "Product information is temporarily unavailable.");
   }
 }
 

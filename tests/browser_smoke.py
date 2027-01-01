@@ -35,7 +35,7 @@ def expect_featured_projects(page):
 
 
 def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
-    """Open every public HTML route and verify the shared design system and local links."""
+    """Open every public HTML route and verify keyboard access, design and local links."""
     base = urlsplit(BASE_URL)
     html_pages = sorted(
         path for path in Path(".").rglob("*.html")
@@ -56,6 +56,22 @@ def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
         assert page.locator("h1").count() >= 1, f"{route} must have a primary heading"
         assert page.locator('link[rel="stylesheet"][href*="company-theme.css"]').count() == 1, (
             f"{route} must load the shared company theme"
+        )
+        page.evaluate("document.activeElement?.blur()")
+        page.keyboard.press("Tab")
+        skip_state = page.evaluate("""() => ({
+            focused: document.activeElement?.classList.contains("skip-link"),
+            top: document.activeElement?.classList.contains("skip-link")
+                ? getComputedStyle(document.activeElement).top : null,
+            outline: document.activeElement?.classList.contains("skip-link")
+                ? getComputedStyle(document.activeElement).outlineStyle : null
+        })""")
+        assert skip_state == {"focused": True, "top": "12px", "outline": "solid"}, (
+            f"{route} must reveal the skip link as the first keyboard stop: {skip_state}"
+        )
+        page.keyboard.press("Enter")
+        assert page.evaluate("document.activeElement?.matches('main[tabindex=\\"-1\\"]')"), (
+            f"{route} skip link must move keyboard focus into main"
         )
         anchor_ids = set(page.locator("[id]").evaluate_all("(nodes) => nodes.map(node => node.id)"))
         anchor_ids.update(page.locator("a[name]").evaluate_all("(nodes) => nodes.map(node => node.name)"))
@@ -283,6 +299,14 @@ def main() -> None:
         language = page.locator("#site-language")
         assert language.count() == 1, "Language selector should be present"
         language.select_option("uk")
+        page.wait_for_function("""() =>
+            document.documentElement.lang === "uk" &&
+            document.querySelector(".skip-link")?.textContent.trim() === "Перейти до основного вмісту" &&
+            document.querySelector("nav[aria-label='Головне меню']")
+        """)
+        assert page.locator(".skip-link").inner_text() == "Перейти до основного вмісту", (
+            "Skip navigation must be translated with the selected locale"
+        )
 
         # Directory: company filter, search empty state and pagination.
         visit(page, "/projects.html")

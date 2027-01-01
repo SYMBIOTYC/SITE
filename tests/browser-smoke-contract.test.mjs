@@ -88,3 +88,18 @@ test("browser smoke suite checks internal anchor targets against loaded page IDs
   assert.ok(browser.includes("Broken internal anchor links"));
   assert.ok(!browser.includes("page.goto(href, wait_until=\"networkidle\")"));
 });
+
+
+test("keyboard skip navigation is exercised on every public HTML route", () => {
+  const browser = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
+  assert.ok(browser.includes("for every public route"));
+  assert.ok(browser.includes("skip_state"));
+  assert.ok(browser.includes("document.activeElement?.matches('main[tabindex="));
+  assert.ok(browser.includes("Перейти до основного вмісту"));
+});
+
+test("the selected locale translates skip navigation and landmark names", () => {
+  const browser = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
+  assert.ok(browser.includes("nav[aria-label='Головне меню']"));
+  assert.ok(browser.includes("Skip navigation must be translated"));
+});

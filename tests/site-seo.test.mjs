@@ -84,9 +84,13 @@ test("robots and XML sitemap cover every public HTML page", () => {
 
 test("homepage exposes valid Schema.org organization metadata", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  const script = html.match(/<script\\s+type=["']application\\/ld\\+json["']>([\\s\\S]*?)<\\/script>/i);
-  assert.ok(script, "homepage must expose JSON-LD structured data");
-  const organization = JSON.parse(script[1]);
+  const openingTag = '<script type="application/ld+json">';
+  const start = html.indexOf(openingTag);
+  assert.notEqual(start, -1, "homepage must expose JSON-LD structured data");
+  const contentStart = start + openingTag.length;
+  const end = html.indexOf("</script>", contentStart);
+  assert.notEqual(end, -1, "JSON-LD script must be closed");
+  const organization = JSON.parse(html.slice(contentStart, end).trim());
   assert.equal(organization["@context"], "https://schema.org");
   assert.equal(organization["@type"], "Organization");
   assert.equal(organization.name, "SYMBIOTYC");

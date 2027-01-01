@@ -559,3 +559,7 @@ main .section h2,main .section h3{color:#f4f4f2!important}
 
 /* Long source references must wrap inside narrow documentation layouts */
 main .ref code{overflow-wrap:anywhere;word-break:break-word}
+
+/* Readable legacy documentation text on the dark site */
+main .crumb a{color:#b8b8b2!important}
+main .steps,main .hero p,main .ref{color:#b8b8b2!important}

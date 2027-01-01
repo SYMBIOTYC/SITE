@@ -101,3 +101,9 @@ test("long source references wrap inside narrow documentation layouts", () => {
   const css = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
   assert.match(css, /main \.ref code\{overflow-wrap:anywhere;word-break:break-word\}/);
 });
+
+test("legacy documentation breadcrumbs and lists maintain dark-theme contrast", () => {
+  const css = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
+  assert.match(css, /main \.crumb a\{color:#b8b8b2!important\}/);
+  assert.match(css, /main \.steps,main \.hero p,main \.ref\{color:#b8b8b2!important\}/);
+});

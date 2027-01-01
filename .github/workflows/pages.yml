@@ -25,6 +25,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Test service search and category filters
+        run: node --test tests/service-filter.test.mjs
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:

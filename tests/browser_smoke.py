@@ -637,6 +637,7 @@ def main() -> None:
         )
         page = context.new_page()
         page.set_default_timeout(12000)
+        page.on("pageerror", lambda error: runtime_errors.append(str(error)))
 
         # Homepage: data, project cards, dark theme and five-column desktop layout.
         visit(page, "/index.html")

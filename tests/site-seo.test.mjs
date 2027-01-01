@@ -80,3 +80,18 @@ test("robots and XML sitemap cover every public HTML page", () => {
     assert.ok(sitemap.includes("<loc>" + origin + pathUrl + "</loc>"), page + " must be listed in sitemap.xml");
   }
 });
+
+
+test("homepage exposes valid Schema.org organization metadata", () => {
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const script = html.match(/<script\\s+type=["']application\\/ld\\+json["']>([\\s\\S]*?)<\\/script>/i);
+  assert.ok(script, "homepage must expose JSON-LD structured data");
+  const organization = JSON.parse(script[1]);
+  assert.equal(organization["@context"], "https://schema.org");
+  assert.equal(organization["@type"], "Organization");
+  assert.equal(organization.name, "SYMBIOTYC");
+  assert.equal(organization.url, origin + "/");
+  assert.equal(organization.logo, origin + "/assets/logo-symbiotyc-black.webp");
+  assert.equal(organization.email, "contact@symbiotyc.net");
+  assert.deepEqual(organization.sameAs, ["https://github.com/SYMBIOTYC"]);
+});

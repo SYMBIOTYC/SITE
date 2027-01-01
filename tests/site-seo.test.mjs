@@ -25,8 +25,10 @@ function attribute(tag, name) {
 }
 
 function findTag(html, tagName, key, value) {
-  return (html.match(new RegExp("<" + tagName + "\\\\b[^>]*>", "gi")) || [])
-    .find((tag) => attribute(tag, key) === value);
+  const tags = tagName === "meta"
+    ? (html.match(/<meta\b[^>]*>/gi) || [])
+    : (html.match(/<link\b[^>]*>/gi) || []);
+  return tags.find((tag) => attribute(tag, key) === value);
 }
 
 test("every public page has unique canonical and share metadata", () => {

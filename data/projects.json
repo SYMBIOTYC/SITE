@@ -1,0 +1,864 @@
+{
+  "schemaVersion": 1,
+  "snapshotDate": "2026-12-31",
+  "source": {
+    "name": "SYMBIOTYC Ecosystem Registry",
+    "url": "https://github.com/SYMBIOTYC/Ecosystem-Registry/blob/main/docs/github-repositories-inventory.md"
+  },
+  "groups": [
+    {
+      "id": "vladleopold",
+      "label": "Associated projects",
+      "subtitle": "Personal-owner inventory",
+      "relationship": "associated",
+      "description": "Projects visible under the personal owner account. Their inclusion here does not imply SYMBIOTYC ownership.",
+      "count": 45
+    },
+    {
+      "id": "SpineAnimator",
+      "label": "SpineAnimator",
+      "subtitle": "Animation products and engineering",
+      "relationship": "product-engineering",
+      "description": "SpineAnimator, SA 2Spine Agent, animation tools, converters, QA and supporting infrastructure.",
+      "count": 24
+    },
+    {
+      "id": "SYMBIOTYC",
+      "label": "SYMBIOTYC",
+      "subtitle": "Company repositories",
+      "relationship": "company",
+      "description": "First-party repositories under the SYMBIOTYC organization.",
+      "count": 11
+    },
+    {
+      "id": "ukraine-devs",
+      "label": "Associated workspace",
+      "subtitle": "Related workspace inventory",
+      "relationship": "associated",
+      "description": "Repositories in a related workspace; ownership is not inferred from repository presence.",
+      "count": 2
+    }
+  ],
+  "projects": [
+    {
+      "id": "vladleopold/casino",
+      "name": "Casino",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/Casino",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/Casino",
+      "description": "SlotCity storefront monorepo: Next.js, Directus admin, events, analytics and deployment adapters.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/puck",
+      "name": "puck",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/puck",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/puck",
+      "description": "React visual drag-and-drop page editor.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/casin-games-server",
+      "name": "casin-games-server",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/casin-games-server",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/casin-games-server",
+      "description": "Casino game and wallet backend; game assets/cache and wallet service.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/spine",
+      "name": "spine",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/spine",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/spine",
+      "description": "Licensed Spine conversion on ephemeral Actions; activation gated by Cloudflare Worker and GitHub OIDC.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/spine-link",
+      "name": "spine-link",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/spine-link",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/spine-link",
+      "description": "Spine project web app/API, conversion, tests and deployment configuration.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/spineoutsource",
+      "name": "SpineOutsource",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/SpineOutsource",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/SpineOutsource",
+      "description": "Spine Outsource platform: website, chat UI, API, backend and AI services.",
+      "visibility": "private"
+    },
+    {
+      "id": "vladleopold/spineversion",
+      "name": "SpineVersion",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/SpineVersion",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/SpineVersion",
+      "description": "FastAPI service converting Spine JSON versions and packaging ZIP; tests and benchmarks.",
+      "visibility": "private"
+    },
+    {
+      "id": "vladleopold/slotspot",
+      "name": "SlotSpot",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/SlotSpot",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/SlotSpot",
+      "description": "Unity iOS game project; Codemagic build configuration.",
+      "visibility": "private"
+    },
+    {
+      "id": "vladleopold/vlads",
+      "name": "vlAds",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/vlAds",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/vlAds",
+      "description": "ZeyWin Ads web panel/client, React + TypeScript + Vite, API and Cloudflare integration.",
+      "visibility": "private"
+    },
+    {
+      "id": "vladleopold/multi-shop",
+      "name": "multi-shop",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/multi-shop",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/multi-shop",
+      "description": "E-commerce web app with frontend, server and deployment configuration.",
+      "visibility": "private"
+    },
+    {
+      "id": "vladleopold/vladleopold",
+      "name": "vladleopold",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/vladleopold",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/vladleopold",
+      "description": "Profile repository; mobile-game release automation notes and Grace Planner directory.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/blackjack",
+      "name": "BlackJack",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/BlackJack",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/BlackJack",
+      "description": "Unity Blackjack project and mobile build configuration.",
+      "visibility": "private"
+    },
+    {
+      "id": "vladleopold/w-u2b2",
+      "name": "w-u2b2",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/w-u2b2",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/w-u2b2",
+      "description": "ZeyWin Unity builder; README and APK.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/plinko",
+      "name": "plinko",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/plinko",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/plinko",
+      "description": "Unity Plinko project.",
+      "visibility": "private"
+    },
+    {
+      "id": "vladleopold/blackjack_ios",
+      "name": "BlackJack_ios",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/BlackJack_ios",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/BlackJack_ios",
+      "description": "Empty repository; no published implementation.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/cyborg",
+      "name": "cyborg",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/cyborg",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/cyborg",
+      "description": "Placeholder repository; purpose not established from contents.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/jack",
+      "name": "jack",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/jack",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/jack",
+      "description": "Unity Blackjack prototype with C# and WebGL build.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/blackjack_sony",
+      "name": "blackjack_sony",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/blackjack_sony",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/blackjack_sony",
+      "description": "Blackjack prototype using Unity 6.2 and C#.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/android-builder-api",
+      "name": "android-builder-api",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/android-builder-api",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/android-builder-api",
+      "description": "Vercel API dispatching Android APK builds to GitHub Actions.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/ci-cd",
+      "name": "ci-cd",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/ci-cd",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/ci-cd",
+      "description": "Empty repository; no workflow/source found on default branch.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/zey-win.github.io",
+      "name": "zey-win.github.io",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/zey-win.github.io",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/zey-win.github.io",
+      "description": "ZeyWin Build System dashboard for Android build management and monitoring.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/aimator.github.io",
+      "name": "aimator.github.io",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/aimator.github.io",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/aimator.github.io",
+      "description": "Web chat using Mistral Codestral through GitHub Models.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/hermes-agent",
+      "name": "hermes-agent",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/hermes-agent",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/hermes-agent",
+      "description": "AI agent codebase: CLI, gateway, tools, providers, MCP, skills and tests.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/codex",
+      "name": "codex",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/codex",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/codex",
+      "description": "Codex CLI source: Rust core, CLI, SDK and documentation.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/codex-openrouter",
+      "name": "codex-openrouter",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/codex-openrouter",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/codex-openrouter",
+      "description": "Codex/VS Code patches for KILO API routing and model catalog UI.",
+      "visibility": "private"
+    },
+    {
+      "id": "vladleopold/2spine_test_probe",
+      "name": "2Spine_test_probe",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/2Spine_test_probe",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/2Spine_test_probe",
+      "description": "Minimal test/probe repository with GitHub Actions configuration.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/2spine",
+      "name": "2Spine",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/2Spine",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/2Spine",
+      "description": "macOS drag-and-drop utility for Spine project, atlas, image and skeleton packaging/conversion.",
+      "visibility": "private"
+    },
+    {
+      "id": "vladleopold/zeywinadssdk-unity",
+      "name": "ZeyWinAdsSDK-Unity",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/ZeyWinAdsSDK-Unity",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/ZeyWinAdsSDK-Unity",
+      "description": "Unity ads SDK: rewarded, interstitial, banner, native and popup ads; AdMob fallback.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/apk2source",
+      "name": "apk2source",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/apk2source",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/apk2source",
+      "description": "APK/AAB unpacking and asset analysis pipeline; Actions automation and web dashboard.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/source_spine",
+      "name": "source_spine",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/source_spine",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/source_spine",
+      "description": "Exported Spine asset catalog: JSON/SKEL, atlas, PNG and metadata.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/game_source",
+      "name": "game_source",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/game_source",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/game_source",
+      "description": "Destination repository for recovered game sources.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/spinefolio",
+      "name": "spinefolio",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/spinefolio",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/spinefolio",
+      "description": "Empty repository; no published content.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/save2spine",
+      "name": "save2spine",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/save2spine",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/save2spine",
+      "description": "Web utility codebase with frontend, backend and API.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/spineskeletondataconverter",
+      "name": "SpineSkeletonDataConverter",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/SpineSkeletonDataConverter",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/SpineSkeletonDataConverter",
+      "description": "C++20 CLI for Spine JSON/binary skeleton conversion, versions 3.5–4.2.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/3spine-core",
+      "name": "3Spine-core",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/3Spine-core",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/3Spine-core",
+      "description": "Private Docker/Linux backend for SKEL-to-JSON and licensed Spine integrations; CI is external.",
+      "visibility": "private"
+    },
+    {
+      "id": "vladleopold/blender_to_spine_2d_mesh_export_addon",
+      "name": "Blender_to_Spine_2D_Mesh_Export_Addon",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/Blender_to_Spine_2D_Mesh_Export_Addon",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/Blender_to_Spine_2D_Mesh_Export_Addon",
+      "description": "Blender add-on exporting 2D meshes, weighted meshes, textures and animation controls to Spine.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/codex-zen-kilo-patch",
+      "name": "codex-zen-kilo-patch",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/codex-zen-kilo-patch",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/codex-zen-kilo-patch",
+      "description": "Local proxy/installer routing Codex to OpenCode Zen and KILO on macOS, Windows and Linux.",
+      "visibility": "private"
+    },
+    {
+      "id": "vladleopold/spine-library",
+      "name": "spine-library",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/spine-library",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/spine-library",
+      "description": "Pointer to legacy private library; current archive is in SpineAnimator/spine-atelier-library.",
+      "visibility": "private"
+    },
+    {
+      "id": "vladleopold/vladleopold.github.io",
+      "name": "vladleopold.github.io",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/vladleopold.github.io",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/vladleopold.github.io",
+      "description": "Personal GitHub Pages host, including the 3Spine frontend.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/3spine",
+      "name": "3Spine",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/3Spine",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/3Spine",
+      "description": "Public frontend and ephemeral CI runner for smoke tests, live-service E2E and ZIP diagnostics.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/symbiotyc-js-runtime",
+      "name": "symbiotyc-js-runtime",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/symbiotyc-js-runtime",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/symbiotyc-js-runtime",
+      "description": "Isolated QuickJS WebAssembly runtime; Ubuntu Actions runs npm tests.",
+      "visibility": "private"
+    },
+    {
+      "id": "vladleopold/sa-psd-runner",
+      "name": "sa-psd-runner",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/sa-psd-runner",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/sa-psd-runner",
+      "description": "Ephemeral Actions runner validating ZIP/SHA-256 and transferring bundles to private SA.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/spine-link-computer",
+      "name": "spine-link-computer",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/spine-link-computer",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/spine-link-computer",
+      "description": "Retired self-hosted Ubuntu runner configuration; do not re-register or launch.",
+      "visibility": "public"
+    },
+    {
+      "id": "vladleopold/book",
+      "name": "book",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/book",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/book",
+      "description": "11 Kyiv publishing website, GitHub Pages, Vercel API, Supabase and Monobank integration.",
+      "visibility": "private"
+    },
+    {
+      "id": "vladleopold/windows-pc-private-assets",
+      "name": "windows-pc-private-assets",
+      "owner": "vladleopold",
+      "fullName": "vladleopold/windows-pc-private-assets",
+      "group": "vladleopold",
+      "url": "https://github.com/vladleopold/windows-pc-private-assets",
+      "description": "Empty private repository; assets not yet published.",
+      "visibility": "unknown"
+    },
+    {
+      "id": "spineanimator/back-cloudflare",
+      "name": "back-cloudflare",
+      "owner": "SpineAnimator",
+      "fullName": "SpineAnimator/back-cloudflare",
+      "group": "SpineAnimator",
+      "url": "https://github.com/SpineAnimator/back-cloudflare",
+      "description": "Cloudflare backend adapter placeholder.",
+      "visibility": "public"
+    },
+    {
+      "id": "spineanimator/back-deno",
+      "name": "back-deno",
+      "owner": "SpineAnimator",
+      "fullName": "SpineAnimator/back-deno",
+      "group": "SpineAnimator",
+      "url": "https://github.com/SpineAnimator/back-deno",
+      "description": "Deno backend adapter placeholder.",
+      "visibility": "public"
+    },
+    {
+      "id": "spineanimator/back-supabase",
+      "name": "back-supabase",
+      "owner": "SpineAnimator",
+      "fullName": "SpineAnimator/back-supabase",
+      "group": "SpineAnimator",
+      "url": "https://github.com/SpineAnimator/back-supabase",
+      "description": "Supabase backend adapter placeholder.",
+      "visibility": "public"
+    },
+    {
+      "id": "spineanimator/back-fly",
+      "name": "back-fly",
+      "owner": "SpineAnimator",
+      "fullName": "SpineAnimator/back-fly",
+      "group": "SpineAnimator",
+      "url": "https://github.com/SpineAnimator/back-fly",
+      "description": "Fly.io backend adapter placeholder.",
+      "visibility": "public"
+    },
+    {
+      "id": "spineanimator/spine-animator-private",
+      "name": "spine-animator-private",
+      "owner": "SpineAnimator",
+      "fullName": "SpineAnimator/spine-animator-private",
+      "group": "SpineAnimator",
+      "url": "https://github.com/SpineAnimator/spine-animator-private",
+      "description": "Private SA source: site/server, jobs, PSD/PSB engine architecture and API contracts.",
+      "visibility": "private"
+    },
+    {
+      "id": "spineanimator/cyborg",
+      "name": "CYBORG",
+      "owner": "SpineAnimator",
+      "fullName": "SpineAnimator/CYBORG",
+      "group": "SpineAnimator",
+      "url": "https://github.com/SpineAnimator/CYBORG",
+      "description": "Empty repository.",
+      "visibility": "private"
+    },
+    {
+      "id": "spineanimator/spine-resize",
+      "name": "Spine-Resize",
+      "owner": "SpineAnimator",
+      "fullName": "SpineAnimator/Spine-Resize",
+      "group": "SpineAnimator",
+      "url": "https://github.com/SpineAnimator/Spine-Resize",
+      "description": "Browser tool for scaling Spine skeletons, attachments and images; local bridge installers.",
+      "visibility": "public"
+    },
+    {
+      "id": "spineanimator/spine-atelier-library",
+      "name": "spine-atelier-library",
+      "owner": "SpineAnimator",
+      "fullName": "SpineAnimator/spine-atelier-library",
+      "group": "SpineAnimator",
+      "url": "https://github.com/SpineAnimator/spine-atelier-library",
+      "description": "Private SA generation archive, registry and project/skeleton history.",
+      "visibility": "private"
+    },
+    {
+      "id": "spineanimator/spine-animation-library",
+      "name": "spine-animation-library",
+      "owner": "SpineAnimator",
+      "fullName": "SpineAnimator/spine-animation-library",
+      "group": "SpineAnimator",
+      "url": "https://github.com/SpineAnimator/spine-animation-library",
+      "description": "Private immutable animation generations and visual verification history.",
+      "visibility": "private"
+    },
+    {
+      "id": "spineanimator/spine-web-source",
+      "name": "spine-web-source",
+      "owner": "SpineAnimator",
+      "fullName": "SpineAnimator/spine-web-source",
+      "group": "SpineAnimator",
+      "url": "https://github.com/SpineAnimator/spine-web-source",
+      "description": "Public website source and PSD/PSB intake; Cloud Photoshop Worker and ephemeral runner architecture.",
+      "visibility": "public"
+    },
+    {
+      "id": "spineanimator/spineanimator.github.io",
+      "name": "SpineAnimator.github.io",
+      "owner": "SpineAnimator",
+      "fullName": "SpineAnimator/SpineAnimator.github.io",
+      "group": "SpineAnimator",
+      "url": "https://github.com/SpineAnimator/SpineAnimator.github.io",
+      "description": "Published Spine Animator website: PSD/PSB intake, Mask Tool, preview and Worker/client integration.",
+      "visibility": "public"
+    },
+    {
+      "id": "spineanimator/sa-public-runner",
+      "name": "sa-public-runner",
+      "owner": "SpineAnimator",
+      "fullName": "SpineAnimator/sa-public-runner",
+      "group": "SpineAnimator",
+      "url": "https://github.com/SpineAnimator/sa-public-runner",
+      "description": "Ephemeral Ubuntu 24.04 Actions workspace: Python 3.12, Node 22, Rust, tests/lint and artifacts.",
+      "visibility": "public"
+    },
+    {
+      "id": "spineanimator/spine-link-project-export",
+      "name": "Spine-Link-project-export",
+      "owner": "SpineAnimator",
+      "fullName": "SpineAnimator/Spine-Link-project-export",
+      "group": "SpineAnimator",
+      "url": "https://github.com/SpineAnimator/Spine-Link-project-export",
+      "description": "Public ephemeral CI endpoint for export/regression tests; allow-listed private source checkout.",
+      "visibility": "public"
+    },
+    {
+      "id": "spineanimator/native-360-editor",
+      "name": "Native-360-Editor",
+      "owner": "SpineAnimator",
+      "fullName": "SpineAnimator/Native-360-Editor",
+      "group": "SpineAnimator",
+      "url": "https://github.com/SpineAnimator/Native-360-Editor",
+      "description": "Public CI wrapper for 360° editor workflow validation; private core remains separate.",
+      "visibility": "public"
+    },
+    {
+      "id": "spineanimator/2spine-visual-audit",
+      "name": "2Spine-visual-audit",
+      "owner": "SpineAnimator",
+      "fullName": "SpineAnimator/2Spine-visual-audit",
+      "group": "SpineAnimator",
+      "url": "https://github.com/SpineAnimator/2Spine-visual-audit",
+      "description": "Public visual-audit orchestration on ephemeral Actions runners.",
+      "visibility": "public"
+    },
+    {
+      "id": "spineanimator/spine-scripts",
+      "name": "spine-scripts",
+      "owner": "SpineAnimator",
+      "fullName": "SpineAnimator/spine-scripts",
+      "group": "SpineAnimator",
+      "url": "https://github.com/SpineAnimator/spine-scripts",
+      "description": "Legacy Photoshop ExtendScript v7.54 archive; marked inactive, not production.",
+      "visibility": "public"
+    },
+    {
+      "id": "spineanimator/sa-psd-tool-runner",
+      "name": "sa-psd-tool-runner",
+      "owner": "SpineAnimator",
+      "fullName": "SpineAnimator/sa-psd-tool-runner",
+      "group": "SpineAnimator",
+      "url": "https://github.com/SpineAnimator/sa-psd-tool-runner",
+      "description": "Reusable ephemeral Ubuntu Actions provider for PSD/PSB and Spine 4.3 validation.",
+      "visibility": "public"
+    },
+    {
+      "id": "spineanimator/sa-wiki",
+      "name": "SA-wiki",
+      "owner": "SpineAnimator",
+      "fullName": "SpineAnimator/SA-wiki",
+      "group": "SpineAnimator",
+      "url": "https://github.com/SpineAnimator/SA-wiki",
+      "description": "Private engineering wiki: architecture, API contracts, runbooks and tests.",
+      "visibility": "private"
+    },
+    {
+      "id": "spineanimator/cloud",
+      "name": "CLOUD",
+      "owner": "SpineAnimator",
+      "fullName": "SpineAnimator/CLOUD",
+      "group": "SpineAnimator",
+      "url": "https://github.com/SpineAnimator/CLOUD",
+      "description": "Public Docusaurus API/agent catalog, OpenAPI and Cloud documentation.",
+      "visibility": "unknown"
+    },
+    {
+      "id": "spineanimator/company-history",
+      "name": "company-history",
+      "owner": "SpineAnimator",
+      "fullName": "SpineAnimator/company-history",
+      "group": "SpineAnimator",
+      "url": "https://github.com/SpineAnimator/company-history",
+      "description": "Multilingual interactive history and directory of SYMBIOTYC group projects.",
+      "visibility": "unknown"
+    },
+    {
+      "id": "spineanimator/sa-marge",
+      "name": "SA-Marge",
+      "owner": "SpineAnimator",
+      "fullName": "SpineAnimator/SA-Marge",
+      "group": "SpineAnimator",
+      "url": "https://github.com/SpineAnimator/SA-Marge",
+      "description": "Web UI merging Spine projects; JSON merge supported, native .spine requires local CLI bridge.",
+      "visibility": "unknown"
+    },
+    {
+      "id": "spineanimator/scripts-psd-2-spine",
+      "name": "scripts-psd-2-spine",
+      "owner": "SpineAnimator",
+      "fullName": "SpineAnimator/scripts-psd-2-spine",
+      "group": "SpineAnimator",
+      "url": "https://github.com/SpineAnimator/scripts-psd-2-spine",
+      "description": "Browser PSD/PSB parser using ag-psd with Planner/Spine ZIP handoff; not a server runner.",
+      "visibility": "unknown"
+    },
+    {
+      "id": "spineanimator/tools-adapter",
+      "name": "tools-adapter",
+      "owner": "SpineAnimator",
+      "fullName": "SpineAnimator/tools-adapter",
+      "group": "SpineAnimator",
+      "url": "https://github.com/SpineAnimator/tools-adapter",
+      "description": "Static adapter registry with capability/compatibility/evidence metadata; Pages validation/deploy.",
+      "visibility": "unknown"
+    },
+    {
+      "id": "spineanimator/sa-adapter",
+      "name": "sa-adapter",
+      "owner": "SpineAnimator",
+      "fullName": "SpineAnimator/sa-adapter",
+      "group": "SpineAnimator",
+      "url": "https://github.com/SpineAnimator/sa-adapter",
+      "description": "SA adapter placeholder.",
+      "visibility": "unknown"
+    },
+    {
+      "id": "symbiotyc/symbiotyc-cloud",
+      "name": "SYMBIOTYC-CLOUD",
+      "owner": "SYMBIOTYC",
+      "fullName": "SYMBIOTYC/SYMBIOTYC-CLOUD",
+      "group": "SYMBIOTYC",
+      "url": "https://github.com/SYMBIOTYC/SYMBIOTYC-CLOUD",
+      "description": "Cloud platform control-plane contracts: identity, policy, worker lifecycle, orchestration and artifacts.",
+      "visibility": "private"
+    },
+    {
+      "id": "symbiotyc/cloud-compute",
+      "name": "CLOUD-COMPUTE",
+      "owner": "SYMBIOTYC",
+      "fullName": "SYMBIOTYC/CLOUD-COMPUTE",
+      "group": "SYMBIOTYC",
+      "url": "https://github.com/SYMBIOTYC/CLOUD-COMPUTE",
+      "description": "Compute federation/scheduling contracts; Ubuntu Actions baseline CI, production workers not established.",
+      "visibility": "public"
+    },
+    {
+      "id": "symbiotyc/cloud-cpu",
+      "name": "CLOUD-CPU",
+      "owner": "SYMBIOTYC",
+      "fullName": "SYMBIOTYC/CLOUD-CPU",
+      "group": "SYMBIOTYC",
+      "url": "https://github.com/SYMBIOTYC/CLOUD-CPU",
+      "description": "CPU worker bootstrap contracts; ephemeral CI only, no confirmed production pool.",
+      "visibility": "public"
+    },
+    {
+      "id": "symbiotyc/cloud-vps",
+      "name": "CLOUD-VPS",
+      "owner": "SYMBIOTYC",
+      "fullName": "SYMBIOTYC/CLOUD-VPS",
+      "group": "SYMBIOTYC",
+      "url": "https://github.com/SYMBIOTYC/CLOUD-VPS",
+      "description": "Persistent VPS/edge host contracts; ephemeral validation, no confirmed production VPS.",
+      "visibility": "public"
+    },
+    {
+      "id": "symbiotyc/worker-registry",
+      "name": "Worker-Registry",
+      "owner": "SYMBIOTYC",
+      "fullName": "SYMBIOTYC/Worker-Registry",
+      "group": "SYMBIOTYC",
+      "url": "https://github.com/SYMBIOTYC/Worker-Registry",
+      "description": "Worker registration, capabilities, health leases and lifecycle; in-memory core/tests, not production service.",
+      "visibility": "public"
+    },
+    {
+      "id": "symbiotyc/ecosystem-registry",
+      "name": "Ecosystem-Registry",
+      "owner": "SYMBIOTYC",
+      "fullName": "SYMBIOTYC/Ecosystem-Registry",
+      "group": "SYMBIOTYC",
+      "url": "https://github.com/SYMBIOTYC/Ecosystem-Registry",
+      "description": "Canonical registry of ecosystem assets, repositories, tools, versions, links and evidence.",
+      "visibility": "public"
+    },
+    {
+      "id": "symbiotyc/symbiotyc-plugins",
+      "name": "SYMBIOTYC-PLUGINS",
+      "owner": "SYMBIOTYC",
+      "fullName": "SYMBIOTYC/SYMBIOTYC-PLUGINS",
+      "group": "SYMBIOTYC",
+      "url": "https://github.com/SYMBIOTYC/SYMBIOTYC-PLUGINS",
+      "description": "Private plugin source/catalog, package snapshots, Workers and integration docs.",
+      "visibility": "private"
+    },
+    {
+      "id": "symbiotyc/plugins",
+      "name": "PLUGINS",
+      "owner": "SYMBIOTYC",
+      "fullName": "SYMBIOTYC/PLUGINS",
+      "group": "SYMBIOTYC",
+      "url": "https://github.com/SYMBIOTYC/PLUGINS",
+      "description": "Plugin/tool/skill contracts and invocation runtime; AMPHETAMIN Cloudflare MCP.",
+      "visibility": "public"
+    },
+    {
+      "id": "symbiotyc/group",
+      "name": "GROUP",
+      "owner": "SYMBIOTYC",
+      "fullName": "SYMBIOTYC/GROUP",
+      "group": "SYMBIOTYC",
+      "url": "https://github.com/SYMBIOTYC/GROUP",
+      "description": "Compute control plane: worker registry, scheduler, capacity, quotas, dispatch and audit; dispatch currently disabled.",
+      "visibility": "public"
+    },
+    {
+      "id": "symbiotyc/windows-pc",
+      "name": "Windows-PC",
+      "owner": "SYMBIOTYC",
+      "fullName": "SYMBIOTYC/Windows-PC",
+      "group": "SYMBIOTYC",
+      "url": "https://github.com/SYMBIOTYC/Windows-PC",
+      "description": "Ephemeral Ubuntu Actions builds/restores Windows 7 + Photoshop CS6 QEMU VM; encrypted QCOW2 stored in Releases.",
+      "visibility": "unknown"
+    },
+    {
+      "id": "symbiotyc/cloud-pc",
+      "name": "CLOUD-PC",
+      "owner": "SYMBIOTYC",
+      "fullName": "SYMBIOTYC/CLOUD-PC",
+      "group": "SYMBIOTYC",
+      "url": "https://github.com/SYMBIOTYC/CLOUD-PC",
+      "description": "Temporary Windows desktop session controller; dispatch/handoff to Windows-PC, Gateway/storage/restore not yet production-ready.",
+      "visibility": "unknown"
+    },
+    {
+      "id": "ukraine-devs/graceplan",
+      "name": "GracePlan",
+      "owner": "ukraine-devs",
+      "fullName": "ukraine-devs/GracePlan",
+      "group": "ukraine-devs",
+      "url": "https://github.com/ukraine-devs/GracePlan",
+      "description": "Grace Planner website with browser UI and desktop Chromium/VNC bridge; Vercel API proxies desktop relay commands.",
+      "visibility": "public"
+    },
+    {
+      "id": "ukraine-devs/wiki",
+      "name": "Wiki",
+      "owner": "ukraine-devs",
+      "fullName": "ukraine-devs/Wiki",
+      "group": "ukraine-devs",
+      "url": "https://github.com/ukraine-devs/Wiki",
+      "description": "Empty repository; no files or runner configuration on the default branch.",
+      "visibility": "public"
+    }
+  ]
+}

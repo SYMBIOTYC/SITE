@@ -27,3 +27,10 @@ test("release center can filter releases to a specific product", () => {
   assert.deepEqual(filterReleases(releases, "spine-link").map((item) => item.id), ["spine-link@1.0.0"]);
   assert.equal(filterReleases(releases).length, 2);
 });
+
+test("the release workflow exposes every catalogued product", () => {
+  const workflow = fs.readFileSync(path.join(root, ".github/workflows/publish-release.yml"), "utf8");
+  for (const product of catalog.products) {
+    assert.match(workflow, new RegExp("^\\s+- " + product.slug + "$", "m"), product.slug + " must be selectable for release");
+  }
+});

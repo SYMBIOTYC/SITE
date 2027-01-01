@@ -1,0 +1,28 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const pages = [
+  "index.html", "projects.html", "releases.html",
+  "products/spine-animator.html", "products/symbiotyc-cloud.html",
+  "documentation/index.html", "documentation/sa-system-map.html",
+  "documentation/sa-architecture.html", "documentation/sa-project-lifecycle.html",
+  "documentation/sa-infrastructure.html", "documentation/sa-integration-status.html"
+];
+
+test("company pages use the shared responsive design system", () => {
+  for (const page of pages) {
+    const html = fs.readFileSync(path.join(root, page), "utf8");
+    const href = page.includes("/") ? "../assets/company-theme.css" : "./assets/company-theme.css";
+    assert.ok(html.includes(href), page + " must load the shared design system");
+  }
+  const base = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
+  const extended = fs.readFileSync(path.join(root, "assets/extended-theme.css"), "utf8");
+  assert.match(base, /extended-theme\.css/);
+  assert.match(base, /prefers-reduced-motion/);
+  assert.match(extended, /portfolio-item/);
+  assert.match(extended, /doc-flow/);
+});

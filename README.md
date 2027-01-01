@@ -8,13 +8,16 @@ SYMBIOTYC develops web applications, AI-powered SaaS products, animation softwar
 
 - `index.html` — company homepage, products, latest release, full release feed and roadmap.
 - `products/<slug>.html` — dedicated page for each catalogued product/project.
+- `projects.html` — searchable inventory of 82 repositories from the 2026-12-31 ecosystem snapshot, with ownership groups and visibility labels.
 - `releases.html` — company release history with per-product filtering.
-- `documentation/` — public interface and workflow guides adapted from the internal SA-Wiki.
+- `documentation/` — product guides plus public summaries of the SA System Map, architecture, project lifecycle, infrastructure and integration status adapted from the private SA-Wiki.
+- `assets/company-theme.css` — shared responsive visual system for a clean, minimal corporate interface.
+- `data/projects.json` — dated project and repository inventory sourced from Ecosystem-Registry.
 - `data/products.json` — company product catalog and interface metadata.
 - `data/releases.json` — published, versioned product releases.
 - `data/roadmap.json` — public roadmap workflow states.
 
-The public pages use native HTML, CSS and JavaScript modules. They do not copy private SA source code, user project files, license material or secrets from the engineering wiki.
+The public pages use native HTML, CSS and JavaScript modules, with no frontend framework or third-party runtime dependency. The associated-project group is shown separately and is not represented as company-owned. The public pages do not copy private SA source code, user project files, license material or secrets from the engineering wiki.
 
 ## Local preview
 
@@ -35,6 +38,10 @@ Then open `http://localhost:8080`. No package installation or build step is requ
 5. The same authenticated workflow deploys the updated GitHub Pages artifact. The new release appears in the company feed and the selected product's release history after deployment.
 
 The static website never stores a GitHub token. The protected workflow requires authenticated GitHub repository write access. A fully website-native OAuth publishing form requires a separately deployed authenticated backend; the current static site does not pretend to provide one.
+
+## Project inventory
+
+The directory is based on the dated 2026-12-31 snapshot in [SYMBIOTYC/Ecosystem-Registry](https://github.com/SYMBIOTYC/Ecosystem-Registry/blob/main/docs/github-repositories-inventory.md). It includes 11 SYMBIOTYC repositories, 24 SpineAnimator repositories, 45 personal-owner repositories and 2 related-workspace repositories. Personal and related-workspace entries are separated and are not treated as proof of company ownership. Repository existence and GitHub visibility are not proof that a product is deployed or production-ready.
 
 ## Updating the roadmap
 

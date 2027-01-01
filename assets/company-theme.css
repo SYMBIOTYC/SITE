@@ -519,3 +519,7 @@ main .section-intro{color:#aaa9a4!important}
 .doc-flow-step b{color:#f4f4f2!important}
 .doc-flow-step span{color:#b8b8b2!important}
 .doc-flow-arrow{color:#92928c!important}
+
+
+/* Keep legacy product section headings readable over dark surfaces */
+main .section h2,main .section h3{color:#f4f4f2!important}

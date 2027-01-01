@@ -82,3 +82,9 @@ test("legacy product and documentation components receive dark surfaces", () => 
   assert.ok(css.includes(".doc-flow-step{"));
   assert.ok(css.includes("main h1,main h2,main h3,main h4{color:#f4f4f2!important}"));
 });
+
+
+test("legacy product section headings maintain high contrast", () => {
+  const css = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
+  assert.ok(css.includes("main .section h2,main .section h3{color:#f4f4f2!important}"));
+});

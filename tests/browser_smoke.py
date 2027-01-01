@@ -63,6 +63,14 @@ def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
             f"{route} must render on the black company background, got {colors['background']}"
         )
 
+        section_headings = page.locator("main .section h2, main .section h3")
+        for color in section_headings.evaluate_all(
+            "(nodes) => nodes.map(node => getComputedStyle(node).color)"
+        ):
+            assert color in ("rgb(244, 244, 242)", "rgb(245, 245, 243)", "rgb(247, 247, 245)"), (
+                f"{route} has a low-contrast section heading: {color}"
+            )
+
         for selector in (".tabs", ".tabsbar", ".interface", ".doc-flow-step"):
             surfaces = page.locator(selector)
             if surfaces.count():

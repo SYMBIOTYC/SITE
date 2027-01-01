@@ -18,16 +18,16 @@ function htmlFiles(directory = root, relative = "") {
 }
 
 function attribute(tag, name) {
-  return tag.match(new RegExp("\\b" + name + "\\s*=\\s*[\"']([^\"']*)[\"']", "i"))?.[1] || "";
+  return tag.match(new RegExp("\\b" + name + "\\s*=\\s*[\\"']([^\\"']*)[\\"']", "i"))?.[1] || "";
 }
 
 function findMeta(html, key, value) {
-  return (html.match(/<meta\\b[^>]*>/gi) || [])
+  return (html.match(/<meta\b[^>]*>/gi) || [])
     .find((tag) => attribute(tag, key) === value);
 }
 
 function findLink(html, key, value) {
-  return (html.match(/<link\\b[^>]*>/gi) || [])
+  return (html.match(/<link\b[^>]*>/gi) || [])
     .find((tag) => attribute(tag, key) === value);
 }
 
@@ -37,7 +37,7 @@ test("every public page has unique canonical and share metadata", () => {
   assert.ok(pages.length >= 25, "audit should cover the complete public site");
   for (const page of pages) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
-    const title = html.match(/<title>\\s*([^<]+?)\\s*<\\/title>/i)?.[1]?.trim();
+    const title = html.match(/<title>\s*([^<]+?)\s*<\/title>/i)?.[1]?.trim();
     const description = attribute(findMeta(html, "name", "description") || "", "content");
     const canonical = attribute(findLink(html, "rel", "canonical") || "", "href");
     const ogTitle = attribute(findMeta(html, "property", "og:title") || "", "content");

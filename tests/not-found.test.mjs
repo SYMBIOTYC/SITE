@@ -12,7 +12,7 @@ test("custom 404 page is branded, noindex and points to useful destinations", ()
   assert.match(html, /<title>[^<]*404[^<]*SYMBIOTYC[^<]*<\/title>/i);
   assert.match(html, /<meta\s+name=["']robots["']\s+content=["']noindex,follow["']/i);
   assert.match(html, /assets\/company-theme\.css/);
-  assert.match(html, /class=["']not-found-page["']/);
+  assert.match(html, /class=["'][^"']*not-found-page[^"']*["']/);
   assert.match(html, /<h1[^>]*>That page isn.t here\.<\/h1>/i);
   assert.match(html, /href=["']\.\/index\.html["']/);
   assert.match(html, /href=["']\.\/projects\.html["']/);

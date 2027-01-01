@@ -125,3 +125,10 @@ test("legacy documentation paragraphs and lists use accessible dark-theme text",
   const css = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
   assert.match(css, /main p,main li,main td,main \.doc-list,main \.doc-steps,main \.lifecycle-index\{\s*color:#b8b8b2!important;/);
 });
+
+
+test("wide documentation tables scroll inside their wrapper on narrow screens", () => {
+  const css = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
+  assert.match(css, /main \.doc-table-wrap\{[\s\S]*?overflow-x:auto/);
+  assert.match(css, /main \.doc-table\{min-width:640px\}/);
+});

@@ -95,3 +95,16 @@ test("project directory reserves its first page before asynchronous data arrives
   assert.match(css, /\.portfolio-grid \.project-card-preview\{[^}]*height:185px/);
   assert.match(css, /\.project-card-skeleton/);
 });
+
+test("project directory reserves its first page before asynchronous data arrives", () => {
+  const html = fs.readFileSync(path.join(root, "projects.html"), "utf8");
+  const page = fs.readFileSync(path.join(root, "assets/projects-page.mjs"), "utf8");
+  const css = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
+  assert.match(html, /id="portfolio-results"[^>]*aria-busy="true"/);
+  assert.match(html, /class="portfolio-group portfolio-loading-group"/);
+  assert.equal((html.match(/class="project-card project-card-skeleton"/g) || []).length, 10,
+    "the loading grid should reserve all ten first-page cards");
+  assert.match(page, /root\.setAttribute\(["']aria-busy["'],\s*["']false["']\)/);
+  assert.match(css, /\.portfolio-grid \.project-card-preview\{[\s\S]*?height:185px/);
+  assert.match(css, /\.project-card-skeleton/);
+});

@@ -78,6 +78,7 @@ async function start() {
       const start = (page - 1) * PAGE_SIZE;
       const visible = results.slice(start, start + PAGE_SIZE);
       root.replaceChildren();
+      root.setAttribute("aria-busy", "false");
 
       for (const groupId of GROUP_ORDER) {
         const entries = visible.filter((project) => project.group === groupId);
@@ -123,6 +124,7 @@ async function start() {
     render();
   } catch {
     root.replaceChildren();
+    root.setAttribute("aria-busy", "false");
     if (empty) {
       empty.hidden = false;
       empty.textContent = "The project inventory is temporarily unavailable.";

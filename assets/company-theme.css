@@ -677,3 +677,75 @@ main .doc-table{min-width:640px}
   }
   body.mobile-nav-open header .nav a:last-child{border-bottom:0}
 }
+
+/* Reserve the final card geometry before the portfolio JSON arrives */
+.portfolio-grid .project-card-preview{
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  height:185px;
+  min-height:185px;
+}
+.portfolio-grid .project-card-owner{
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+  min-height:22px;
+  max-height:22px;
+}
+.portfolio-grid .project-card-category{
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+.portfolio-grid .project-card-title{
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+  min-height:34px;
+  max-height:34px;
+}
+.portfolio-grid .project-card-summary{
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:3;
+  overflow:hidden;
+  min-height:43.5px;
+  max-height:43.5px;
+}
+.portfolio-grid .project-card-more{margin-top:auto}
+.portfolio-loading-group .portfolio-group-heading{min-height:20px}
+.portfolio-skeleton-heading{
+  width:175px;
+  height:18px;
+  margin:0;
+  border-radius:5px;
+  background:#20201e;
+}
+.portfolio-skeleton-count{
+  width:18px;
+  height:11px;
+  border-radius:5px;
+  background:#1b1b1a;
+}
+.project-card-skeleton{min-width:0;overflow:hidden}
+.project-card-skeleton .portfolio-skeleton-art{
+  background:linear-gradient(125deg,#131313,#222220 48%,#151515);
+}
+.project-card-skeleton .project-card-preview{gap:0}
+.portfolio-skeleton-line{
+  display:block;
+  height:9px;
+  border-radius:5px;
+  background:#262624;
+}
+.portfolio-skeleton-owner{width:65%;margin-bottom:10px}
+.portfolio-skeleton-category{width:48%;height:8px;margin-bottom:9px}
+.portfolio-skeleton-title{width:76%;height:18px;margin-bottom:10px}
+.portfolio-skeleton-summary{width:96%;height:35px}
+.portfolio-skeleton-more{width:32%;height:8px;margin-top:auto}
+@media(prefers-reduced-motion:reduce){
+  .project-card-skeleton *{animation:none!important;transition:none!important}
+}

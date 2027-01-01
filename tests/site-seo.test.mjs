@@ -18,9 +18,8 @@ function htmlFiles(directory = root, relative = "") {
 }
 
 function attribute(tag, name) {
-  const safeName = name.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\$&");
-  const doubleQuoted = tag.match(new RegExp(`${safeName}\\\\s*=\\\\s*"([^"]*)"`, "i"));
-  const singleQuoted = tag.match(new RegExp(`${safeName}\\\\s*=\\\\s*'([^']*)'`, "i"));
+  const doubleQuoted = tag.match(new RegExp(\`${name}\\s*=\\s*"([^"]*)"\`, "i"));
+  const singleQuoted = tag.match(new RegExp(\`${name}\\s*=\\s*'([^']*)'\`, "i"));
   return doubleQuoted?.[1] ?? singleQuoted?.[1] ?? "";
 }
 

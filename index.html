@@ -1,46 +1,40 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090d18">
-  <meta name="description" content="SYMBIOTYC — engineering, automation and cloud infrastructure.">
-  <title>SYMBIOTYC — Engineering the connected future</title>
-  <style>
-    :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#090d18;color:#eef2ff}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 72% 8%,#1a2b51 0,transparent 42%),#090d18}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 48px));margin:auto}
-    header{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff14}
-    .brand{font-size:18px;font-weight:800;letter-spacing:.16em}.brand span{color:#7c9cff}
-    .status{font-size:12px;color:#a8b6d8;border:1px solid #ffffff20;border-radius:99px;padding:9px 13px}
-    main{padding:112px 0 90px}.eyebrow{color:#8da9ff;font-size:12px;letter-spacing:.22em;font-weight:700}
-    h1{font-size:clamp(48px,8vw,88px);line-height:.98;letter-spacing:-.065em;max-width:850px;margin:24px 0}
-    h1 em{font-style:normal;color:#8da9ff}.lead{font-size:clamp(17px,2vw,21px);line-height:1.65;color:#aebbd5;max-width:650px}
-    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}.button{padding:14px 19px;border-radius:10px;font-weight:650;font-size:14px;border:1px solid #ffffff24}
-    .primary{background:#7595ff;color:#081022;border-color:#7595ff}.secondary{color:#e5eaff}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:88px}
-    .tile{padding:24px;border:1px solid #ffffff17;border-radius:16px;background:#111a2b99;min-height:170px}
-    .tile small{color:#8da9ff;letter-spacing:.12em;font-weight:700}.tile h2{font-size:19px;margin:18px 0 8px}.tile p{color:#aab7d0;line-height:1.55;font-size:14px;margin:0}
-    footer{border-top:1px solid #ffffff14;padding:24px 0;color:#8190ad;font-size:12px}
-    @media(max-width:700px){main{padding:82px 0 60px}.grid{grid-template-columns:1fr;margin-top:60px}.tile{min-height:auto}.status{display:none}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="SYMBIOTYC Cloud — cloud compute, developer infrastructure, automation and platform services.">
+<title>SYMBIOTYC Cloud — Cloud infrastructure for builders</title>
+<style>
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#172334;background:#fff;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}.container{width:min(1240px,calc(100% - 48px));margin:auto}
+.top{height:34px;background:#f5f7fa;border-bottom:1px solid #e8edf3;font-size:12px;color:#566477}.top .container{height:100%;display:flex;justify-content:space-between;align-items:center;gap:18px}
+nav{height:76px;border-bottom:1px solid #e8edf3;background:#fff;display:flex;align-items:center;position:sticky;top:0;z-index:10}.navrow{display:flex;align-items:center;justify-content:space-between;gap:24px}.logo{font-size:22px;font-weight:850;letter-spacing:-1.1px;color:#14243a;white-space:nowrap}.logo b{color:#ed6b27}.links{display:flex;align-items:center;gap:27px;font-size:14px;color:#35445a}.links a:hover{color:#e76625}.navactions{display:flex;align-items:center;gap:16px;font-size:13px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:3px;font-size:14px;font-weight:650;border:1px solid #e66b2d;cursor:pointer}.btn.orange{background:#ed702f;color:#fff}.btn.white{background:#fff;color:#e66b2d}.hero{background:linear-gradient(110deg,#071a35 0%,#102e56 58%,#174879 100%);color:white;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:600px;height:600px;border:1px solid #ffffff1c;border-radius:50%;right:-40px;top:-270px;box-shadow:0 0 0 65px #ffffff08,0 0 0 130px #ffffff06}.hero .container{position:relative;z-index:1;min-height:440px;display:flex;align-items:center}.hero-copy{max-width:690px;padding:65px 0}.kicker{font-size:13px;color:#ffb17e;font-weight:700;letter-spacing:1.8px;text-transform:uppercase}.hero h1{font-size:clamp(38px,5.2vw,62px);line-height:1.08;letter-spacing:-1.8px;margin:18px 0}.hero p{font-size:18px;line-height:1.65;color:#d5e2f1;max-width:630px}.hero .btn{margin:15px 10px 0 0}.hero .btn.white{border-color:#fff}.quick{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #e6ebf1;background:white;box-shadow:0 8px 30px #122b4810;position:relative;margin-top:-1px}.quick a{padding:22px 24px;border-right:1px solid #e8edf3}.quick a:last-child{border:0}.quick strong{display:block;font-size:15px;margin-bottom:7px}.quick span{font-size:12px;color:#758196;line-height:1.5}.section{padding:68px 0}.sectionhead{text-align:center;margin-bottom:35px}.sectionhead h2{font-size:31px;letter-spacing:-.7px;margin:0 0 10px}.sectionhead p{color:#68778b;margin:0;font-size:15px}.catalog{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.product{border:1px solid #e5eaf0;padding:23px 21px;min-height:190px;transition:.18s;background:#fff}.product:hover{border-color:#ed8c5c;box-shadow:0 8px 24px #1d35500d;transform:translateY(-2px)}.ico{width:38px;height:38px;display:grid;place-items:center;background:#fff3ec;color:#e66b2d;font-size:18px;border-radius:5px;font-weight:800}.product h3{font-size:16px;margin:17px 0 8px}.product p{font-size:13px;line-height:1.55;color:#718095;margin:0}.product .more{display:inline-block;color:#e66b2d;font-size:12px;margin-top:14px;font-weight:650}
+.band{background:#f5f7fa;padding:62px 0}.bandgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.feature{background:white;border:1px solid #e6ebf1;padding:30px}.feature h3{font-size:20px;margin:0 0 10px}.feature p{color:#6c7a8d;font-size:14px;line-height:1.6}.feature a{font-size:13px;color:#e66b2d;font-weight:650}
+.cta{background:#102b4d;color:#fff;padding:48px 0}.ctarow{display:flex;align-items:center;justify-content:space-between;gap:25px}.cta h2{margin:0 0 8px;font-size:26px}.cta p{margin:0;color:#c7d4e3;font-size:14px}
+footer{background:#08182b;color:#a8b8ca;padding:42px 0 25px;font-size:12px}.footgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}.footbrand{font-size:20px;font-weight:850;color:white;margin-bottom:12px}.footgrid h4{font-size:13px;color:#fff;margin:0 0 14px}.footgrid a{display:block;margin:9px 0;color:#a8b8ca}.copyright{border-top:1px solid #ffffff1c;margin-top:30px;padding-top:20px}
+@media(max-width:900px){.links{display:none}.catalog{grid-template-columns:repeat(2,1fr)}.quick{grid-template-columns:repeat(2,1fr)}.quick a:nth-child(2){border-right:0}.quick a:nth-child(-n+2){border-bottom:1px solid #e8edf3}.footgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.container{width:min(100% - 32px,1240px)}.top .container span:last-child{display:none}.navactions>a:first-child{display:none}.hero .container{min-height:390px}.hero p{font-size:16px}.quick{grid-template-columns:1fr 1fr}.quick a{padding:17px 13px}.catalog{grid-template-columns:1fr}.section{padding:48px 0}.bandgrid{grid-template-columns:1fr}.ctarow{align-items:flex-start;flex-direction:column}.footgrid{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header><a class="brand" href="/">SYMBIOT<span>YC</span></a><div class="status">Independent technology platform</div></header>
-    <main>
-      <div class="eyebrow">SYSTEMS · SOFTWARE · INFRASTRUCTURE</div>
-      <h1>Engineering the <em>connected</em> future.</h1>
-      <p class="lead">SYMBIOTYC builds software, automation and cloud infrastructure that connect tools, teams and ideas into dependable systems.</p>
-      <div class="actions"><a class="button primary" href="https://github.com/SYMBIOTYC">Explore GitHub</a><a class="button secondary" href="mailto:contact@symbiotyc.net">Contact</a></div>
-      <section class="grid" aria-label="Platform areas">
-        <article class="tile"><small>01 / ENGINEERING</small><h2>Software systems</h2><p>Tools and services designed to make complex workflows simpler and more reliable.</p></article>
-        <article class="tile"><small>02 / AUTOMATION</small><h2>Connected workflows</h2><p>Automation and agent-driven processes that reduce repetitive operational work.</p></article>
-        <article class="tile"><small>03 / CLOUD</small><h2>Cloud infrastructure</h2><p>Scalable compute, runners and platform services for modern development.</p></article>
-      </section>
-    </main>
-    <footer>© <span id="year">2027</span> SYMBIOTYC. All rights reserved.</footer>
-  </div>
-  <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
-</body>
-</html>
+<div class="top"><div class="container"><span>SYMBIOTYC CLOUD PLATFORM</span><span>Documentation　 Support　 Contact　 EN</span></div></div>
+<nav><div class="container navrow"><a class="logo" href="/">SYMBIOT<span>YC</span> <b>Cloud</b></a><div class="links"><a href="#products">Products</a><a href="#solutions">Solutions</a><a href="#developers">Developers</a><a href="#pricing">Pricing</a><a href="https://github.com/SYMBIOTYC">Resources</a></div><div class="navactions"><a href="#console">Log in</a><a class="btn orange" href="#console">Get started</a></div></div></nav>
+<section class="hero"><div class="container"><div class="hero-copy"><div class="kicker">Cloud infrastructure · built for developers</div><h1>Build without limits.<br>Scale with SYMBIOTYC Cloud.</h1><p>Compute, automation and developer infrastructure in one connected platform. Launch workloads, run browser automation and build reliable cloud services.</p><a class="btn orange" href="#products">Explore cloud products</a><a class="btn white" href="#solutions">Explore solutions</a></div></div></section>
+<div class="container"><div class="quick"><a href="#products"><strong>Cloud Compute</strong><span>Flexible compute resources and runners</span></a><a href="#products"><strong>Cloud Automation</strong><span>Automate workflows and browser tasks</span></a><a href="#developers"><strong>Developer Center</strong><span>Documentation, APIs and integrations</span></a><a href="#console"><strong>Cloud Console</strong><span>Manage your cloud resources</span></a></div></div>
+<section class="section" id="products"><div class="container"><div class="sectionhead"><h2>Explore our cloud products</h2><p>Infrastructure and platform services for every stage of your workflow.</p></div><div class="catalog">
+<a class="product" href="https://github.com/SYMBIOTYC/CLOUD-COMPUTE"><div class="ico">▦</div><h3>Cloud Compute</h3><p>On-demand compute capacity for applications, jobs and services.</p><span class="more">Explore product →</span></a>
+<a class="product" href="https://github.com/SYMBIOTYC/Windows-PC"><div class="ico">▣</div><h3>Cloud Desktop</h3><p>Remote desktop environments and managed Windows workloads.</p><span class="more">Explore product →</span></a>
+<a class="product" href="https://github.com/SYMBIOTYC/ci-cd"><div class="ico">⌘</div><h3>Cloud Runners</h3><p>Ubuntu-based CI runners and browser-ready automation workers.</p><span class="more">Explore product →</span></a>
+<a class="product" href="https://github.com/SYMBIOTYC/CLOUD-CPU"><div class="ico">◈</div><h3>Cloud CPU</h3><p>Compute resources for development and processing workloads.</p><span class="more">Explore product →</span></a>
+<a class="product" href="https://github.com/SYMBIOTYC/CLOUD-VPS"><div class="ico">▤</div><h3>Cloud VPS</h3><p>Virtual server infrastructure and deployment building blocks.</p><span class="more">Explore product →</span></a>
+<a class="product" href="https://github.com/SYMBIOTYC/Worker-Registry"><div class="ico">⟲</div><h3>Worker Registry</h3><p>Discover and coordinate available cloud workers.</p><span class="more">Explore product →</span></a>
+<a class="product" href="https://github.com/SYMBIOTYC/SYMBIOTYC-PLUGINS"><div class="ico">⊞</div><h3>Platform Integrations</h3><p>Connect services and extend platform capabilities.</p><span class="more">Explore product →</span></a>
+<a class="product" href="https://github.com/SYMBIOTYC"><div class="ico">＋</div><h3>More services</h3><p>Explore the SYMBIOTYC ecosystem and active projects.</p><span class="more">View all projects →</span></a>
+</div></div></section>
+<section class="band" id="solutions"><div class="container"><div class="sectionhead"><h2>Solutions for modern workloads</h2><p>Connect infrastructure, automation and delivery in one platform.</p></div><div class="bandgrid"><article class="feature"><h3>CI/CD and browser automation</h3><p>Run development pipelines and browser-based tasks on managed Linux runner infrastructure.</p><a href="https://github.com/SYMBIOTYC/ci-cd">Discover runner infrastructure →</a></article><article class="feature"><h3>Remote compute environments</h3><p>Build workflows around virtual machines, desktop sessions and remote compute resources.</p><a href="https://github.com/SYMBIOTYC/CLOUD">Explore cloud platform →</a></article></div></div></section>
+<section class="section" id="developers"><div class="container"><div class="sectionhead"><h2>Built for developers</h2><p>Start with open repositories and platform documentation.</p></div><div class="bandgrid"><article class="feature"><h3>Developer resources</h3><p>Explore source repositories, integration examples and infrastructure components.</p><a href="https://github.com/SYMBIOTYC">Open GitHub organization →</a></article><article class="feature"><h3>Platform documentation</h3><p>Review architecture, service capabilities and deployment guides.</p><a href="https://github.com/SYMBIOTYC">Browse project documentation →</a></article></div></div></section>
+<section class="cta" id="console"><div class="container ctarow"><div><h2>Your cloud platform starts here.</h2><p>Explore the SYMBIOTYC ecosystem and follow platform development.</p></div><a class="btn orange" href="https://github.com/SYMBIOTYC">Open SYMBIOTYC GitHub</a></div></section>
+<footer id="pricing"><div class="container"><div class="footgrid"><div><div class="footbrand">SYMBIOTYC Cloud</div><p>Connected cloud infrastructure for developers and teams.</p></div><div><h4>Products</h4><a href="#products">Cloud Compute</a><a href="#products">Cloud Runners</a><a href="#products">Cloud Desktop</a></div><div><h4>Resources</h4><a href="#developers">Developer Center</a><a href="https://github.com/SYMBIOTYC">GitHub</a><a href="#solutions">Solutions</a></div><div><h4>Company</h4><a href="mailto:contact@symbiotyc.net">Contact</a><a href="https://github.com/SYMBIOTYC">About SYMBIOTYC</a></div></div><div class="copyright">© <span id="year">2027</span> SYMBIOTYC. All rights reserved.</div></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+</body></html>

@@ -63,3 +63,15 @@ The repository vendors two task-relevant skills from [anthropics/skills](https:/
 
 The original per-skill `LICENSE.txt` files are retained beside each skill. These are agent instructions, not website runtime dependencies. Anthropic's other skills are not copied wholesale: document-generation and Anthropic-brand skills are not relevant to this static company website.
 
+## Agent skills
+
+Curated Anthropic Agent Skills are included under `.claude/skills/`, sourced from [anthropics/skills](https://github.com/anthropics/skills), revision `719bc4d770751e89b8937629f83a2f87bcdef070`:
+
+- `frontend-design` — visual direction, typography, layout and critique.
+- `webapp-testing` — browser verification with Playwright.
+- `algorithmic-art` — original generative artwork.
+- `brand-guidelines` — consistent brand application.
+- `theme-factory` — reusable theme tokens.
+- `web-artifacts-builder` — complete web artifact workflows.
+
+See `AGENTS.md` for repository-specific usage and constraints. Each skill directory includes its license notice.

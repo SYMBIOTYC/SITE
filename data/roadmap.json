@@ -2,31 +2,43 @@
   "schemaVersion": 1,
   "items": [
     {
-      "id": "company-website",
+      "id": "company-site",
       "area": "Company platform",
-      "title": "Company website and product hub",
-      "description": "Present the SYMBIOTYC company, product portfolio, public releases and roadmap in one place.",
-      "status": "IN_PROGRESS"
+      "productSlug": null,
+      "title": "SYMBIOTYC company website and portfolio",
+      "description": "Company homepage, product directory, project detail pages and public documentation are published.",
+      "status": "RELEASED"
+    },
+    {
+      "id": "product-documentation",
+      "area": "Product portfolio",
+      "productSlug": null,
+      "title": "Product pages and SA-Wiki documentation",
+      "description": "11 project pages and a public documentation center adapted from SA-Wiki are published.",
+      "status": "RELEASED"
     },
     {
       "id": "release-center",
       "area": "Release operations",
-      "title": "Public release center",
-      "description": "Publish versioned announcements and change notes through the authenticated company release workflow.",
-      "status": "IN_PROGRESS"
+      "productSlug": null,
+      "title": "Product-aware release center and publisher",
+      "description": "Per-product release feed and validated GitHub Actions publisher are wired. A fully website-native OAuth publishing console still requires an authenticated backend.",
+      "status": "IN_REVIEW"
     },
     {
-      "id": "ai-saas-pages",
-      "area": "Product portfolio",
-      "title": "AI and SaaS product pages",
-      "description": "Add dedicated product pages with capabilities, documentation and release history.",
-      "status": "PLANNED"
+      "id": "cloud-session-platform",
+      "area": "Cloud platform",
+      "productSlug": "symbiotyc-cloud",
+      "title": "Authenticated customer cloud sessions",
+      "description": "Complete broker deployment, protected remote viewer, tenant authorization and end-to-end session lifecycle before treating remote desktop as customer-ready.",
+      "status": "IN_PROGRESS"
     },
     {
       "id": "customer-workspace",
       "area": "Customer experience",
+      "productSlug": null,
       "title": "Customer self-service workspace",
-      "description": "Explore a unified customer area for product access, subscriptions and usage.",
+      "description": "A unified customer area for product access, subscriptions, usage and account management.",
       "status": "PLANNED"
     }
   ]

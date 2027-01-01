@@ -141,7 +141,12 @@ export function applyTranslations(root = globalThis.document?.body) {
 
 function bindLanguageSelector(select) {
   if (select.dataset.localeHandlerBound === "true") return;
-  bindLanguageSelector(select);
+  select.addEventListener("change", () => {
+    activeLocale = resolveLocale(select.value);
+    rememberLocale(activeLocale);
+    setLocaleInUrl(activeLocale);
+    applyTranslations(document.body);
+  });
   select.dataset.localeHandlerBound = "true";
 }
 
@@ -171,12 +176,7 @@ function mountLanguageSelector() {
     select.append(option);
   }
   select.value = activeLocale;
-  select.addEventListener("change", () => {
-    activeLocale = resolveLocale(select.value);
-    rememberLocale(activeLocale);
-    setLocaleInUrl(activeLocale);
-    applyTranslations(document.body);
-  });
+  bindLanguageSelector(select);
   label.append(sr, select);
   const spacer = header.querySelector(".spacer");
   if (spacer) spacer.after(label);

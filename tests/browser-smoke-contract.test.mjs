@@ -50,9 +50,10 @@ test("browser smoke suite audits every public page and checks internal HTML link
   assert.ok(script.includes("Broken internal HTML links"));
   assert.ok(script.includes("documentation/sa-system-map.html"));
   assert.ok(script.includes("products/symbiotyc-cloud.html"));
-});;
+});
 
 test("404 browser locale checks wait for asynchronous dictionary application", () => {
+  const script = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
   assert.match(script, /document\.documentElement\.lang === 'uk'/);
   assert.match(script, /document\.documentElement\.lang === 'en'/);
   assert.match(script, /document\.documentElement\.lang === 'ru'/);

@@ -96,3 +96,8 @@ test("tablet headers preserve every navigation link without horizontal overflow"
   assert.match(css, /header \.nav\{gap:12px!important;min-width:0\}/);
   assert.match(css, /header \.github,header \.github-link,header \.org\{display:none!important\}/);
 });
+
+test("long source references wrap inside narrow documentation layouts", () => {
+  const css = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
+  assert.match(css, /main \.ref code\{overflow-wrap:anywhere;word-break:break-word\}/);
+});

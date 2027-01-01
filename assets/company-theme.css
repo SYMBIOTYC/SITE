@@ -556,3 +556,6 @@ main .section h2,main .section h3{color:#f4f4f2!important}
   header .github,header .github-link,header .org{display:none!important}
   header .language-control{margin-left:0!important}
 }
+
+/* Long source references must wrap inside narrow documentation layouts */
+main .ref code{overflow-wrap:anywhere;word-break:break-word}

@@ -16,6 +16,13 @@ test("creates a normalized release record", () => {
   assert.equal(record.publishedAt, "2027-01-01T10:00:00.000Z");
 });
 
+test("uses canonical product metadata and rejects unknown catalog slugs", () => {
+  const products = [{ slug: "symbiotyc-cloud", name: "SYMBIOTYC Cloud" }];
+  const record = createReleaseRecord({ ...validInput, product: "Untrusted display name" }, [], "2027-01-01T10:00:00.000Z", products);
+  assert.equal(record.product, "SYMBIOTYC Cloud");
+  assert.throws(() => createReleaseRecord({ ...validInput, productSlug: "unknown-project" }, [], undefined, products), /Unknown product slug/);
+});
+
 test("rejects duplicate product versions", () => {
   const existing = [{ id: "symbiotyc-cloud@1.2.0" }];
   assert.throws(() => createReleaseRecord(validInput, existing), /already exists/);

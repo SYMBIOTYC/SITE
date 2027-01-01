@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 from playwright.sync_api import sync_playwright
 
@@ -44,7 +44,8 @@ def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
     assert len(html_pages) >= 28, f"Expected the complete public site, found {len(html_pages)} HTML pages"
 
     local_html_links: set[str] = set()
-    local_html_fragments: set[str] = set()
+    local_html_fragments: set[tuple[str, str]] = set()
+    anchor_ids_by_path: dict[str, set[str]] = {}
     for file_path in html_pages:
         route = "/" + file_path.as_posix()
         response = page.goto(f"{BASE_URL}{route}", wait_until="networkidle")
@@ -56,6 +57,10 @@ def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
         assert page.locator('link[rel="stylesheet"][href*="company-theme.css"]').count() == 1, (
             f"{route} must load the shared company theme"
         )
+        anchor_ids = set(page.locator("[id]").evaluate_all("(nodes) => nodes.map(node => node.id)"))
+        anchor_ids.update(page.locator("a[name]").evaluate_all("(nodes) => nodes.map(node => node.name)"))
+        anchor_ids_by_path[route] = anchor_ids
+
 
         accessibility = page.evaluate("""() => {
             const main = document.querySelector("main");
@@ -194,7 +199,10 @@ def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
             if target.path.lower().endswith(".html"):
                 local_html_links.add(target.path)
             if target.fragment and (not target.netloc or target.netloc == base.netloc):
-                local_html_fragments.add(href)
+                target_path = target.path or route
+                if target_path.endswith("/"):
+                    target_path += "index.html"
+                local_html_fragments.add((target_path, unquote(target.fragment)))
 
         if file_path.as_posix() == "documentation/sa-system-map.html":
             page.screenshot(path=str(OUTPUT_DIR / "documentation-system-map.png"), full_page=True)
@@ -210,17 +218,9 @@ def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
     assert not broken_links, "Broken internal HTML links:\\n" + "\\n".join(broken_links)
 
     broken_fragments: list[str] = []
-    for href in sorted(local_html_fragments):
-        response = page.goto(href, wait_until="networkidle")
-        target_exists = page.evaluate("""() => {
-            let id = location.hash.slice(1);
-            try { id = decodeURIComponent(id); } catch {}
-            return Boolean(document.getElementById(id)) ||
-                Array.from(document.querySelectorAll("a[name]"))
-                    .some((anchor) => anchor.name === id);
-        }""")
-        if response is None or response.status != 200 or not target_exists:
-            broken_fragments.append(href)
+    for target_path, fragment in sorted(local_html_fragments):
+        if fragment not in anchor_ids_by_path.get(target_path, set()):
+            broken_fragments.append(f"{target_path}#{fragment}")
 
     assert not broken_fragments, "Broken internal anchor links:\\n" + "\\n".join(broken_fragments)
     print(f"Audited {len(html_pages)} HTML pages and {len(local_html_links)} unique internal HTML links.")

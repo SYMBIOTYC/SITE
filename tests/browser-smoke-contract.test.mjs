@@ -80,3 +80,11 @@ test("browser smoke suite checks keyboard focus and internal anchor targets", ()
   assert.ok(browser.includes("local_html_fragments"));
   assert.ok(browser.includes("Broken internal anchor links"));
 });
+
+test("browser smoke suite checks internal anchor targets against loaded page IDs", () => {
+  const browser = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
+  assert.ok(browser.includes("anchor_ids_by_path"));
+  assert.ok(browser.includes("unquote(target.fragment)"));
+  assert.ok(browser.includes("Broken internal anchor links"));
+  assert.ok(!browser.includes("page.goto(href, wait_until=\"networkidle\")"));
+});

@@ -328,7 +328,23 @@ def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
                 document: document.documentElement.scrollWidth,
                 body: document.body.scrollWidth,
                 header: document.querySelector("header")?.scrollWidth || 0,
-                main: document.querySelector("main")?.scrollWidth || 0
+                main: document.querySelector("main")?.scrollWidth || 0,
+                overflowingElements: Array.from(document.body.querySelectorAll("*")).map((node) => {
+                    const rect = node.getBoundingClientRect();
+                    return {
+                        tag: node.tagName.toLowerCase(),
+                        id: node.id,
+                        className: typeof node.className === "string" ? node.className : "",
+                        left: Number(rect.left.toFixed(1)),
+                        right: Number(rect.right.toFixed(1)),
+                        width: Number(rect.width.toFixed(1)),
+                        scrollWidth: node.scrollWidth,
+                        clientWidth: node.clientWidth,
+                        text: (node.innerText || "").trim().slice(0, 70)
+                    };
+                }).filter((node) => node.right > innerWidth + 1 || node.left < -1 ||
+                    (node.scrollWidth > node.clientWidth + 1 && node.width > 0))
+                    .sort((a, b) => b.right - a.right).slice(0, 16)
             })""")
             if layout["document"] > width or layout["body"] > width:
                 mobileOverflow.append({"width": width, "layout": layout})

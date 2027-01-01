@@ -133,7 +133,7 @@ test("runtime translation assets are split per locale and match the master dicti
 test("rapid locale changes ignore stale dictionary requests and use normal HTTP caching", () => {
   const source = fs.readFileSync(path.join(root, "assets/i18n.mjs"), "utf8");
   assert.match(source, /let localeChangeSequence = 0/);
-  assert.match(source, /const requestId = \\+\\+localeChangeSequence/);
+  assert.match(source, /const requestId = \+\+localeChangeSequence/);
   assert.match(source, /if \(requestId !== localeChangeSequence\) return/);
   assert.doesNotMatch(source, /cache:\\s*["']force-cache["']/);
 });

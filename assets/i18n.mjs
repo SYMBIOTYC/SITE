@@ -3,6 +3,7 @@ const LANGUAGE_LABELS = { en: "EN", uk: "UK", ru: "RU", fr: "FR", zh: "中文" }
 const INTL_LOCALES = { en: "en-US", uk: "uk-UA", ru: "ru-RU", fr: "fr-FR", zh: "zh-CN" };
 let activeLocale = "en";
 let dictionaries = {};
+let localeChangeSequence = 0;
 const attributeSources = new WeakMap();
 
 export function resolveLocale(...candidates) {
@@ -29,7 +30,7 @@ async function loadLocaleDictionary(locale) {
   if (Object.hasOwn(dictionaries, locale)) return dictionaries[locale];
   try {
     const url = new URL(`../data/translations/${locale}.json`, import.meta.url);
-    const response = await fetch(url, { cache: "force-cache" });
+    const response = await fetch(url);
     if (!response.ok) throw new Error(`Translation dictionary returned HTTP ${response.status}`);
     const dictionary = await response.json();
     dictionaries[locale] = dictionary && typeof dictionary === "object" ? dictionary : {};
@@ -159,8 +160,10 @@ export function applyTranslations(root = globalThis.document?.body) {
 function bindLanguageSelector(select) {
   if (select.dataset.localeHandlerBound === "true") return;
   select.addEventListener("change", async () => {
+    const requestId = ++localeChangeSequence;
     const nextLocale = resolveLocale(select.value);
     await loadLocaleDictionary(nextLocale);
+    if (requestId !== localeChangeSequence) return;
     activeLocale = nextLocale;
     rememberLocale(activeLocale);
     setLocaleInUrl(activeLocale);

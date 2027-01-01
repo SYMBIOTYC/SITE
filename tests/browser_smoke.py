@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -131,6 +132,72 @@ def audit_visual_accessibility(page, route: str) -> dict:
         f"{route} has interactive targets smaller than {result['minimumTargetSize']}px: {result['smallTargets']}"
     )
     return result
+
+
+def audit_page_performance(page, route: str) -> dict:
+    """Record core paint, layout, transfer and synthetic interaction metrics."""
+    report = page.evaluate("""() => {
+        const resources = performance.getEntriesByType("resource");
+        const navigation = performance.getEntriesByType("navigation")[0];
+        const paint = performance.getEntriesByName("first-contentful-paint")[0];
+        const firstContentfulPaintMs = paint ? Number(paint.startTime.toFixed(1)) : 0;
+        const observer = window.__symbiotycPerformance || {};
+        const largestContentfulPaintMs = Number(
+            Math.max(observer.largestContentfulPaintMs || 0, firstContentfulPaintMs).toFixed(1)
+        );
+        const cumulativeLayoutShift = Number((observer.cumulativeLayoutShift || 0).toFixed(4));
+        const target = document.querySelector("header .mobile-nav-toggle") ||
+            document.querySelector("header a[href]");
+        let syntheticInteractionMaxMs = 0;
+        if (target) {
+            for (let index = 0; index < 3; index += 1) {
+                const start = performance.now();
+                target.click();
+                if (target.matches(".mobile-nav-toggle")) target.click();
+                syntheticInteractionMaxMs = Math.max(
+                    syntheticInteractionMaxMs, performance.now() - start
+                );
+            }
+        }
+        const transferBudgetBytes = resources.reduce(
+            (total, entry) => total + (entry.transferSize || 0), 0
+        );
+        const translationRequests = resources
+            .filter((entry) => new URL(entry.name).pathname.includes("/data/translations/"))
+            .map((entry) => new URL(entry.name).pathname);
+        return {
+            firstContentfulPaintMs,
+            largestContentfulPaintMs,
+            cumulativeLayoutShift,
+            syntheticInteractionMaxMs: Number(syntheticInteractionMaxMs.toFixed(2)),
+            transferBudgetBytes,
+            translationRequests,
+            navigationType: navigation?.type || "unknown"
+        };
+    }""")
+    report["route"] = route
+    assert 0 < report["firstContentfulPaintMs"] < 8000, (
+        f"{route} first contentful paint exceeded the 8s budget: {report}"
+    )
+    assert 0 < report["largestContentfulPaintMs"] < 9000, (
+        f"{route} largest contentful paint exceeded the 9s budget: {report}"
+    )
+    assert report["cumulativeLayoutShift"] <= 0.15, (
+        f"{route} layout shift exceeded the 0.15 budget: {report}"
+    )
+    assert report["syntheticInteractionMaxMs"] < 120, (
+        f"{route} synthetic interaction exceeded the 120ms budget: {report}"
+    )
+    assert report["transferBudgetBytes"] <= 3_000_000, (
+        f"{route} transferred more than 3MB on initial load: {report}"
+    )
+    assert len(report["translationRequests"]) <= 1, (
+        f"{route} must request only the selected locale dictionary: {report}"
+    )
+    (OUTPUT_DIR / "performance-report.json").write_text(
+        json.dumps(report, indent=2) + "\n", encoding="utf-8"
+    )
+    return report
 
 
 def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
@@ -416,10 +483,34 @@ def main() -> None:
         )
         page = context.new_page()
         page.set_default_timeout(12000)
+        page.add_init_script("""(() => {
+            window.__symbiotycPerformance = {
+                largestContentfulPaintMs: 0,
+                cumulativeLayoutShift: 0
+            };
+            try {
+                new PerformanceObserver((list) => {
+                    for (const entry of list.getEntries()) {
+                        window.__symbiotycPerformance.largestContentfulPaintMs =
+                            Math.max(window.__symbiotycPerformance.largestContentfulPaintMs, entry.startTime);
+                    }
+                }).observe({type: "largest-contentful-paint", buffered: true});
+            } catch {}
+            try {
+                new PerformanceObserver((list) => {
+                    for (const entry of list.getEntries()) {
+                        if (!entry.hadRecentInput) {
+                            window.__symbiotycPerformance.cumulativeLayoutShift += entry.value;
+                        }
+                    }
+                }).observe({type: "layout-shift", buffered: true});
+            } catch {}
+        })();""")
         page.on("pageerror", lambda error: runtime_errors.append(str(error)))
 
         # Homepage: data, project cards, dark theme and five-column desktop layout.
         visit(page, "/index.html")
+        audit_page_performance(page, "/index.html")
         page.keyboard.press("Tab")
         assert page.evaluate("document.activeElement?.classList.contains('skip-link')"), (
             "The first keyboard stop should be the skip-to-content link"

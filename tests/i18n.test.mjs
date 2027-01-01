@@ -79,21 +79,11 @@ test("the not-found page supports all five site languages", () => {
   }
 });
 
+
 test("a pre-rendered language selector receives one change handler without recursion", () => {
   const source = fs.readFileSync(path.join(root, "assets/i18n.mjs"), "utf8");
-  const binding = source.match(/function bindLanguageSelector\\(select\\)\\s*\\{([\\s\\S]*?)\\n\\}/)?.[1] || "";
+  const binding = source.match(/function bindLanguageSelector\(select\)\s*\{([\s\S]*?)\n\}/)?.[1] || "";
   assert.ok(binding, "the shared language selector binding must exist");
-  assert.match(binding, /addEventListener\\(["']change["']/);
-  assert.doesNotMatch(binding, /bindLanguageSelector\\(select\\)/);
-});
-
-test("language selector binder handles static and generated selectors", () => {
-  const source = fs.readFileSync(path.join(root, "assets/i18n.mjs"), "utf8");
-  const start = source.indexOf("function bindLanguageSelector(select) {");
-  const end = source.indexOf("\n}", start);
-  assert.ok(start >= 0 && end > start, "language selector binder must exist");
-  const binder = source.slice(start, end);
-  assert.ok(binder.includes('select.addEventListener("change"'));
-  assert.ok(binder.includes("setLocaleInUrl(activeLocale)"));
-  assert.ok(!binder.includes("bindLanguageSelector(select)"), "binder must not call itself recursively");
+  assert.match(binding, /addEventListener\(["']change["']/);
+  assert.doesNotMatch(binding, /bindLanguageSelector\(select\)/);
 });

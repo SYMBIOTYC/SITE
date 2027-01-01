@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const workflow = fs.readFileSync(path.join(root, ".github/workflows/pages.yml"), "utf8");
+const workflow = fs.readFileSync(path.join(root, ".github/workflows/pages.yml"), "utf8");\nconst script = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
 
 test("Pages deployment runs Playwright smoke checks before publishing", () => {
   assert.match(workflow, /Install Playwright browsers/);

@@ -78,3 +78,11 @@ test("the not-found page supports all five site languages", () => {
     }
   }
 });
+
+test("a pre-rendered language selector receives one change handler without recursion", () => {
+  const source = fs.readFileSync(path.join(root, "assets/i18n.mjs"), "utf8");
+  const binding = source.match(/function bindLanguageSelector\\(select\\)\\s*\\{([\\s\\S]*?)\\n\\}/)?.[1] || "";
+  assert.ok(binding, "the shared language selector binding must exist");
+  assert.match(binding, /addEventListener\\(["']change["']/);
+  assert.doesNotMatch(binding, /bindLanguageSelector\\(select\\)/);
+});

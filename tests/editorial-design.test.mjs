@@ -72,3 +72,23 @@ test("each product page uses its own dedicated illustration asset", () => {
   });
   assert.equal(new Set(illustrations).size, productFiles.length, "every product page must have a distinct art asset");
 });
+
+
+test("the company site uses a black color scheme with a full-bleed five-column project grid", () => {
+  assert.match(styles, /color-scheme:\s*dark/);
+  assert.match(styles, /body\s*\{[^}]*background:\s*#0[0-9a-f]{5,6}/i);
+  assert.match(styles, /#featured-project-grid\s*\{[^}]*grid-template-columns:\s*repeat\(5,/);
+  assert.match(styles, /width:\s*100vw/);
+});
+
+test("homepage is a concise project-first landing page under 200 visible words", () => {
+  const visible = home
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&nbsp;/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  assert.ok(visible.split(" ").filter(Boolean).length < 200);
+});

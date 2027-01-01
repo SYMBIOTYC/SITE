@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { filterPortfolio, portfolioCounts } from "../assets/projects-data.mjs";
+import { filterPortfolio, portfolioCounts, projectArtworkPath, shortDescription } from "../assets/projects-data.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const data = JSON.parse(fs.readFileSync(path.join(root, "data/projects.json"), "utf8"));
@@ -46,4 +46,36 @@ test("portfolio and public SA documentation routes exist", () => {
   const html = fs.readFileSync(path.join(root, "projects.html"), "utf8");
   assert.match(html, /id="portfolio-search"/);
   assert.match(html, /data-portfolio-filter="official"/);
+});
+
+
+test("all 82 projects receive unique generated artwork and compact descriptions", () => {
+  const artwork = data.projects.map(projectArtworkPath);
+  assert.equal(artwork.length, 82);
+  assert.equal(new Set(artwork).size, 82);
+  assert.ok(artwork.every((source) => source.startsWith("data:image/svg+xml;charset=utf-8,")));
+  for (const project of data.projects) {
+    assert.ok(shortDescription(project.description, 86).length <= 86);
+    assert.ok(shortDescription(project.description, 86).length > 0);
+  }
+});
+
+test("full portfolio uses 10-card pages, expandable full descriptions and pagination", () => {
+  const page = fs.readFileSync(path.join(root, "assets/projects-page.mjs"), "utf8");
+  const html = fs.readFileSync(path.join(root, "projects.html"), "utf8");
+  assert.match(page, /PAGE_SIZE\s*=\s*10/);
+  assert.match(page, /createElement\("details"\)|make\("details"/);
+  assert.match(page, /portfolio-artwork/);
+  assert.match(page, /portfolio-pagination/);
+  assert.match(html, /id="portfolio-pagination"/);
+  assert.match(html, /data-portfolio-filter="all"/);
+});
+
+test("homepage selects exactly nine named projects and links to company projects", () => {
+  const app = fs.readFileSync(path.join(root, "assets/projects-page.mjs"), "utf8");
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.match(app, /FEATURED_PROJECT_IDS/);
+  assert.match(app, /FEATURED_PROJECT_IDS[\s\S]*?slice\(0,\s*9\)/);
+  assert.match(html, /id="featured-project-grid"/);
+  assert.match(html, /id="all-company-projects"/);
 });

@@ -9,7 +9,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 BASE_URL = os.environ.get("SYMBIOTYC_BASE_URL", "http://127.0.0.1:4173").rstrip("/")
-OUTPUT_DIR = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "symbiotyc-browser-smoke"
+OUTPUT_DIR = Path(os.environ.get("SYMBIOTYC_SCREENSHOT_DIR", "/tmp/symbiotyc-browser-smoke"))
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
@@ -45,7 +45,7 @@ def main() -> None:
         page.set_default_timeout(12000)
         page.on("pageerror", lambda error: runtime_errors.append(str(error)))
 
-        # Homepage: data, project cards, dark theme and wide-screen layout.
+        # Homepage: data, project cards, dark theme and five-column desktop layout.
         visit(page, "/index.html")
         cards = expect_featured_projects(page)
         background = page.locator("body").evaluate("(node) => getComputedStyle(node).backgroundColor")
@@ -58,14 +58,19 @@ def main() -> None:
         assert cards.first.get_attribute("open") is not None, "Project details should open"
         page.screenshot(path=str(OUTPUT_DIR / "homepage-desktop.png"), full_page=True)
 
-        # Language selector persists its choice when navigating to another page.
+        # Language selector persists its choice across route changes.
         language = page.locator("#site-language")
         assert language.count() == 1, "Language selector should be present"
         language.select_option("uk")
 
-        # Directory: official filter, search empty state and pagination.
-        visit(page, "/projects.html?group=official")
+        # Directory: company filter, search empty state and pagination.
+        visit(page, "/projects.html")
         assert page.locator("#site-language").input_value() == "uk", "Locale should persist between pages"
+        official_filter = page.locator('[data-portfolio-filter="official"]')
+        official_filter.click()
+        page.wait_for_function(
+            "() => document.querySelector('[data-portfolio-filter=official]')?.getAttribute('aria-pressed') === 'true'"
+        )
         result_cards = page.locator("#portfolio-results .project-card")
         page.wait_for_function(
             "() => document.querySelectorAll('#portfolio-results .project-card').length === 10",
@@ -90,12 +95,12 @@ def main() -> None:
         )
         assert result_cards.count() == 10, "Second catalogue page should render ten projects"
 
-        # Product detail and branded 404.
+        # Product detail and branded noindex 404.
         visit(page, "/products/spine-animator.html")
         assert page.locator("main h1").count() == 1, "Product page should have one main heading"
         visit(page, "/404.html")
         assert page.locator('meta[name="robots"]').get_attribute("content") == "noindex,follow"
-        assert page.locator(".not-found-page h1").inner_text().strip() == "That page isn’t here."
+        assert page.locator(".not-found-page h1").inner_text().strip() == "That page isn't here."
         page.screenshot(path=str(OUTPUT_DIR / "not-found.png"), full_page=True)
 
         # Small-screen layout: project grid collapses to one column without overflow.
@@ -112,8 +117,8 @@ def main() -> None:
         if runtime_errors:
             raise AssertionError("Browser JavaScript errors:\n" + "\n".join(runtime_errors))
 
-        print("Browser smoke checks passed: homepage, 9 featured projects, locale persistence,")
-        print("project search/filter/pagination, product page, noindex 404 and mobile layout.")
+        print("Browser smoke checks passed: homepage, featured projects, locale persistence,")
+        print("company filter, search, pagination, product page, 404 and mobile layout.")
         browser.close()
 
 

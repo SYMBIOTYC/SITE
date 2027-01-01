@@ -139,9 +139,20 @@ export function applyTranslations(root = globalThis.document?.body) {
   }
 }
 
+function bindLanguageSelector(select) {
+  if (select.dataset.localeHandlerBound === "true") return;
+  bindLanguageSelector(select);
+  select.dataset.localeHandlerBound = "true";
+}
+
 function mountLanguageSelector() {
   const header = document.querySelector("header .bar, header .topbar-in");
-  if (!header || header.querySelector("#site-language")) return;
+  if (!header) return;
+  const existing = header.querySelector("#site-language");
+  if (existing) {
+    bindLanguageSelector(existing);
+    return;
+  }
   const label = document.createElement("label");
   label.className = "language-control";
   label.setAttribute("aria-label", "Language");

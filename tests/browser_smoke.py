@@ -189,7 +189,13 @@ def main() -> None:
         assert page.locator("main h1").count() == 1, "Product page should have one main heading"
         visit(page, "/404.html")
         assert page.locator('meta[name="robots"]').get_attribute("content") == "noindex,follow"
+        not_found_language = page.locator("#site-language")
+        assert not_found_language.count() == 1, "404 page should include the language selector"
+        not_found_language.select_option("en")
         assert page.locator(".not-found-page h1").inner_text().strip() == "That page isn't here."
+        not_found_language.select_option("ru")
+        assert page.locator(".not-found-page h1").inner_text().strip() == "Такой страницы здесь нет."
+        assert page.locator("html").get_attribute("lang") == "ru"
         page.screenshot(path=str(OUTPUT_DIR / "not-found.png"), full_page=True)
 
         # Audit every product, documentation and company page before deployment.

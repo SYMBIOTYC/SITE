@@ -63,6 +63,43 @@ jobs:
           path: artifacts/browser-smoke/
           if-no-files-found: ignore
           retention-days: 7
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright browsers
+        run: |
+          python -m pip install --disable-pip-version-check -r requirements-browser.txt
+          python -m playwright install --with-deps chromium
+      - name: Start static site server
+        run: |
+          python -m http.server 4173 --bind 127.0.0.1 --directory . > "$RUNNER_TEMP/symbiotyc-site-server.log" 2>&1 &
+          echo "$!" > "$RUNNER_TEMP/symbiotyc-site-server.pid"
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/symbiotyc-site-server.log"
+          exit 1
+      - name: Run browser smoke tests
+        env:
+          SYMBIOTYC_BASE_URL: http://127.0.0.1:4173
+        run: python tests/browser_smoke.py
+      - name: Stop static site server
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/symbiotyc-site-server.pid" ]; then
+            kill "$(cat "$RUNNER_TEMP/symbiotyc-site-server.pid")" || true
+          fi
+      - name: Upload browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: symbiotyc-browser-smoke
+          path: \${{ runner.temp }}/symbiotyc-browser-smoke/
+          if-no-files-found: ignore
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:

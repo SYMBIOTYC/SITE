@@ -445,3 +445,43 @@ footer a{color:#ecece8!important}
 .not-found-docs{margin-top:26px}
 .not-found-docs .text-link{color:#d8d8d2!important}
 @media(max-width:620px){.not-found-page{min-height:calc(100svh - 120px);padding-block:56px!important}.not-found-content h1{font-size:clamp(42px,12vw,58px)}}
+
+/* Branded not-found page */
+.not-found-page{
+  width:min(980px,calc(100% - 48px));
+  min-height:calc(100vh - 90px);
+  margin:0 auto;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:64px 0;
+}
+.not-found-content{max-width:680px}
+.not-found-content .eyebrow{color:#8f8f89}
+.not-found-content h1{
+  margin:18px 0 14px;
+  color:#f7f7f5;
+  font-size:clamp(42px,7vw,76px);
+  line-height:1.02;
+  letter-spacing:-.055em;
+  font-weight:560;
+}
+.not-found-content p{
+  margin:0 auto;
+  max-width:510px;
+  color:#aaa9a4;
+  font-size:15px;
+  line-height:1.7;
+}
+.not-found-actions{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px 18px;
+  flex-wrap:wrap;
+  margin-top:30px;
+}
+@media(max-width:520px){
+  .not-found-page{width:calc(100% - 32px);min-height:calc(100vh - 70px)}
+  .not-found-actions{flex-direction:column;align-items:stretch}
+}

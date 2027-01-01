@@ -24,6 +24,13 @@ function attribute(tag, name) {
   return "";
 }
 
+function indexableHtmlFiles() {
+  return htmlFiles().filter((page) => {
+    const html = fs.readFileSync(path.join(root, page), "utf8");
+    return !/<meta\s+name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html);
+  });
+}
+
 function findTag(html, tagName, key, value) {
   const tags = tagName === "meta"
     ? (html.match(/<meta\b[^>]*>/gi) || [])
@@ -32,7 +39,7 @@ function findTag(html, tagName, key, value) {
 }
 
 test("every public page has unique canonical and share metadata", () => {
-  const pages = htmlFiles();
+  const pages = indexableHtmlFiles();
   const canonicals = [];
   assert.ok(pages.length >= 25, "audit should cover the complete public site");
   for (const page of pages) {
@@ -61,7 +68,7 @@ test("every public page has unique canonical and share metadata", () => {
 });
 
 test("robots and XML sitemap cover every public HTML page", () => {
-  const pages = htmlFiles();
+  const pages = indexableHtmlFiles();
   const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
   const robots = fs.readFileSync(path.join(root, "robots.txt"), "utf8");
   assert.ok(robots.includes("User-agent: *"));

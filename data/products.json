@@ -1,0 +1,516 @@
+{
+  "schemaVersion": 1,
+  "products": [
+    {
+      "slug": "spine-animator",
+      "name": "SpineAnimator · 2Spine Agent",
+      "category": "AI animation",
+      "tagline": "AI-assisted 2D animation production from artwork to Spine-ready deliverables.",
+      "summary": "A web product for preparing animation projects from PSD/PSB artwork, a motion brief and a structured production workflow.",
+      "description": "SpineAnimator brings source intake, visual and layer analysis, motion planning, tool orchestration, export and quality review into one product experience. The documented user interface combines a conversational brief, PSD/PSB intake, project identity, job progress, preview and a downloadable package.",
+      "publicUrl": "https://spineanimator.github.io/",
+      "repoUrl": "https://github.com/SpineAnimator/spine-web-source",
+      "repoLabel": "Frontend source · spine-web-source",
+      "wikiRefs": [
+        "docs/14-web-product.md",
+        "docs/34-canonical-system-atlas.md",
+        "docs/21-project-lifecycle.md"
+      ],
+      "interfaces": [
+        [
+          "Project composer",
+          "Describe the animation task, motion intent, duration, target Spine version and style constraints."
+        ],
+        [
+          "PSD / PSB intake",
+          "Choose an artwork source; the intake contract validates source type, size, URL policy and SHA-256 provenance."
+        ],
+        [
+          "Project and job status",
+          "Track a project/session identity and its asynchronous processing status."
+        ],
+        [
+          "Preview and delivery",
+          "Review available previews, download a ZIP package and inspect its verification report."
+        ]
+      ],
+      "capabilities": [
+        "Layer and asset analysis with explicit evidence and uncertainty.",
+        "Structured scene representation and motion/rig planning.",
+        "Tool execution for mask, resize, conversion, export and review steps.",
+        "Skeleton JSON, atlas metadata and raster image packaging when supported by the selected workflow."
+      ],
+      "boundaries": [
+        "The public frontend and private execution engine are separate trust boundaries.",
+        "A JSON + atlas + PNG ZIP is not automatically a native .spine authoring project.",
+        "Native Editor verification and visual acceptance are separate release gates; workflow status must be checked per artifact."
+      ],
+      "docPath": "sa-2spine-agent.html",
+      "stage": "Public web product · capabilities depend on the connected processing route"
+    },
+    {
+      "slug": "spine-mask-tool",
+      "name": "Spine Mask Tool",
+      "category": "Animation tools",
+      "tagline": "Create clipping polygons and mask attachments for Spine projects.",
+      "summary": "A browser-facing tool for mask geometry and clipping-attachment workflows, with a documented session-based native processing API.",
+      "description": "Spine Mask Tool helps prepare clipping geometry used by Spine animation projects. The product separates browser interaction from optional native processing and requires explicit user authorization before a project is transmitted to private CI.",
+      "publicUrl": "https://spineanimator.github.io/Spine-Mask-Tool/",
+      "repoUrl": "https://github.com/SpineAnimator/spine-web-source/tree/main/Spine-Mask-Tool",
+      "repoLabel": "Mask Tool source",
+      "wikiRefs": [
+        "docs/16-spine-tools.md",
+        "docs/35-service-directory-and-contact-routes.md"
+      ],
+      "interfaces": [
+        [
+          "Mask workspace",
+          "Open the browser UI and prepare clipping / mask geometry for the selected project."
+        ],
+        [
+          "Session creation",
+          "POST /v2/sessions creates an ephemeral native-processing session when that route is needed."
+        ],
+        [
+          "Chunked input",
+          "PUT /v2/sessions/{id}/input/{part}, then POST /v2/sessions/{id}/commit with the input manifest and hash."
+        ],
+        [
+          "Job status and results",
+          "GET /v2/sessions/{id}/status and GET /v2/sessions/{id}/result/{part}; DELETE /v2/sessions/{id} requests cleanup."
+        ]
+      ],
+      "capabilities": [
+        "Clipping polygon preparation.",
+        "Mask / clipping attachment workflow.",
+        "Optional native project processing through a bounded session contract.",
+        "Hash-checked, chunked archive transfer."
+      ],
+      "boundaries": [
+        "The published contract specifies 4 MiB chunks, 64 MiB ZIP, up to 16 parts and a one-hour session TTL.",
+        "These are documented API limits, not a live health check.",
+        "Sending a user project to private CI requires explicit authorization."
+      ],
+      "docPath": "spine-toolchain.html",
+      "stage": "Public browser tool · native processing depends on the selected API path"
+    },
+    {
+      "slug": "spine-resize",
+      "name": "Spine Resize",
+      "category": "Animation tools",
+      "tagline": "Resize Spine skeleton geometry and its referenced image assets.",
+      "summary": "A browser-first utility for changing the dimensions and scale of Spine projects while keeping skeleton and asset geometry aligned.",
+      "description": "Spine Resize is designed for resizing skeleton geometry and referenced images. Its project documentation describes support for JSON, SKEL, SPINE, atlas, image and ZIP bundle workflows, with an optional native messaging bridge for saved projects.",
+      "publicUrl": "https://spineanimator.github.io/Spine-Resize/",
+      "repoUrl": "https://github.com/SpineAnimator/Spine-Resize",
+      "repoLabel": "Spine-Resize repository",
+      "wikiRefs": [
+        "docs/16-spine-tools.md",
+        "docs/44-spine-resize-bridge-platform-ci-audit-2026-11-27.md"
+      ],
+      "interfaces": [
+        [
+          "Project input",
+          "Select a supported skeleton or project package in the browser."
+        ],
+        [
+          "Resize settings",
+          "Set target dimensions and scale; the documented default target is 300×300 with aspect-ratio preservation."
+        ],
+        [
+          "Native Messaging bridge",
+          "Optional bridge commands: inspect, extract and apply; it reads saved project files and referenced images."
+        ],
+        [
+          "Separate output",
+          "The bridge does not overwrite the source project; output is written to a separate results location."
+        ]
+      ],
+      "capabilities": [
+        "Skeleton and attachment geometry scaling.",
+        "Image / atlas asset resizing.",
+        "JSON, SKEL, SPINE and ZIP project workflows as described in product documentation.",
+        "Optional Windows, macOS and Linux native bridge installers."
+      ],
+      "boundaries": [
+        "Browser workflow is local-first.",
+        "The bridge does not read unsaved editor memory or arbitrary home-folder files.",
+        "Binary edge cases and interactive acceptance must be checked for the exact project and runtime."
+      ],
+      "docPath": "spine-toolchain.html",
+      "stage": "Public browser utility · bridge and device acceptance are separate checks"
+    },
+    {
+      "slug": "cloud-psd-to-spine",
+      "name": "Cloud Photoshop · PSD to Spine",
+      "category": "AI & media pipeline",
+      "tagline": "A Photoshop-native cloud rendering route for PSD/PSB-to-Spine packages.",
+      "summary": "A URL-based conversion interface that delegates PSD rendering to Adobe Cloud Photoshop and packages raster layer outputs for Spine.",
+      "description": "The documented Cloud Photoshop route accepts a PSD/PSB source URL, queues a server-side job, invokes a Photoshop UXP exporter, then validates and packages PNG layers with Spine skeleton and atlas data. It is not a browser-side PSD parser.",
+      "publicUrl": "https://spineanimator.github.io/spine-scripts/",
+      "repoUrl": "https://github.com/SpineAnimator/SpineAnimator.github.io",
+      "repoLabel": "Website and converter deployment repository",
+      "wikiRefs": [
+        "docs/110-cloud-photoshop-uxp-psd-to-spine-converter-2026-12-25.md",
+        "docs/111-cloud-photoshop-activation-and-converter-ci-audit-2026-12-26.md"
+      ],
+      "interfaces": [
+        [
+          "Source URL intake",
+          "Submit a public HTTPS PSD/PSB source URL to the conversion queue."
+        ],
+        [
+          "Job status",
+          "The browser submits the job and polls its status; queue ownership and processing run on the server/worker side."
+        ],
+        [
+          "Photoshop UXP render",
+          "The UXP script runs inside Adobe Photoshop Cloud and emits metadata, a composite PNG and per-layer PNGs."
+        ],
+        [
+          "Package and download",
+          "The worker assembles Spine JSON, atlas, PNG images, manifest and validation receipt into a ZIP."
+        ]
+      ],
+      "capabilities": [
+        "Photoshop-native layer rendering and raster export.",
+        "Layer metadata and PNG packaging.",
+        "Source and output SHA-256 receipts.",
+        "Composition parity gate before publishing the derived package."
+      ],
+      "boundaries": [
+        "The Wiki snapshot records ADOBE_API_ENABLED=false; the converter is therefore activation-gated until credentials, entitlement and Worker configuration are verified.",
+        "Unsupported adjustment-layer and blend cases fail closed rather than being guessed.",
+        "The user-source PSD is not included in the output ZIP; derived outputs may be published as release assets according to the documented workflow."
+      ],
+      "docPath": "psd-to-spine-pipeline.html",
+      "stage": "Public converter interface · processing activation is gated by Adobe API configuration"
+    },
+    {
+      "slug": "spine-link",
+      "name": "Spine-Link",
+      "category": "Animation delivery",
+      "tagline": "Share and preview Spine animations through a browser player.",
+      "summary": "A public preview player for inspecting animation packages and selecting valid animation tracks from shared project links.",
+      "description": "Spine-Link provides a shareable browser preview surface around Spine project exports. The documented player resolves automatic animation selection to an actual track, supports explicit animation requests and forms part of a broader archive / render / export workflow.",
+      "publicUrl": "https://spine-link.vercel.app/",
+      "repoUrl": "https://github.com/vladleopold/spine-link",
+      "repoLabel": "Spine-Link application source",
+      "wikiRefs": [
+        "docs/71-spine-link-auto-animation-player-2026-11-27.md",
+        "docs/72-spine-link-spine43-atlas-path-compatibility-2026-11-27.md"
+      ],
+      "interfaces": [
+        [
+          "Share preview URL",
+          "Open a shared project preview in the browser."
+        ],
+        [
+          "Animation selection",
+          "Choose a named animation or use automatic selection, which resolves to a real available track."
+        ],
+        [
+          "Playback controls",
+          "Preview the available animation in the embedded Spine Player runtime."
+        ],
+        [
+          "Export integration",
+          "Related project-export workflows are maintained separately from the public preview player."
+        ]
+      ],
+      "capabilities": [
+        "Browser-based Spine animation preview.",
+        "Automatic default animation resolution with Idle / first-track fallback.",
+        "Explicit animation selection.",
+        "Spine 4.3 atlas path compatibility fixes documented in the engineering history."
+      ],
+      "boundaries": [
+        "The preview player is not a full Spine authoring editor.",
+        "Deployment and CI evidence do not by themselves prove playback for every shared project; check the exact project and animation URL.",
+        "The export runner wrapper and player application are distinct repository boundaries."
+      ],
+      "docPath": "spine-link.html",
+      "stage": "Public preview player · verify playback against each project"
+    },
+    {
+      "slug": "sa-marge",
+      "name": "SA-Marge",
+      "category": "Animation tools",
+      "tagline": "Combine multiple Spine projects into one unified skeleton and package.",
+      "summary": "A project-merging tool that reconciles bones, slots, skins, attachments, constraints, events and animation references.",
+      "description": "SA-Marge is designed to merge multiple Spine projects into one skeleton. It validates source references, allocates deterministic names for collisions, remaps linked animation and geometry data, resolves source images and prepares a unified project package.",
+      "publicUrl": "https://spineanimator.github.io/SA-Marge/",
+      "repoUrl": "https://github.com/SpineAnimator/SA-Marge",
+      "repoLabel": "SA-Marge source repository",
+      "wikiRefs": [
+        "docs/98-sa-marge-unified-project-merger-architecture-2026-12-22.md",
+        "docs/98-sa-marge-local-agent-api-and-security-2026-12-22.md",
+        "docs/98-sa-marge-merge-semantics-and-native-adapter-2026-12-22.md"
+      ],
+      "interfaces": [
+        [
+          "Project intake",
+          "Select project folders, ZIP archives or JSON skeletons; direct HTTPS intake is restricted to the documented host."
+        ],
+        [
+          "Normalization",
+          "JSON is read directly; .spine and .skel inputs are normalized through a local Spine CLI adapter."
+        ],
+        [
+          "Merge workspace",
+          "Combine source skeletons, preview deterministic name remapping and inspect validation output."
+        ],
+        [
+          "Package output",
+          "Generate merged skeleton data, source assets, merge report and ZIP; native output is a separate CLI path."
+        ]
+      ],
+      "capabilities": [
+        "Single synthetic root for the merged skeleton.",
+        "Deterministic duplicate-name allocation and reference remapping.",
+        "Attachment path reconciliation and image copying.",
+        "Atlas unpack / unified atlas pack through the native CLI path."
+      ],
+      "boundaries": [
+        "The browser page is static; native Spine CLI operations require the local Node agent on the same machine.",
+        "The Wiki documents fake-CLI test coverage but not a verified real Spine Editor 4.3.26 round-trip.",
+        "A generated package must not be described as visually/native accepted until the exact output is opened and reviewed in the licensed Editor."
+      ],
+      "docPath": "sa-marge.html",
+      "stage": "Product implementation documented · local native execution required for full merge workflow"
+    },
+    {
+      "slug": "native-360-editor",
+      "name": "Native-360 Editor Validation",
+      "category": "Engineering infrastructure",
+      "tagline": "Native Spine Editor import, save, reopen and render verification.",
+      "summary": "A dedicated execution wrapper for native Editor checks tied to a specific project artifact, runtime version and CI run.",
+      "description": "Native-360-Editor is an engineering validation surface in the SA toolchain. Its public repository acts as a CI wrapper while protected implementation lives in a separate private source boundary.",
+      "publicUrl": "https://github.com/SpineAnimator/Native-360-Editor",
+      "repoUrl": "https://github.com/SpineAnimator/Native-360-Editor",
+      "repoLabel": "Native-360-Editor CI wrapper",
+      "wikiRefs": [
+        "docs/17-native-editor.md",
+        "docs/17-spine-export-and-project-packaging.md",
+        "docs/42-sa-production-integration-roadmap.md"
+      ],
+      "interfaces": [
+        [
+          "Artifact handoff",
+          "Receive an exact ZIP/project artifact and its SHA-256 identity."
+        ],
+        [
+          "Native import",
+          "Run the licensed Spine Editor / CLI against the exact project and record the Editor version."
+        ],
+        [
+          "Save and reopen",
+          "Verify that the native project persists and can be reopened after save/export."
+        ],
+        [
+          "Evidence receipt",
+          "Record workflow run, commit, logs, artifact hash and verification state."
+        ]
+      ],
+      "capabilities": [
+        "Native project import/export checks.",
+        "Skeleton, atlas and image reference validation.",
+        "Exact artifact provenance and run evidence.",
+        "Separate evidence for native validity versus structural ZIP checks."
+      ],
+      "boundaries": [
+        "The public repository is a CI wrapper, not the private Editor implementation.",
+        "A CI wrapper or JSON parser pass does not prove native Editor acceptance.",
+        "The target licensed Editor version and exact artifact must be recorded for each acceptance result."
+      ],
+      "docPath": "native-validation.html",
+      "stage": "Engineering validation component · not a standalone editor application"
+    },
+    {
+      "slug": "2spine-visual-audit",
+      "name": "2Spine Visual Audit",
+      "category": "Engineering infrastructure",
+      "tagline": "Frame and sequence quality checks for Spine animation outputs.",
+      "summary": "A visual verification workflow that checks rendered frames and animation sequences against a defined artifact and review baseline.",
+      "description": "The visual-audit component is part of the SA quality chain. Its public repository is a workflow wrapper; protected implementation and project assets remain within their private source and storage boundaries.",
+      "publicUrl": "https://github.com/SpineAnimator/2Spine-visual-audit",
+      "repoUrl": "https://github.com/SpineAnimator/2Spine-visual-audit",
+      "repoLabel": "2Spine visual-audit wrapper",
+      "wikiRefs": [
+        "docs/16-visual-audit-and-qa.md",
+        "docs/34-canonical-system-atlas.md",
+        "docs/42-sa-production-integration-roadmap.md"
+      ],
+      "interfaces": [
+        [
+          "Verified project input",
+          "Start from the exact packaged artifact and hash, not from an unrelated preview."
+        ],
+        [
+          "Frame and sequence audit",
+          "Inspect rendered frames for silhouette, overlap, pivots, timing and deformation."
+        ],
+        [
+          "Review decision",
+          "Record automated findings separately from human artistic acceptance."
+        ],
+        [
+          "Evidence bundle",
+          "Keep output frame references, workflow run and review status associated with the artifact."
+        ]
+      ],
+      "capabilities": [
+        "Structural and visual quality gates.",
+        "Frame/sequence review hooks.",
+        "Traceability to the exact source and output package.",
+        "Human review as a distinct acceptance state."
+      ],
+      "boundaries": [
+        "A workflow wrapper does not prove that private visual-audit implementation is deployed.",
+        "Automated checks are not a substitute for artistic approval.",
+        "Do not publish customer artwork or private render artifacts in public repositories."
+      ],
+      "docPath": "native-validation.html",
+      "stage": "Engineering QA component · final visual acceptance is artifact-specific"
+    },
+    {
+      "slug": "symbiotyc-cloud",
+      "name": "SYMBIOTYC Cloud",
+      "category": "Cloud platform",
+      "tagline": "The infrastructure platform behind compute, runners, remote environments and software delivery.",
+      "summary": "A parent cloud platform architecture connecting compute resources, worker registry, CI runners, sessions, storage, security and operations.",
+      "description": "SYMBIOTYC Cloud is the parent infrastructure platform for company products. The documented architecture separates the control plane, compute providers, worker registry, queues, storage, identity and remote-view capabilities.",
+      "publicUrl": "https://symbiotyc.net/",
+      "repoUrl": "https://github.com/SYMBIOTYC/CLOUD",
+      "repoLabel": "Public Cloud platform interface",
+      "wikiRefs": [
+        "docs/13-symbiotyc-cloud-operations.md",
+        "docs/13-symbiotyc-cloud.md",
+        "docs/119-symbiotyc-cloud-ubuntu-desktop-session-integration-2026-12-31.md"
+      ],
+      "interfaces": [
+        [
+          "Cloud product directory",
+          "Discover compute, VPS, CPU, desktop, runner and integration projects."
+        ],
+        [
+          "Control-plane API",
+          "Designed to coordinate resource registration, leases, quotas and execution dispatch."
+        ],
+        [
+          "Worker registry",
+          "Tracks available worker capabilities and lifecycle state."
+        ],
+        [
+          "Session lifecycle",
+          "The documented target includes create, status, heartbeat, screenshot and stop operations for remote sessions."
+        ]
+      ],
+      "capabilities": [
+        "Parent platform architecture for shared compute and developer infrastructure.",
+        "Provider and worker registry concepts.",
+        "CI runner and remote desktop integration work.",
+        "Operations, security, quotas and evidence-oriented workflows."
+      ],
+      "boundaries": [
+        "The SA-Wiki snapshot states that the browser-session broker and authenticated viewer are not deployed; no public noVNC endpoint is claimed.",
+        "GitHub-hosted desktop runners are ephemeral and must not be represented as persistent VPS instances.",
+        "Repository and CI evidence do not establish a production customer control plane."
+      ],
+      "docPath": "cloud-platform.html",
+      "stage": "Platform under active integration · authenticated customer session service not yet verified"
+    },
+    {
+      "slug": "cloud-runners",
+      "name": "Cloud Runners",
+      "category": "Developer infrastructure",
+      "tagline": "Ubuntu-based CI runners and browser-ready workspaces for software workflows.",
+      "summary": "Task-scoped GitHub-hosted runner workflows for Linux desktop, Chromium browser automation and engineering validation.",
+      "description": "The runner work described in SA-Wiki uses Ubuntu 24.04, an XFCE desktop, Chromium, Xvfb, VNC and noVNC for CI smoke and evidence capture. Cloud control-plane integration is a separate stage from the runner workflow itself.",
+      "publicUrl": "https://github.com/SYMBIOTYC/CLOUD-COMPUTE",
+      "repoUrl": "https://github.com/SYMBIOTYC/CLOUD-COMPUTE",
+      "repoLabel": "Cloud Compute runner source",
+      "wikiRefs": [
+        "docs/118-linux-browser-desktop-runner-cloudflare-2026-12-31.md",
+        "docs/119-symbiotyc-cloud-ubuntu-desktop-session-integration-2026-12-31.md"
+      ],
+      "interfaces": [
+        [
+          "Workflow dispatch",
+          "Run an allow-listed Ubuntu desktop/browser workflow from GitHub Actions."
+        ],
+        [
+          "Desktop and browser",
+          "Start Xvfb, XFCE and headed Chromium within the hosted runner job."
+        ],
+        [
+          "Evidence capture",
+          "Capture browser and desktop screenshots and upload short-retention CI artifacts."
+        ],
+        [
+          "Session broker target",
+          "A separate authenticated Worker is intended to manage create/status/heartbeat/stop and remote access."
+        ]
+      ],
+      "capabilities": [
+        "Ubuntu 24.04 GitHub-hosted CI execution.",
+        "XFCE desktop and headed Chromium smoke tests.",
+        "Loopback-only VNC/noVNC checks and evidence artifacts.",
+        "Runner workflow validation independent of persistent compute provisioning."
+      ],
+      "boundaries": [
+        "GitHub-hosted runner jobs are ephemeral; local disks and processes end with the job.",
+        "Loopback VNC is not a public viewer. Do not expose it without authentication and protected transport.",
+        "The SA-Wiki status says broker secrets, session URL and end-to-end customer remote viewing remain pending."
+      ],
+      "docPath": "cloud-platform.html",
+      "stage": "CI runner workflows have smoke evidence · customer session service remains pending"
+    },
+    {
+      "slug": "2spine-converter",
+      "name": "2Spine Converter & Packager",
+      "category": "Animation tools",
+      "tagline": "A companion toolchain for inspecting, normalizing and packaging Spine project files.",
+      "summary": "A macOS packager and conversion toolkit for Spine project files, skeleton formats and texture assets.",
+      "description": "The SA-Wiki describes a companion 2Spine tool that discovers Spine project assets, unpacks atlases, converts image formats to PNG, decodes SKEL to JSON, restores hashed filenames and packages the resulting project.",
+      "publicUrl": "https://github.com/vladleopold/2Spine",
+      "repoUrl": "https://github.com/vladleopold/2Spine",
+      "repoLabel": "Companion 2Spine repository",
+      "wikiRefs": [
+        "docs/16-spine-tools.md",
+        "docs/17-native-editor.md"
+      ],
+      "interfaces": [
+        [
+          "Project discovery",
+          "Locate .spine, .json, .atlas and .skel project components."
+        ],
+        [
+          "Asset normalization",
+          "Unpack atlases, convert supported image formats and resolve hashed texture names."
+        ],
+        [
+          "Skeleton conversion",
+          "Decode binary SKEL to JSON using the configured converter path."
+        ],
+        [
+          "Package and validation",
+          "Prepare a normalized package and run structural validation before handoff."
+        ]
+      ],
+      "capabilities": [
+        "Atlas unpacking and image normalization.",
+        "SKEL-to-JSON conversion.",
+        "Asset filename restoration and validation.",
+        "Spine project packaging and optional installed Spine CLI integration."
+      ],
+      "boundaries": [
+        "This is a companion repository outside the SpineAnimator organization; its repository identity is preserved.",
+        "Native Editor import and artistic acceptance remain separate checks.",
+        "Only supported formats and converter versions should be advertised as compatible."
+      ],
+      "docPath": "spine-toolchain.html",
+      "stage": "Companion toolchain · separate repository and release lifecycle"
+    }
+  ]
+}

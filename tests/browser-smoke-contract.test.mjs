@@ -81,6 +81,13 @@ test("browser smoke suite checks keyboard focus and internal anchor targets", ()
   assert.ok(browser.includes("Broken internal anchor links"));
 });
 
+test("all public pages are checked at mobile, narrow and tablet widths", () => {
+  const browser = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
+  assert.match(browser, /for width in \(320, 390, 650, 768\)/);
+  assert.match(browser, /document\.documentElement\.scrollWidth/);
+  assert.match(browser, /page\.set_viewport_size\(\{"width": 1440/);
+});
+
 test("browser smoke suite checks internal anchor targets against loaded page IDs", () => {
   const browser = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
   assert.ok(browser.includes("anchor_ids_by_path"));

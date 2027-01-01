@@ -215,6 +215,22 @@ def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
         elif file_path.as_posix() == "products/symbiotyc-cloud.html":
             page.screenshot(path=str(OUTPUT_DIR / "product-symbiotyc-cloud.png"), full_page=True)
 
+        # Test narrow mobile and tablet layouts on every public route.
+        for width in (320, 390, 650, 768):
+            page.set_viewport_size({"width": width, "height": 844})
+            page.wait_for_timeout(80)
+            layout = page.evaluate("""() => ({
+                viewport: window.innerWidth,
+                document: document.documentElement.scrollWidth,
+                body: document.body.scrollWidth,
+                header: document.querySelector("header")?.scrollWidth || 0,
+                main: document.querySelector("main")?.scrollWidth || 0
+            })""")
+            assert layout["document"] <= width and layout["body"] <= width, (
+                f"{route} has horizontal overflow at {width}px: {layout}"
+            )
+        page.set_viewport_size({"width": 1440, "height": 1000})
+
     broken_links: list[str] = []
     for target in sorted(local_html_links):
         response = page.request.get(f"{base.scheme}://{base.netloc}{target}", timeout=10000)

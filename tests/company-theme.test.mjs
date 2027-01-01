@@ -88,3 +88,11 @@ test("legacy product section headings maintain high contrast", () => {
   const css = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
   assert.ok(css.includes("main .section h2,main .section h3{color:#f4f4f2!important}"));
 });
+
+test("tablet headers preserve every navigation link without horizontal overflow", () => {
+  const css = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
+  assert.match(css, /@media\(max-width:820px\) and \(min-width:651px\)/);
+  assert.match(css, /header \.bar,header \.topbar-in\{gap:12px!important\}/);
+  assert.match(css, /header \.nav\{gap:12px!important;min-width:0\}/);
+  assert.match(css, /header \.github,header \.github-link,header \.org\{display:none!important\}/);
+});

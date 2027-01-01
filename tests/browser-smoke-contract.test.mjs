@@ -92,9 +92,9 @@ test("browser smoke suite checks internal anchor targets against loaded page IDs
 
 test("keyboard skip navigation is exercised on every public HTML route", () => {
   const browser = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
-  assert.ok(browser.includes("for every public route"));
+  assert.ok(browser.includes("must reveal the skip link as the first keyboard stop"));
   assert.ok(browser.includes("skip_state"));
-  assert.ok(browser.includes("document.activeElement?.matches('main[tabindex="));
+  assert.ok(browser.includes("document.activeElement?.tagName === 'MAIN'"));
   assert.ok(browser.includes("Перейти до основного вмісту"));
 });
 

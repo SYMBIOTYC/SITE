@@ -70,7 +70,7 @@ def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
             f"{route} must reveal the skip link as the first keyboard stop: {skip_state}"
         )
         page.keyboard.press("Enter")
-        assert page.evaluate("document.activeElement?.matches('main[tabindex=\\"-1\\"]')"), (
+        assert page.evaluate("document.activeElement?.tagName === 'MAIN' && document.activeElement.tabIndex === -1"), (
             f"{route} skip link must move keyboard focus into main"
         )
         anchor_ids = set(page.locator("[id]").evaluate_all("(nodes) => nodes.map(node => node.id)"))

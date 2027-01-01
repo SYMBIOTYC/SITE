@@ -43,7 +43,7 @@ test("translation lookup preserves product names and falls back for unknown iden
 });
 
 test("every public page references both supplied brand assets and the language initializer", () => {
-  const rootPages = ["index.html", "projects.html", "releases.html"];
+  const rootPages = ["index.html", "projects.html", "releases.html", "404.html"];
   const productPages = fs.readdirSync(path.join(root, "products")).filter((name) => name.endsWith(".html")).map((name) => "products/" + name);
   const docPages = fs.readdirSync(path.join(root, "documentation")).filter((name) => name.endsWith(".html")).map((name) => "documentation/" + name);
   for (const page of [...rootPages, ...productPages, ...docPages]) {

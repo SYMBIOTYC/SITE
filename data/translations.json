@@ -1113,7 +1113,13 @@
       "SELECTED PROJECTS": "ОБРАНІ ПРОЄКТИ",
       "RELEASES": "РЕЛІЗИ",
       "ROADMAP": "ПЛАН РОЗВИТКУ",
-      "No public releases yet.": "Публічних релізів поки немає."
+      "No public releases yet.": "Публічних релізів поки немає.",
+      "404 · Page not found · SYMBIOTYC": "404 · Сторінку не знайдено · SYMBIOTYC",
+      "ERROR 404 · PAGE NOT FOUND": "ПОМИЛКА 404 · СТОРІНКУ НЕ ЗНАЙДЕНО",
+      "That page isn't here.": "Цієї сторінки немає.",
+      "The address may have changed, or the page may have been removed.": "Адресу могли змінити або сторінку видалити.",
+      "Read documentation ↗": "Читати документацію ↗",
+      "Helpful destinations": "Корисні посилання"
     },
     "ru": {
       "Documentation · SYMBIOTYC": "Документация · SYMBIOTYC",
@@ -2226,7 +2232,13 @@
       "SELECTED PROJECTS": "ИЗБРАННЫЕ ПРОЕКТЫ",
       "RELEASES": "РЕЛИЗЫ",
       "ROADMAP": "ПЛАН РАЗВИТИЯ",
-      "No public releases yet.": "Публичных релизов пока нет."
+      "No public releases yet.": "Публичных релизов пока нет.",
+      "404 · Page not found · SYMBIOTYC": "404 · Страница не найдена · SYMBIOTYC",
+      "ERROR 404 · PAGE NOT FOUND": "ОШИБКА 404 · СТРАНИЦА НЕ НАЙДЕНА",
+      "That page isn't here.": "Такой страницы здесь нет.",
+      "The address may have changed, or the page may have been removed.": "Адрес мог измениться или страница была удалена.",
+      "Read documentation ↗": "Открыть документацию ↗",
+      "Helpful destinations": "Полезные ссылки"
     },
     "fr": {
       "Documentation · SYMBIOTYC": "Documentation · SYMBIOTYC",
@@ -3339,7 +3351,13 @@
       "SELECTED PROJECTS": "PROJETS À LA UNE",
       "RELEASES": "PUBLICATIONS",
       "ROADMAP": "FEUILLE DE ROUTE",
-      "No public releases yet.": "Aucune publication publique pour le moment."
+      "No public releases yet.": "Aucune publication publique pour le moment.",
+      "404 · Page not found · SYMBIOTYC": "404 · Page introuvable · SYMBIOTYC",
+      "ERROR 404 · PAGE NOT FOUND": "ERREUR 404 · PAGE INTROUVABLE",
+      "That page isn't here.": "Cette page n’existe pas ici.",
+      "The address may have changed, or the page may have been removed.": "L’adresse a peut-être changé ou la page a été supprimée.",
+      "Read documentation ↗": "Lire la documentation ↗",
+      "Helpful destinations": "Liens utiles"
     },
     "zh": {
       "Documentation · SYMBIOTYC": "文档 · SYMBIOTYC",
@@ -4452,7 +4470,13 @@
       "SELECTED PROJECTS": "精选项目",
       "RELEASES": "发布记录",
       "ROADMAP": "路线图",
-      "No public releases yet.": "暂无公开发布记录。"
+      "No public releases yet.": "暂无公开发布记录。",
+      "404 · Page not found · SYMBIOTYC": "404 · 页面未找到 · SYMBIOTYC",
+      "ERROR 404 · PAGE NOT FOUND": "错误 404 · 页面未找到",
+      "That page isn't here.": "这里没有此页面。",
+      "The address may have changed, or the page may have been removed.": "该地址可能已更改，或页面已被删除。",
+      "Read documentation ↗": "阅读文档 ↗",
+      "Helpful destinations": "有用链接"
     }
   }
 }

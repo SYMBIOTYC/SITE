@@ -55,3 +55,26 @@ test("every public page references both supplied brand assets and the language i
   assert.ok(fs.existsSync(path.join(root, "assets/logo-symbiotyc-black.webp")));
   assert.ok(fs.existsSync(path.join(root, "assets/logo-symbiotyc-white.webp")));
 });
+
+test("the not-found page supports all five site languages", () => {
+  const html = fs.readFileSync(path.join(root, "404.html"), "utf8");
+  assert.match(html, /class=["']topbar-in["']/);
+  assert.match(html, /assets\/i18n\.mjs/);
+  assert.match(html, /id=["']site-language["']/);
+  assert.match(html, /Company home/);
+  assert.match(html, /Explore projects/);
+  assert.match(html, /Read documentation ↗/);
+
+  for (const locale of ["uk", "ru", "fr", "zh"]) {
+    const dictionary = data.languages[locale] || {};
+    for (const key of [
+      "ERROR 404 · PAGE NOT FOUND",
+      "That page isn't here.",
+      "The address may have changed, or the page may have been removed.",
+      "Read documentation ↗",
+      "Helpful destinations"
+    ]) {
+      assert.ok(dictionary[key], locale + " must translate 404 text: " + key);
+    }
+  }
+});

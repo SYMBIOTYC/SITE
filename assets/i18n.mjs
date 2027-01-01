@@ -3,7 +3,6 @@ const LANGUAGE_LABELS = { en: "EN", uk: "UK", ru: "RU", fr: "FR", zh: "中文" }
 const INTL_LOCALES = { en: "en-US", uk: "uk-UA", ru: "ru-RU", fr: "fr-FR", zh: "zh-CN" };
 let activeLocale = "en";
 let dictionaries = {};
-let translationData = {};
 const attributeSources = new WeakMap();
 
 export function resolveLocale(...candidates) {
@@ -20,6 +19,24 @@ export function translateText(value, locale = "en", source = dictionaries) {
   const text = String(value ?? "");
   if (locale === "en") return text;
   return source?.[locale]?.[text] || text;
+}
+
+async function loadLocaleDictionary(locale) {
+  if (locale === "en") {
+    dictionaries.en = {};
+    return dictionaries.en;
+  }
+  if (Object.hasOwn(dictionaries, locale)) return dictionaries[locale];
+  try {
+    const url = new URL(`../data/translations/${locale}.json`, import.meta.url);
+    const response = await fetch(url, { cache: "force-cache" });
+    if (!response.ok) throw new Error(`Translation dictionary returned HTTP ${response.status}`);
+    const dictionary = await response.json();
+    dictionaries[locale] = dictionary && typeof dictionary === "object" ? dictionary : {};
+  } catch {
+    dictionaries[locale] = {};
+  }
+  return dictionaries[locale];
 }
 
 export function getCurrentLocale() {
@@ -141,11 +158,14 @@ export function applyTranslations(root = globalThis.document?.body) {
 
 function bindLanguageSelector(select) {
   if (select.dataset.localeHandlerBound === "true") return;
-  select.addEventListener("change", () => {
-    activeLocale = resolveLocale(select.value);
+  select.addEventListener("change", async () => {
+    const nextLocale = resolveLocale(select.value);
+    await loadLocaleDictionary(nextLocale);
+    activeLocale = nextLocale;
     rememberLocale(activeLocale);
     setLocaleInUrl(activeLocale);
     applyTranslations(document.body);
+    updateMobileNavigationLabels();
   });
   select.dataset.localeHandlerBound = "true";
 }
@@ -167,6 +187,80 @@ function labelNavigationLandmarks() {
   for (const nav of document.querySelectorAll("nav")) {
     if (nav.hasAttribute("aria-label") || nav.hasAttribute("aria-labelledby")) continue;
     nav.setAttribute("aria-label", nav.closest("header") ? "Main navigation" : "Section navigation");
+  }
+}
+
+function mobileNavigationLabel(expanded) {
+  return translateText(expanded ? "Close navigation" : "Open navigation", activeLocale);
+}
+
+function updateMobileNavigationLabels() {
+  for (const button of document.querySelectorAll("header .mobile-nav-toggle")) {
+    const label = mobileNavigationLabel(button.getAttribute("aria-expanded") === "true");
+    button.setAttribute("aria-label", label);
+    button.title = label;
+  }
+}
+
+function mountMobileNavigation() {
+  for (const [index, header] of Array.from(document.querySelectorAll("header")).entries()) {
+    const container = header.querySelector(".bar, .topbar-in");
+    const nav = container?.querySelector("nav.nav");
+    if (!container || !nav) continue;
+
+    if (!nav.id) nav.id = `site-primary-navigation-${index + 1}`;
+    if (container.querySelector(".mobile-nav-toggle")) continue;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "mobile-nav-toggle";
+    button.setAttribute("aria-controls", nav.id);
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-label", mobileNavigationLabel(false));
+    button.title = mobileNavigationLabel(false);
+
+    const icon = document.createElement("span");
+    icon.className = "mobile-nav-icon";
+    icon.setAttribute("aria-hidden", "true");
+    button.append(icon);
+
+    const setOpen = (open, restoreFocus = false) => {
+      button.setAttribute("aria-expanded", String(open));
+      button.setAttribute("aria-label", mobileNavigationLabel(open));
+      button.title = mobileNavigationLabel(open);
+      document.body.classList.toggle("mobile-nav-open", open);
+      if (restoreFocus) button.focus();
+    };
+
+    button.addEventListener("click", () => {
+      setOpen(button.getAttribute("aria-expanded") !== "true");
+    });
+    nav.querySelectorAll("a[href]").forEach((link) => {
+      link.addEventListener("click", () => setOpen(false));
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+        setOpen(false, true);
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (button.getAttribute("aria-expanded") === "true" &&
+          !container.contains(event.target)) {
+        setOpen(false);
+      }
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 650 && button.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+      }
+    });
+
+    const languageControl = container.querySelector(".language-control");
+    if (languageControl) languageControl.after(button);
+    else {
+      const spacer = container.querySelector(".spacer");
+      (spacer || nav).after(button);
+    }
   }
 }
 
@@ -220,21 +314,14 @@ export async function initI18n() {
   if (!globalThis.document) return activeLocale;
   const queryLocale = new URLSearchParams(globalThis.location?.search || "").get("lang");
   activeLocale = resolveLocale(queryLocale, readStoredLocale(), browserLocales());
-  try {
-    const url = new URL("../data/translations.json", import.meta.url);
-    const response = await fetch(url, { cache: "no-cache" });
-    if (response.ok) {
-      translationData = await response.json();
-      dictionaries = translationData.languages || {};
-    }
-  } catch {
-    dictionaries = {};
-  }
+  await loadLocaleDictionary(activeLocale);
   mountSkipLink();
   labelNavigationLandmarks();
+  mountMobileNavigation();
   mountLanguageSelector();
   mountFooterMark();
   applyTranslations(document.body);
+  updateMobileNavigationLabels();
   const select = document.querySelector("#site-language");
   if (select) select.value = activeLocale;
   return activeLocale;

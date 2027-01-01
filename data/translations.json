@@ -1121,7 +1121,9 @@
       "Read documentation ↗": "Читати документацію ↗",
       "Helpful destinations": "Корисні посилання",
       "Skip to main content": "Перейти до основного вмісту",
-      "Section navigation": "Навігація розділу"
+      "Section navigation": "Навігація розділу",
+      "Open navigation": "Відкрити меню",
+      "Close navigation": "Закрити меню"
     },
     "ru": {
       "Documentation · SYMBIOTYC": "Документация · SYMBIOTYC",
@@ -2242,7 +2244,9 @@
       "Read documentation ↗": "Открыть документацию ↗",
       "Helpful destinations": "Полезные ссылки",
       "Skip to main content": "Перейти к основному содержимому",
-      "Section navigation": "Навигация по разделу"
+      "Section navigation": "Навигация по разделу",
+      "Open navigation": "Открыть меню",
+      "Close navigation": "Закрыть меню"
     },
     "fr": {
       "Documentation · SYMBIOTYC": "Documentation · SYMBIOTYC",
@@ -3363,7 +3367,9 @@
       "Read documentation ↗": "Lire la documentation ↗",
       "Helpful destinations": "Liens utiles",
       "Skip to main content": "Aller au contenu principal",
-      "Section navigation": "Navigation de section"
+      "Section navigation": "Navigation de section",
+      "Open navigation": "Ouvrir le menu",
+      "Close navigation": "Fermer le menu"
     },
     "zh": {
       "Documentation · SYMBIOTYC": "文档 · SYMBIOTYC",
@@ -4484,7 +4490,9 @@
       "Read documentation ↗": "阅读文档 ↗",
       "Helpful destinations": "有用链接",
       "Skip to main content": "跳至主要内容",
-      "Section navigation": "分区导航"
+      "Section navigation": "分区导航",
+      "Open navigation": "打开导航菜单",
+      "Close navigation": "关闭导航菜单"
     }
   }
 }

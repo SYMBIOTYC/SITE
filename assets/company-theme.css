@@ -601,3 +601,79 @@ main .doc-table{min-width:640px}
   main.main .doc-section{min-width:0!important;max-width:100%!important}
   main.main .doc-table-wrap{box-sizing:border-box;max-width:100%!important;overflow-x:auto!important}
 }
+
+
+/* Accessible mobile navigation */
+.mobile-nav-toggle{
+  display:none!important;
+  width:40px;
+  height:40px;
+  flex:0 0 40px;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  border:1px solid #3a3a36;
+  border-radius:999px;
+  background:#111110;
+  color:#f4f4f2;
+  cursor:pointer;
+}
+.mobile-nav-icon{
+  position:relative;
+  display:block;
+  width:16px;
+  height:2px;
+  border-radius:2px;
+  background:currentColor;
+}
+.mobile-nav-icon::before,.mobile-nav-icon::after{
+  content:"";
+  position:absolute;
+  left:0;
+  width:16px;
+  height:2px;
+  border-radius:2px;
+  background:currentColor;
+  transition:transform .16s ease;
+}
+.mobile-nav-icon::before{top:-5px}
+.mobile-nav-icon::after{top:5px}
+.mobile-nav-toggle[aria-expanded="true"] .mobile-nav-icon{background:transparent}
+.mobile-nav-toggle[aria-expanded="true"] .mobile-nav-icon::before{transform:translateY(5px) rotate(45deg)}
+.mobile-nav-toggle[aria-expanded="true"] .mobile-nav-icon::after{transform:translateY(-5px) rotate(-45deg)}
+@media(max-width:650px){
+  header .bar,header .topbar-in{position:relative!important;overflow:visible!important}
+  header .mobile-nav-toggle{display:inline-flex!important}
+  header .nav{display:none!important}
+  body.mobile-nav-open header .nav{
+    position:absolute!important;
+    top:calc(100% + 8px)!important;
+    left:0!important;
+    right:0!important;
+    z-index:10001!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:0!important;
+    max-height:calc(100svh - 100px);
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    padding:8px!important;
+    border:1px solid #30302d!important;
+    border-radius:14px!important;
+    background:#10100f!important;
+    box-shadow:0 18px 42px rgba(0,0,0,.48);
+  }
+  body.mobile-nav-open header .nav a,
+  body.mobile-nav-open header .nav a:nth-child(n){
+    display:flex!important;
+    width:100%;
+    min-height:44px;
+    align-items:center;
+    padding:12px 14px!important;
+    border-bottom:1px solid #292926;
+    color:#f4f4f2!important;
+    white-space:normal!important;
+  }
+  body.mobile-nav-open header .nav a:last-child{border-bottom:0}
+}

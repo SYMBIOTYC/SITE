@@ -107,3 +107,10 @@ test("legacy documentation breadcrumbs and lists maintain dark-theme contrast", 
   assert.match(css, /main \.crumb a\{color:#b8b8b2!important\}/);
   assert.match(css, /main \.steps,main \.hero p,main \.ref\{color:#b8b8b2!important\}/);
 });
+
+
+test("legacy documentation pages collapse header navigation and wrap long mobile headings", () => {
+  const css = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
+  assert.match(css, /@media\(max-width:450px\)\{[\s\S]*?header \.nav\{display:none!important\}/);
+  assert.match(css, /main \.hero h1\{white-space:normal!important;overflow-wrap:anywhere!important/);
+});

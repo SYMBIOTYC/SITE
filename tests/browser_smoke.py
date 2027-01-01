@@ -211,6 +211,7 @@ def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
 
     local_html_links: set[str] = set()
     local_html_fragments: set[tuple[str, str]] = set()
+    local_assets: set[str] = set()
     anchor_ids_by_path: dict[str, set[str]] = {}
     for file_path in html_pages:
         route = "/" + file_path.as_posix()
@@ -379,6 +380,19 @@ def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
                     target_path += "index.html"
                 local_html_fragments.add((target_path, unquote(target.fragment)))
 
+        asset_urls = page.evaluate("""() => Array.from(document.querySelectorAll(
+            "img[src], script[src], source[src], video[poster], " +
+            "link[rel='stylesheet'], link[rel='icon'], link[rel='apple-touch-icon'], link[rel='manifest']"
+        )).map((node) => node.src || node.href || node.poster).filter(Boolean)""")
+        for asset_url in asset_urls:
+            target = urlsplit(asset_url)
+            if target.scheme not in ("http", "https"):
+                continue
+            if target.netloc and target.netloc != base.netloc:
+                continue
+            local_assets.add(asset_url)
+
+
         if file_path.as_posix() == "documentation/sa-system-map.html":
             page.screenshot(path=str(OUTPUT_DIR / "documentation-system-map.png"), full_page=True)
         elif file_path.as_posix() == "products/symbiotyc-cloud.html":
@@ -426,13 +440,24 @@ def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
 
     assert not broken_links, "Broken internal HTML links:\\n" + "\\n".join(broken_links)
 
+    broken_assets: list[str] = []
+    for target in sorted(local_assets):
+        response = page.request.get(target, timeout=10000)
+        if response.status != 200:
+            broken_assets.append(f"{target} -> HTTP {response.status}")
+
+    assert not broken_assets, "Broken local assets:\\n" + "\\n".join(broken_assets)
+
     broken_fragments: list[str] = []
     for target_path, fragment in sorted(local_html_fragments):
         if fragment not in anchor_ids_by_path.get(target_path, set()):
             broken_fragments.append(f"{target_path}#{fragment}")
 
     assert not broken_fragments, "Broken internal anchor links:\\n" + "\\n".join(broken_fragments)
-    print(f"Audited {len(html_pages)} HTML pages and {len(local_html_links)} unique internal HTML links.")
+    print(
+        f"Audited {len(html_pages)} HTML pages, {len(local_html_links)} internal HTML links "
+        f"and {len(local_assets)} local assets."
+    )
 
 
 def expect_mobile_navigation(page, route: str, click_first_link: bool = False) -> None:

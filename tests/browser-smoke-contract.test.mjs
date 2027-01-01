@@ -167,3 +167,11 @@ test("performance lab covers four mobile routes and separates transfer, paint an
     "fieldCruxAvailable"
   ]) assert.ok(browser.includes(token), "mobile performance report must include " + token);
 });
+
+test("browser audit checks every referenced local image, stylesheet, script and site icon", () => {
+  const browser = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
+  assert.ok(browser.includes("local_assets"));
+  assert.ok(browser.includes("Broken local assets"));
+  assert.ok(browser.includes("link[rel='manifest']"));
+  assert.ok(browser.includes("link[rel='icon']"));
+});

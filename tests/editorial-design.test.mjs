@@ -74,5 +74,5 @@ test("hero artwork follows the SYMBIOTYC dark signal palette", () => {
 
 test("homepage exposes the company overview and product portfolio anchors", () => {
   assert.match(home, /class="hero editorial-hero" id="overview"/);
-  assert.match(home, /<h2 id="products">Built across the ecosystem\\.<\\/h2>/);
+  assert.match(home, /<h2 id="products">Built across the ecosystem\.<\/h2>/);
 });

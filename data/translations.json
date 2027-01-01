@@ -1119,7 +1119,9 @@
       "That page isn't here.": "Цієї сторінки немає.",
       "The address may have changed, or the page may have been removed.": "Адресу могли змінити або сторінку видалити.",
       "Read documentation ↗": "Читати документацію ↗",
-      "Helpful destinations": "Корисні посилання"
+      "Helpful destinations": "Корисні посилання",
+      "Skip to main content": "Перейти до основного вмісту",
+      "Section navigation": "Навігація розділу"
     },
     "ru": {
       "Documentation · SYMBIOTYC": "Документация · SYMBIOTYC",
@@ -2238,7 +2240,9 @@
       "That page isn't here.": "Такой страницы здесь нет.",
       "The address may have changed, or the page may have been removed.": "Адрес мог измениться или страница была удалена.",
       "Read documentation ↗": "Открыть документацию ↗",
-      "Helpful destinations": "Полезные ссылки"
+      "Helpful destinations": "Полезные ссылки",
+      "Skip to main content": "Перейти к основному содержимому",
+      "Section navigation": "Навигация по разделу"
     },
     "fr": {
       "Documentation · SYMBIOTYC": "Documentation · SYMBIOTYC",
@@ -3357,7 +3361,9 @@
       "That page isn't here.": "Cette page n’existe pas ici.",
       "The address may have changed, or the page may have been removed.": "L’adresse a peut-être changé ou la page a été supprimée.",
       "Read documentation ↗": "Lire la documentation ↗",
-      "Helpful destinations": "Liens utiles"
+      "Helpful destinations": "Liens utiles",
+      "Skip to main content": "Aller au contenu principal",
+      "Section navigation": "Navigation de section"
     },
     "zh": {
       "Documentation · SYMBIOTYC": "文档 · SYMBIOTYC",
@@ -4476,7 +4482,9 @@
       "That page isn't here.": "这里没有此页面。",
       "The address may have changed, or the page may have been removed.": "该地址可能已更改，或页面已被删除。",
       "Read documentation ↗": "阅读文档 ↗",
-      "Helpful destinations": "有用链接"
+      "Helpful destinations": "有用链接",
+      "Skip to main content": "跳至主要内容",
+      "Section navigation": "分区导航"
     }
   }
 }

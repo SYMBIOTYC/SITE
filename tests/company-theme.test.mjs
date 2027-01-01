@@ -114,3 +114,9 @@ test("legacy documentation pages collapse header navigation and wrap long mobile
   assert.match(css, /@media\(max-width:450px\)\{[\s\S]*?header \.nav\{display:none!important\}/);
   assert.match(css, /main \.hero h1\{white-space:normal!important;overflow-wrap:anywhere!important/);
 });
+
+
+test("documentation hero copy meets dark-theme contrast requirements", () => {
+  const css = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
+  assert.match(css, /main \.page-hero p\{color:#b8b8b2!important\}/);
+});

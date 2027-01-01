@@ -571,3 +571,7 @@ main .steps,main .hero p,main .ref{color:#b8b8b2!important}
   main .hero h1{white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important}
   main.main,main.main .hero{min-width:0!important}
 }
+
+
+/* Introductory documentation copy must remain readable on the dark background */
+main .page-hero p{color:#b8b8b2!important}

@@ -12,7 +12,7 @@ SYMBIOTYC develops web applications, AI-powered SaaS products, animation softwar
 - `releases.html` — company release history with per-product filtering.
 - `documentation/` — product guides plus public summaries of the SA System Map, architecture, project lifecycle, infrastructure and integration status adapted from the private SA-Wiki.
 - `data/translations.json` and `assets/i18n.mjs` — five-language interface and content dictionaries (English, Ukrainian, Russian, French and Simplified Chinese), browser-language detection and a persistent language selector.
-- `assets/logo-symbiotyc-black.png` / `assets/logo-symbiotyc-white.png` — supplied transparent company marks for light and dark surfaces.
+- `assets/logo-symbiotyc-black.webp` / `assets/logo-symbiotyc-white.webp` — supplied transparent company marks for light and dark surfaces.
 - `assets/hero-art.svg`, `assets/creative-art.svg`, `assets/ai-art.svg`, `assets/cloud-art.svg` — original responsive editorial artwork used across the homepage, product cards and detail pages.
 - `assets/company-theme.css` — shared responsive visual system for a clean, minimal corporate interface.
 - `data/projects.json` — dated project and repository inventory sourced from Ecosystem-Registry.

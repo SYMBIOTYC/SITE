@@ -42,10 +42,10 @@ test("every public page references both supplied brand assets and the language i
   const docPages = fs.readdirSync(path.join(root, "documentation")).filter((name) => name.endsWith(".html")).map((name) => "documentation/" + name);
   for (const page of [...rootPages, ...productPages, ...docPages]) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
-    assert.ok(html.includes("logo-symbiotyc-black.png"), page + " must show the supplied black logo");
+    assert.ok(html.includes("logo-symbiotyc-black.webp"), page + " must show the supplied black logo");
     assert.ok(html.includes("i18n.mjs"), page + " must load language support");
     assert.match(html, /lang="en"/, page + " must retain English as the source language");
   }
-  assert.ok(fs.existsSync(path.join(root, "assets/logo-symbiotyc-black.png")));
-  assert.ok(fs.existsSync(path.join(root, "assets/logo-symbiotyc-white.png")));
+  assert.ok(fs.existsSync(path.join(root, "assets/logo-symbiotyc-black.webp")));
+  assert.ok(fs.existsSync(path.join(root, "assets/logo-symbiotyc-white.webp")));
 });

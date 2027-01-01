@@ -180,7 +180,7 @@ function mountFooterMark() {
   mark.className = "footer-symbol";
   mark.setAttribute("aria-hidden", "true");
   const image = document.createElement("img");
-  image.src = base + "assets/logo-symbiotyc-white.png";
+  image.src = base + "assets/logo-symbiotyc-white.webp";
   image.alt = "";
   image.width = 19;
   image.height = 19;

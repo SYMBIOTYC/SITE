@@ -17,11 +17,18 @@ function htmlFiles(directory = root, relative = "") {
   }).sort();
 }
 
-function metaContent(html, name, attribute = "name") {
-  const escaped = name.replace(/[.*+?^$\{\}()|[\]\\]/g, "\\$&");
-  const match = html.match(new RegExp("<meta\\s+" + attribute + "=[\\"']" + escaped + "[\\"'][^>]*content=[\\"']([^\\"']*)[\\"']", "i"))
-    || html.match(new RegExp("<meta\\s+content=[\\"']([^\\"']*)[\\"'][^>]*" + attribute + "=[\\"']" + escaped + "[\\"']", "i"));
-  return match?.[1] || "";
+function attribute(tag, name) {
+  return tag.match(new RegExp("\\b" + name + "\\s*=\\s*[\"']([^\"']*)[\"']", "i"))?.[1] || "";
+}
+
+function findMeta(html, key, value) {
+  return (html.match(/<meta\\b[^>]*>/gi) || [])
+    .find((tag) => attribute(tag, key) === value);
+}
+
+function findLink(html, key, value) {
+  return (html.match(/<link\\b[^>]*>/gi) || [])
+    .find((tag) => attribute(tag, key) === value);
 }
 
 test("every public page has unique canonical and share metadata", () => {
@@ -30,19 +37,20 @@ test("every public page has unique canonical and share metadata", () => {
   assert.ok(pages.length >= 25, "audit should cover the complete public site");
   for (const page of pages) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
-    const title = html.match(/<title>\s*([^<]+?)\s*<\/title>/i)?.[1];
-    const description = metaContent(html, "description");
-    const canonical = html.match(/<link\\s+rel=["']canonical["']\\s+href=["']([^"']+)["']/i)?.[1]
-      || html.match(/<link\\s+href=["']([^"']+)["']\\s+rel=["']canonical["']/i)?.[1];
-    const ogTitle = metaContent(html, "og:title", "property");
-    const ogDescription = metaContent(html, "og:description", "property");
-    const ogUrl = metaContent(html, "og:url", "property");
+    const title = html.match(/<title>\\s*([^<]+?)\\s*<\\/title>/i)?.[1]?.trim();
+    const description = attribute(findMeta(html, "name", "description") || "", "content");
+    const canonical = attribute(findLink(html, "rel", "canonical") || "", "href");
+    const ogTitle = attribute(findMeta(html, "property", "og:title") || "", "content");
+    const ogDescription = attribute(findMeta(html, "property", "og:description") || "", "content");
+    const ogUrl = attribute(findMeta(html, "property", "og:url") || "", "content");
     assert.ok(title, page + " must have a page title");
     assert.ok(description.length >= 50, page + " must have a useful meta description");
     assert.ok(canonical, page + " must have a canonical URL");
-    assert.ok(ogTitle, page + " must have Open Graph title");
-    assert.ok(ogDescription, page + " must have Open Graph description");
-    assert.ok(ogUrl, page + " must have Open Graph URL");
+    assert.ok(ogTitle, page + " must have an Open Graph title");
+    assert.ok(ogDescription, page + " must have an Open Graph description");
+    assert.ok(ogUrl, page + " must have an Open Graph URL");
+    assert.equal(ogTitle, title, page + " Open Graph title must match the page title");
+    assert.equal(ogDescription, description, page + " Open Graph description must match the meta description");
     assert.equal(canonical, ogUrl, page + " canonical and Open Graph URL must match");
     assert.ok(canonical.startsWith(siteOrigin + "/"), page + " canonical must use HTTPS on the primary domain");
     canonicals.push(canonical);
@@ -54,9 +62,9 @@ test("robots and XML sitemap cover every public HTML page", () => {
   const pages = htmlFiles();
   const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
   const robots = fs.readFileSync(path.join(root, "robots.txt"), "utf8");
-  assert.match(robots, /^User-agent: \\*$/m);
-  assert.match(robots, /^Sitemap: https:\\/\\/symbiotyc\\.net\\/sitemap\\.xml$/m);
-  assert.match(sitemap, /<urlset[^>]+xmlns=["']http:\\/\\/www\\.sitemaps\\.org\\/schemas\\/sitemap\\/0\\.9["']/);
+  assert.ok(robots.includes("User-agent: *"));
+  assert.ok(robots.includes("Sitemap: https://symbiotyc.net/sitemap.xml"));
+  assert.ok(sitemap.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'));
   for (const page of pages) {
     const pathUrl = page === "index.html" ? "/" : "/" + page;
     assert.ok(sitemap.includes("<loc>" + siteOrigin + pathUrl + "</loc>"), page + " must be listed in sitemap.xml");

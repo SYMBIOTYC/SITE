@@ -136,3 +136,18 @@ test("mobile menu browser checks cover open, Escape, route selection and focus r
   assert.ok(browser.includes("mobile-nav-open"));
   assert.ok(browser.includes("return focus to the menu toggle"));
 });
+
+
+test("browser smoke suite records mobile performance metrics and enforces a transfer budget", () => {
+  const browser = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
+  for (const token of [
+    "def audit_page_performance(",
+    "performance-report.json",
+    "firstContentfulPaintMs",
+    "largestContentfulPaintMs",
+    "cumulativeLayoutShift",
+    "syntheticInteractionMaxMs",
+    "transferBudgetBytes",
+    "translationRequests"
+  ]) assert.ok(browser.includes(token), "performance audit must report " + token);
+});

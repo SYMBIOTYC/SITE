@@ -1,0 +1,84 @@
+name: Publish company release
+
+on:
+  workflow_dispatch:
+    inputs:
+      product:
+        description: Product name shown in the public release feed
+        required: true
+        type: string
+      product_slug:
+        description: Stable identifier, for example ai-workbench
+        required: true
+        type: string
+      version:
+        description: Semantic version, for example 1.4.0
+        required: true
+        type: string
+      channel:
+        description: Release channel
+        required: true
+        type: choice
+        options:
+          - stable
+          - beta
+        default: stable
+      title:
+        description: Release title
+        required: true
+        type: string
+      summary:
+        description: Short public summary
+        required: true
+        type: string
+      notes:
+        description: Full release notes (plain text)
+        required: true
+        type: string
+      url:
+        description: Optional HTTPS link to the product release
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: company-release-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate release tooling
+        run: node --test tests/*.test.mjs
+      - name: Add release to public feed
+        env:
+          RELEASE_PRODUCT: \${{ inputs.product }}
+          RELEASE_PRODUCT_SLUG: \${{ inputs.product_slug }}
+          RELEASE_VERSION: \${{ inputs.version }}
+          RELEASE_CHANNEL: \${{ inputs.channel }}
+          RELEASE_TITLE: \${{ inputs.title }}
+          RELEASE_SUMMARY: \${{ inputs.summary }}
+          RELEASE_NOTES: \${{ inputs.notes }}
+          RELEASE_URL: \${{ inputs.url }}
+        run: node scripts/publish-release.mjs
+      - name: Commit and push release entry
+        env:
+          RELEASE_PRODUCT_SLUG: \${{ inputs.product_slug }}
+          RELEASE_VERSION: \${{ inputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/releases.json
+          git commit -m "release: publish \${RELEASE_PRODUCT_SLUG} \${RELEASE_VERSION}"
+          git push origin HEAD:main

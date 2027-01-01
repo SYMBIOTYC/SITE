@@ -15,6 +15,7 @@ test("every catalog project has a valid detail page and documented interfaces", 
   for (const product of catalog.products) {
     assert.equal(isValidProduct(product), true, product.slug + " must satisfy the public product contract");
     assert.equal(fs.existsSync(path.join(root, "products", product.slug + ".html")), true, product.slug + " detail page must exist");
+    assert.equal(fs.existsSync(path.join(root, "documentation", product.docPath)), true, product.slug + " documentation page must exist");
   }
 });
 

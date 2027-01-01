@@ -99,3 +99,34 @@ test("homepage exposes valid Schema.org organization metadata", () => {
   assert.equal(organization.email, "contact@symbiotyc.net");
   assert.deepEqual(organization.sameAs, ["https://github.com/SYMBIOTYC"]);
 });
+
+test("every public page advertises the shared favicon, web manifest and touch icon", () => {
+  for (const page of htmlFiles()) {
+    const html = fs.readFileSync(path.join(root, page), "utf8");
+    assert.match(html, /<link rel=["']icon["'] type=["']image\/svg\+xml["'] href=["']\/favicon\.svg["']/i, page + " must load the shared SVG favicon");
+    assert.match(html, /<link rel=["']manifest["'] href=["']\/site\.webmanifest["']/i, page + " must load the web app manifest");
+    assert.match(html, /<link rel=["']apple-touch-icon["'] href=["']\/assets\/logo-symbiotyc-white\.png["']/i, page + " must expose the supplied touch icon");
+  }
+});
+
+test("favicon and web manifest use the company dark identity and valid icon resources", () => {
+  const faviconPath = path.join(root, "favicon.svg");
+  const manifestPath = path.join(root, "site.webmanifest");
+  assert.ok(fs.existsSync(faviconPath), "a root SVG favicon must exist");
+  assert.ok(fs.existsSync(manifestPath), "a root web manifest must exist");
+  const favicon = fs.readFileSync(faviconPath, "utf8");
+  assert.match(favicon, /<svg[^>]*viewBox=["']0 0 64 64["']/);
+  assert.match(favicon, /fill=["']#080808["']/i);
+  assert.match(favicon, /logo-symbiotyc-white\.png/);
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+  assert.equal(manifest.name, "SYMBIOTYC");
+  assert.equal(manifest.short_name, "SYMBIOTYC");
+  assert.equal(manifest.start_url, "/");
+  assert.equal(manifest.display, "standalone");
+  assert.equal(manifest.theme_color, "#080808");
+  assert.equal(manifest.background_color, "#080808");
+  assert.ok(Array.isArray(manifest.icons) && manifest.icons.length > 0);
+  for (const icon of manifest.icons) {
+    assert.ok(fs.existsSync(path.join(root, icon.src.replace(/^\//, ""))), icon.src + " must exist");
+  }
+});

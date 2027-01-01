@@ -44,10 +44,10 @@ test("browser screenshot output matches the upload artifact directory", () => {
 
 test("browser smoke suite audits every public page and checks internal HTML links", () => {
   const script = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
-  assert.match(script, /def audit_all_public_pages\\(page, runtime_errors/);
-  assert.match(script, /Path\\("\\."\\)\\.rglob\\("\\*\\.html"\\)/);
-  assert.match(script, /company-theme\\.css/);
-  assert.match(script, /Broken internal HTML links/);
-  assert.match(script, /documentation\\/sa-system-map\\.html/);
-  assert.match(script, /products\\/symbiotyc-cloud\\.html/);
-});
+  assert.ok(script.includes("def audit_all_public_pages(page, runtime_errors"));
+  assert.ok(script.includes('Path(".").rglob("*.html")'));
+  assert.ok(script.includes("company-theme.css"));
+  assert.ok(script.includes("Broken internal HTML links"));
+  assert.ok(script.includes("documentation/sa-system-map.html"));
+  assert.ok(script.includes("products/symbiotyc-cloud.html"));
+});;

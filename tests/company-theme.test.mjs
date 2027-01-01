@@ -64,5 +64,5 @@ test("all public HTML pages load the shared dark company theme", () => {
   }
 
   const css = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
-  assert.match(css, /html,body\\{background:#080808!important;color:#f4f4f2!important\\}/i);
+  assert.ok(css.includes("html,body{background:#080808!important;color:#f4f4f2!important}"));
 });

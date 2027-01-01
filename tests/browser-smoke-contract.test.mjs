@@ -157,7 +157,7 @@ test("performance lab covers four mobile routes and separates transfer, paint an
   const browser = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
   for (const token of [
     "PERFORMANCE_ROUTES",
-    "width": 390,
+    '"width": 390',
     "navigationTransferBytes",
     "eventTimingMaxMs",
     "scriptTransferBytes",

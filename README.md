@@ -53,3 +53,13 @@ Edit `data/roadmap.json` and commit the change to `main`. Supported statuses are
 ## Deployment and tests
 
 Push to `main`. `.github/workflows/pages.yml` runs the complete Node.js test suite and deploys the repository root to GitHub Pages.
+
+## Agent skills
+
+The repository vendors two task-relevant skills from [anthropics/skills](https://github.com/anthropics/skills), under Apache-2.0. They are stored in the Claude Code project skill layout and can be invoked by compatible agents:
+
+- `.claude/skills/frontend-design/SKILL.md` — deliberate visual direction, typography, responsive layout, accessibility and design critique. Use when changing the site UI.
+- `.claude/skills/webapp-testing/SKILL.md` — Playwright-based browser verification, DOM inspection, screenshots and console checks. Use for site runtime and regression testing.
+
+The original per-skill `LICENSE.txt` files are retained beside each skill. These are agent instructions, not website runtime dependencies. Anthropic's other skills are not copied wholesale: document-generation and Anthropic-brand skills are not relevant to this static company website.
+

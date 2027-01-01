@@ -18,9 +18,9 @@ function htmlFiles(directory = root, relative = "") {
 }
 
 function attribute(tag, name) {
-  const doubleQuoted = tag.match(new RegExp(\`${name}\\s*=\\s*"([^"]*)"\`, "i"));
-  const singleQuoted = tag.match(new RegExp(\`${name}\\s*=\\s*'([^']*)'\`, "i"));
-  return doubleQuoted?.[1] ?? singleQuoted?.[1] ?? "";
+  const found = [...tag.matchAll(/([a-z-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)]
+    .find((match) => match[1].toLowerCase() === name.toLowerCase());
+  return found?.[2] ?? found?.[3] ?? "";
 }
 
 function findMeta(html, key, value) {

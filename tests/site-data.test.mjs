@@ -25,3 +25,18 @@ test("groups roadmap items in a stable workflow order", () => {
   ]);
   assert.deepEqual(groups.map((group) => group.status), ["IN_PROGRESS", "IN_REVIEW", "PLANNED", "RELEASED"]);
 });
+
+test("validates product detail page paths", () => {
+  assert.equal(isValidProduct({
+    slug:"spine-link",name:"Spine-Link",category:"Animation delivery",
+    tagline:"Share animation previews.",summary:"A product summary.",description:"A complete product description.",
+    publicUrl:"https://spine-link.vercel.app/",repoUrl:"https://github.com/vladleopold/spine-link",
+    docPath:"spine-link.html",interfaces:[["Preview","Open a preview."]],
+    capabilities:["Preview"],boundaries:["Runtime checks remain separate."]
+  }), true);
+  assert.equal(isValidProduct({
+    slug:"bad",name:"Bad",category:"Animation delivery",tagline:"x",summary:"x",description:"x",
+    publicUrl:"javascript:alert(1)",repoUrl:"https://github.com/example/repo",
+    docPath:"../../bad.html",interfaces:[["x","y"]],capabilities:["x"],boundaries:["x"]
+  }), false);
+});

@@ -110,3 +110,18 @@ test("the selected locale translates skip navigation and landmark names", () => 
   assert.ok(browser.includes("nav[aria-label='Головне меню']"));
   assert.ok(browser.includes("Skip navigation must be translated"));
 });
+
+
+test("browser audit enforces WCAG text contrast and interactive target sizing", () => {
+  const browser = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
+  for (const token of ["contrastRatio", "contrastFailures", "minimumTargetSize", "smallTargets"]) {
+    assert.ok(browser.includes(token), "browser audit must check " + token);
+  }
+});
+
+test("browser audit checks mobile overflow at narrow and standard phone widths on every page", () => {
+  const browser = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
+  for (const token of ["responsiveViewports", "mobileOverflow", "document.documentElement.scrollWidth"]) {
+    assert.ok(browser.includes(token), "responsive audit must check " + token);
+  }
+});

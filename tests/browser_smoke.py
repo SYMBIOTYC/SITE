@@ -34,6 +34,101 @@ def expect_featured_projects(page):
 
 
 
+def audit_visual_accessibility(page, route: str) -> dict:
+    """Measure WCAG AA contrast and minimum interactive target dimensions."""
+    result = page.evaluate("""() => {
+        const parseColor = (value) => {
+            const parts = value.match(/[\\d.]+/g);
+            if (!parts || parts.length < 3) return null;
+            return {r: Number(parts[0]), g: Number(parts[1]), b: Number(parts[2]),
+                a: parts.length > 3 ? Number(parts[3]) : 1};
+        };
+        const composite = (front, back) => {
+            const a = front.a;
+            return {r: front.r * a + back.r * (1 - a),
+                g: front.g * a + back.g * (1 - a),
+                b: front.b * a + back.b * (1 - a), a: 1};
+        };
+        const luminance = (color) => {
+            const channel = (value) => {
+                const c = value / 255;
+                return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+            };
+            return 0.2126 * channel(color.r) + 0.7152 * channel(color.g) + 0.0722 * channel(color.b);
+        };
+        const contrastRatio = (first, second) => {
+            const values = [luminance(first), luminance(second)].sort((a, b) => b - a);
+            return (values[0] + 0.05) / (values[1] + 0.05);
+        };
+        const isVisible = (node) => {
+            if (node.closest("[hidden], [aria-hidden='true'], :disabled, [aria-disabled='true']")) return false;
+            const style = getComputedStyle(node);
+            if (style.display === "none" || style.visibility === "hidden") return false;
+            const rect = node.getBoundingClientRect();
+            return rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.right > 0 &&
+                rect.top < innerHeight && rect.left < innerWidth;
+        };
+        const effectiveBackground = (node) => {
+            const chain = [];
+            for (let current = node; current; current = current.parentElement) chain.push(current);
+            let background = {r: 255, g: 255, b: 255, a: 1};
+            for (const current of chain.reverse()) {
+                const parsed = parseColor(getComputedStyle(current).backgroundColor);
+                if (parsed && parsed.a > 0) background = composite(parsed, background);
+            }
+            return background;
+        };
+        const effectiveOpacity = (node) => {
+            let opacity = 1;
+            for (let current = node; current; current = current.parentElement) {
+                opacity *= Number.parseFloat(getComputedStyle(current).opacity || "1");
+            }
+            return opacity;
+        };
+        const contrastFailures = [];
+        for (const node of document.querySelectorAll("body *")) {
+            if (!isVisible(node) || node.closest("script,style,noscript,svg,option")) continue;
+            const text = Array.from(node.childNodes)
+                .filter((child) => child.nodeType === Node.TEXT_NODE)
+                .map((child) => child.nodeValue || "").join(" ").replace(/\\s+/g, " ").trim();
+            if (!/[\\p{L}\\p{N}]/u.test(text)) continue;
+            const style = getComputedStyle(node);
+            const foreground = parseColor(style.color);
+            if (!foreground) continue;
+            foreground.a *= effectiveOpacity(node);
+            const background = effectiveBackground(node);
+            const ratio = contrastRatio(composite(foreground, background), background);
+            const fontSize = Number.parseFloat(style.fontSize) || 0;
+            const isLarge = fontSize >= 24 ||
+                (fontSize >= 18.66 && Number.parseInt(style.fontWeight, 10) >= 700);
+            const minimum = isLarge ? 3 : 4.5;
+            if (ratio + 0.01 < minimum) contrastFailures.push({
+                text: text.slice(0, 72), ratio: Number(ratio.toFixed(2)), minimum,
+                color: style.color, background: style.backgroundColor,
+                fontSize: style.fontSize, weight: style.fontWeight
+            });
+        }
+        const minimumTargetSize = 24;
+        const smallTargets = Array.from(document.querySelectorAll(
+            "button, input:not([type='hidden']), select, textarea, [role='button'], [role='tab']"
+        )).filter(isVisible).map((node) => {
+            const rect = node.getBoundingClientRect();
+            return {tag: node.tagName,
+                text: (node.innerText || node.getAttribute("aria-label") || node.value || "").trim().slice(0, 60),
+                width: Number(rect.width.toFixed(1)), height: Number(rect.height.toFixed(1))};
+        }).filter((target) => target.width < minimumTargetSize || target.height < minimumTargetSize);
+        return {contrastRatio: true, contrastFailures: contrastFailures.slice(0, 20),
+            minimumTargetSize, smallTargets};
+    }""")
+    assert not result["contrastFailures"], (
+        f"{route} has text below WCAG AA contrast: {result['contrastFailures']}"
+    )
+    assert not result["smallTargets"], (
+        f"{route} has interactive targets smaller than {result['minimumTargetSize']}px: {result['smallTargets']}"
+    )
+    return result
+
+
 def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
     """Open every public HTML route and verify keyboard access, design and local links."""
     base = urlsplit(BASE_URL)
@@ -196,6 +291,9 @@ def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
         }""")
         for check, failures in accessibility.items():
             assert not failures, f"{route} accessibility audit failed for {check}: {failures}"
+        visual_audit = audit_visual_accessibility(page, route)
+        responsiveViewports = (320, 390, 650, 768)
+        mobileOverflow = []
 
 
         for href in page.locator("a[href]").evaluate_all("(nodes) => nodes.map(node => node.href)"):

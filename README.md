@@ -11,7 +11,7 @@ SYMBIOTYC develops web applications, AI-powered SaaS products, animation softwar
 - `projects.html` — full-width visual grid of all 82 repositories, unique project artwork generated from each repository identity, search and ownership filters, expandable full descriptions, and pagination at 10 projects per page. The company filter shows 35 SYMBIOTYC and SpineAnimator repositories.
 - `releases.html` — company release history with per-product filtering.
 - `documentation/` — product guides plus public summaries of the SA System Map, architecture, project lifecycle, infrastructure and integration status adapted from the private SA-Wiki.
-- `data/translations.json` and `assets/i18n.mjs` — five-language interface and content dictionaries (English, Ukrainian, Russian, French and Simplified Chinese), browser-language detection and a persistent language selector.
+- `data/translations.json` — reviewed translation source; `data/translations/<locale>.json` — per-language runtime dictionaries loaded only when a non-English locale is selected. English loads no translation file. `assets/i18n.mjs` handles browser-language detection, a persistent language selector and an accessible mobile menu.
 - `assets/logo-symbiotyc-black.webp` / `assets/logo-symbiotyc-white.webp` — supplied transparent company marks for light and dark surfaces.
 - `assets/hero-art.svg`, `assets/creative-art.svg`, `assets/ai-art.svg`, `assets/cloud-art.svg` — original responsive editorial artwork. `assets/projects-data.mjs` creates distinct SVG project cover art from each inventory entry without shipping 82 separate image files; `assets/project-cards.mjs` renders accessible expandable cards.
 - `assets/company-theme.css` — shared responsive dark visual system, five-column desktop project grids and compact mobile layouts.
@@ -61,7 +61,7 @@ The deployment gate checks:
 - The homepage renders nine featured projects in the five-column desktop layout, with the hero artwork loaded.
 - Project filtering, search, pagination and language persistence work.
 - Product and documentation pages, the noindex 404 page, mobile layouts and browser runtime errors are checked.
-- Browser screenshots are uploaded as the `symbiotyc-browser-smoke` Actions artifact (seven-day retention).
+- Browser screenshots and `performance-report.json` are uploaded as the `symbiotyc-browser-smoke` Actions artifact (seven-day retention).\n- The mobile Chromium lab records FCP, LCP, CLS, Event Timing, document/resource transfer sizes and largest resources on four routes. Lab values are not field CrUX p75 data.
 
 Run the checks locally:
 

@@ -135,5 +135,5 @@ test("rapid locale changes ignore stale dictionary requests and use normal HTTP 
   assert.match(source, /let localeChangeSequence = 0/);
   assert.match(source, /const requestId = \+\+localeChangeSequence/);
   assert.match(source, /if \(requestId !== localeChangeSequence\) return/);
-  assert.doesNotMatch(source, /cache:\\s*["']force-cache["']/);
+  assert.doesNotMatch(source, /force-cache/);
 });

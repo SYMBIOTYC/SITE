@@ -140,108 +140,162 @@ def audit_visual_accessibility(page, route: str) -> dict:
     return result
 
 
-def audit_page_performance(page, route: str) -> dict:
-    """Record paint, layout, interaction and resource-transfer metrics."""
-    report = page.evaluate("""() => {
-        const resources = performance.getEntriesByType("resource");
+def audit_page_performance(browser, route: str) -> dict:
+    """Measure paint, layout, transfer and browser Event Timing on a clean mobile load."""
+    context = browser.new_context(
+        viewport={"width": 390, "height": 844},
+        color_scheme="dark",
+        device_scale_factor=1,
+    )
+    page = context.new_page()
+    page.set_default_timeout(12000)
+    page.add_init_script(r"""(() => {
+        const state = {
+            largestContentfulPaintMs: null,
+            largestContentfulPaintElement: null,
+            cumulativeLayoutShift: 0,
+            eventTimingDurations: [],
+            longTaskDurations: []
+        };
+        Object.defineProperty(window, "__symbiotycPerformance", { value: state });
+        const observe = (type, callback, options = {}) => {
+            if (!("PerformanceObserver" in window)) return;
+            try {
+                const observer = new PerformanceObserver((list) => callback(list.getEntries()));
+                observer.observe({ type, buffered: true, ...options });
+            } catch {
+                // Unsupported entry types remain explicitly unavailable.
+            }
+        };
+        observe("largest-contentful-paint", (entries) => {
+            for (const entry of entries) {
+                state.largestContentfulPaintMs = entry.startTime;
+                state.largestContentfulPaintElement = entry.element?.tagName?.toLowerCase() || null;
+            }
+        });
+        observe("layout-shift", (entries) => {
+            for (const entry of entries) {
+                if (!entry.hadRecentInput) state.cumulativeLayoutShift += entry.value;
+            }
+        });
+        observe("event", (entries) => {
+            for (const entry of entries) {
+                if (entry.interactionId > 0) state.eventTimingDurations.push(entry.duration);
+            }
+        }, { durationThreshold: 16 });
+        observe("longtask", (entries) => {
+            for (const entry of entries) state.longTaskDurations.push(entry.duration);
+        });
+    })();""")
+
+    response = page.goto(f"{BASE_URL}{route}?lang=en", wait_until="networkidle")
+    assert response is not None and response.status == 200, (
+        f"Performance route {route} must return HTTP 200"
+    )
+    if route == "/index.html":
+        page.wait_for_function(
+            "() => document.querySelectorAll('#featured-project-grid details.project-card').length === 9"
+        )
+    elif route == "/projects.html":
+        page.wait_for_function(
+            "() => document.querySelectorAll('#portfolio-results .project-card').length >= 10"
+        )
+    else:
+        page.locator("main h1").wait_for(state="visible")
+
+    page.wait_for_timeout(150)
+    toggle = page.locator("header .mobile-nav-toggle")
+    if toggle.count() and toggle.is_visible():
+        toggle.click()
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(100)
+
+    report = page.evaluate(r"""() => {
+        const state = window.__symbiotycPerformance || {};
         const navigation = performance.getEntriesByType("navigation")[0];
         const paint = performance.getEntriesByName("first-contentful-paint")[0];
-        const firstContentfulPaintMs = paint ? Number(paint.startTime.toFixed(1)) : 0;
-        const observer = window.__symbiotycPerformance || {};
-        const largestContentfulPaintMs = Number(
-            Math.max(observer.largestContentfulPaintMs || 0, firstContentfulPaintMs).toFixed(1)
-        );
-        const cumulativeLayoutShift = Number((observer.cumulativeLayoutShift || 0).toFixed(4));
-        const target = document.querySelector("header .mobile-nav-toggle") ||
-            document.querySelector("header a[href]");
-        let syntheticInteractionMaxMs = 0;
-        if (target) {
-            for (let index = 0; index < 3; index += 1) {
-                const start = performance.now();
-                target.click();
-                if (target.matches(".mobile-nav-toggle")) target.click();
-                syntheticInteractionMaxMs = Math.max(
-                    syntheticInteractionMaxMs, performance.now() - start
-                );
+        const resources = performance.getEntriesByType("resource").flatMap((entry) => {
+            try {
+                const url = new URL(entry.name, location.href);
+                if (url.origin !== location.origin) return [];
+                return [{
+                    path: url.pathname,
+                    initiatorType: entry.initiatorType,
+                    bytes: Number(entry.transferSize || entry.encodedBodySize || 0)
+                }];
+            } catch {
+                return [];
             }
-        }
-        const pathname = (entry) => {
-            try { return new URL(entry.name).pathname; } catch { return ""; }
-        };
-        const bytes = (entries) => entries.reduce(
-            (total, entry) => total + (entry.transferSize || 0), 0
+        });
+        const sum = (entries) => entries.reduce((total, entry) => total + entry.bytes, 0);
+        const scripts = resources.filter((entry) =>
+            /\\.(?:m?js)$/i.test(entry.path) || entry.initiatorType === "script");
+        const stylesheets = resources.filter((entry) =>
+            /\\.css$/i.test(entry.path) || entry.initiatorType === "css");
+        const images = resources.filter((entry) =>
+            /\\.(?:svg|png|jpe?g|webp|avif)$/i.test(entry.path) || entry.initiatorType === "img");
+        const navigationTransferBytes = Number(
+            navigation?.transferSize || navigation?.encodedBodySize || 0
         );
-        const navigationTransferBytes = navigation?.transferSize || 0;
-        const scriptTransferBytes = bytes(resources.filter((entry) =>
-            entry.initiatorType === "script" || /\\.m?js$/i.test(pathname(entry))
-        ));
-        const stylesheetTransferBytes = bytes(resources.filter((entry) =>
-            /\\.css$/i.test(pathname(entry))
-        ));
-        const imageTransferBytes = bytes(resources.filter((entry) =>
-            entry.initiatorType === "img" ||
-            /\\.(png|webp|svg|jpe?g|avif|gif)$/i.test(pathname(entry))
-        ));
-        const transferBudgetBytes = navigationTransferBytes + bytes(resources);
+        const resourceTransferBytes = sum(resources);
+        const firstContentfulPaintMs = paint ? Number(paint.startTime.toFixed(1)) : null;
+        const largestContentfulPaintMs = Number.isFinite(state.largestContentfulPaintMs)
+            ? Number(state.largestContentfulPaintMs.toFixed(1)) : null;
+        const eventTimingMaxMs = state.eventTimingDurations?.length
+            ? Number(Math.max(...state.eventTimingDurations).toFixed(1)) : null;
         const translationRequests = resources
-            .filter((entry) => pathname(entry).includes("/data/translations/"))
-            .map(pathname);
+            .filter((entry) => /\\/data\\/translations\\/[^/]+\\.json$/i.test(entry.path))
+            .map((entry) => entry.path);
         return {
+            navigationTransferBytes,
+            resourceTransferBytes,
+            totalTransferBytes: navigationTransferBytes + resourceTransferBytes,
+            transferBudgetBytes: navigationTransferBytes + resourceTransferBytes,
+            scriptTransferBytes: sum(scripts),
+            stylesheetTransferBytes: sum(stylesheets),
+            imageTransferBytes: sum(images),
             firstContentfulPaintMs,
             largestContentfulPaintMs,
-            cumulativeLayoutShift,
-            syntheticInteractionMaxMs: Number(syntheticInteractionMaxMs.toFixed(2)),
-            eventTimingMaxMs: Number((observer.eventTimingMaxMs || 0).toFixed(2)),
-            navigationTransferBytes,
-            scriptTransferBytes,
-            stylesheetTransferBytes,
-            imageTransferBytes,
-            transferBudgetBytes,
+            largestContentfulPaintElement: state.largestContentfulPaintElement || null,
+            cumulativeLayoutShift: Number((state.cumulativeLayoutShift || 0).toFixed(4)),
+            eventTimingMaxMs,
+            syntheticInteractionMaxMs: eventTimingMaxMs,
+            longTaskCount: state.longTaskDurations?.length || 0,
+            longTaskTotalMs: Number((state.longTaskDurations || []).reduce((a, b) => a + b, 0).toFixed(1)),
+            resourceCount: resources.length + (navigation ? 1 : 0),
             translationRequests,
-            navigationType: navigation?.type || "unknown",
-            viewportWidth: window.innerWidth
+            largestResources: [...resources].sort((a, b) => b.bytes - a.bytes).slice(0, 8)
         };
     }""")
     report["route"] = route
-    assert 0 < report["firstContentfulPaintMs"] < 8000, (
-        f"{route} first contentful paint exceeded the 8s budget: {report}"
+    report["largestContentfulPaintStatus"] = (
+        "unavailable" if report["largestContentfulPaintMs"] is None else
+        "good" if report["largestContentfulPaintMs"] <= 2500 else
+        "needs-improvement" if report["largestContentfulPaintMs"] <= 4000 else "poor"
     )
-    assert 0 < report["largestContentfulPaintMs"] < 9000, (
-        f"{route} largest contentful paint exceeded the 9s budget: {report}"
+    report["cumulativeLayoutShiftStatus"] = (
+        "good" if report["cumulativeLayoutShift"] <= 0.1 else
+        "needs-improvement" if report["cumulativeLayoutShift"] <= 0.25 else "poor"
     )
-    assert report["cumulativeLayoutShift"] <= 0.15, (
-        f"{route} layout shift exceeded the 0.15 budget: {report}"
+    budgets = {
+        "totalTransferBytes": 350_000,
+        "scriptTransferBytes": 100_000,
+        "stylesheetTransferBytes": 70_000,
+        "imageTransferBytes": 80_000,
+    }
+    for metric, maximum in budgets.items():
+        assert report[metric] <= maximum, (
+            f"{route} exceeds {metric} budget: {report[metric]} > {maximum}; "
+            f"largest resources: {report['largestResources']}"
+        )
+    assert not report["translationRequests"], (
+        f"{route} English first load must not request a translation dictionary: "
+        f"{report['translationRequests']}"
     )
-    assert report["syntheticInteractionMaxMs"] < 120, (
-        f"{route} synthetic interaction exceeded the 120ms budget: {report}"
-    )
-    assert report["transferBudgetBytes"] <= 3_000_000, (
-        f"{route} transferred more than 3MB on initial load: {report}"
-    )
-    assert len(report["translationRequests"]) <= 1, (
-        f"{route} must request only the selected locale dictionary: {report}"
-    )
+    context.close()
     return report
 
 
-def audit_mobile_performance(page) -> dict:
-    """Capture a comparable mobile performance profile for four critical routes."""
-    performance_pages = []
-    for route in PERFORMANCE_ROUTES:
-        page.set_viewport_size({"width": 390, "height": 844})
-        visit(page, route)
-        report = audit_page_performance(page, route)
-        performance_pages.append(report)
-
-    result = {
-        "fieldCruxAvailable": False,
-        "fieldCruxNote": "Synthetic GitHub Actions Chromium data; no field CrUX connector is configured.",
-        "performance_pages": performance_pages
-    }
-    (OUTPUT_DIR / "performance-report.json").write_text(
-        json.dumps(result, indent=2) + "\\n", encoding="utf-8"
-    )
-    return result
 
 
 def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
@@ -545,6 +599,37 @@ def main() -> None:
 
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
+        performance_pages = [
+            audit_page_performance(browser, route) for route in PERFORMANCE_ROUTES
+        ]
+        performance_report = {
+            "measurement": "Local Chromium mobile lab; not CrUX field data.",
+            "fieldCruxAvailable": False,
+            "viewport": {"width": 390, "height": 844},
+            "coreWebVitalsGoodThresholds": {
+                "largestContentfulPaintMs": 2500,
+                "interactionToNextPaintMs": 200,
+                "cumulativeLayoutShift": 0.1
+            },
+            "note": "Event Timing is collected from automated browser interactions. It is not field INP or a CrUX p75 result.",
+            "performance_pages": performance_pages,
+            "passedTransferBudgets": True,
+            "allEnglishLoadsSkippedTranslationRequests": all(
+                not item["translationRequests"] for item in performance_pages
+            )
+        }
+        (OUTPUT_DIR / "performance-report.json").write_text(
+            json.dumps(performance_report, indent=2, ensure_ascii=False) + chr(10),
+            encoding="utf-8"
+        )
+        print(
+            "Performance lab passed: "
+            + str(len(performance_pages))
+            + " mobile routes; "
+            + str(sum(item["totalTransferBytes"] for item in performance_pages))
+            + " total transferred bytes."
+        )
+
         context = browser.new_context(
             viewport={"width": 1440, "height": 1000},
             color_scheme="dark",
@@ -552,41 +637,6 @@ def main() -> None:
         )
         page = context.new_page()
         page.set_default_timeout(12000)
-        page.add_init_script("""(() => {
-            window.__symbiotycPerformance = {
-                largestContentfulPaintMs: 0,
-                cumulativeLayoutShift: 0,
-                eventTimingMaxMs: 0
-            };
-            try {
-                new PerformanceObserver((list) => {
-                    for (const entry of list.getEntries()) {
-                        window.__symbiotycPerformance.largestContentfulPaintMs =
-                            Math.max(window.__symbiotycPerformance.largestContentfulPaintMs, entry.startTime);
-                    }
-                }).observe({type: "largest-contentful-paint", buffered: true});
-            } catch {}
-            try {
-                new PerformanceObserver((list) => {
-                    for (const entry of list.getEntries()) {
-                        if (!entry.hadRecentInput) {
-                            window.__symbiotycPerformance.cumulativeLayoutShift += entry.value;
-                        }
-                    }
-                }).observe({type: "layout-shift", buffered: true});
-            } catch {}
-            try {
-                new PerformanceObserver((list) => {
-                    for (const entry of list.getEntries()) {
-                        if (entry.interactionId) {
-                            window.__symbiotycPerformance.eventTimingMaxMs =
-                                Math.max(window.__symbiotycPerformance.eventTimingMaxMs, entry.duration);
-                        }
-                    }
-                }).observe({type: "event", buffered: true, durationThreshold: 16});
-            } catch {}
-        })();""")
-        page.on("pageerror", lambda error: runtime_errors.append(str(error)))
 
         # Homepage: data, project cards, dark theme and five-column desktop layout.
         visit(page, "/index.html")

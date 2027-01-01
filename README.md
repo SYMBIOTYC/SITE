@@ -11,13 +11,15 @@ SYMBIOTYC develops web applications, AI-powered SaaS products, animation softwar
 - `projects.html` — searchable inventory of 82 repositories from the 2026-12-31 ecosystem snapshot, with ownership groups and visibility labels.
 - `releases.html` — company release history with per-product filtering.
 - `documentation/` — product guides plus public summaries of the SA System Map, architecture, project lifecycle, infrastructure and integration status adapted from the private SA-Wiki.
+- `data/translations.json` and `assets/i18n.mjs` — five-language interface and content dictionaries (English, Ukrainian, Russian, French and Simplified Chinese), browser-language detection and a persistent language selector.
+- `assets/logo-symbiotyc-black.png` / `assets/logo-symbiotyc-white.png` — supplied transparent company marks for light and dark surfaces.
 - `assets/company-theme.css` — shared responsive visual system for a clean, minimal corporate interface.
 - `data/projects.json` — dated project and repository inventory sourced from Ecosystem-Registry.
 - `data/products.json` — company product catalog and interface metadata.
 - `data/releases.json` — published, versioned product releases.
 - `data/roadmap.json` — public roadmap workflow states.
 
-The public pages use native HTML, CSS and JavaScript modules, with no frontend framework or third-party runtime dependency. The associated-project group is shown separately and is not represented as company-owned. The public pages do not copy private SA source code, user project files, license material or secrets from the engineering wiki.
+The public pages use native HTML, CSS and JavaScript modules, with no frontend framework or third-party runtime dependency. The language selector supports English, Ukrainian, Russian, French and Simplified Chinese, remembers the user's choice and detects a supported browser language on first visit. The associated-project group is shown separately and is not represented as company-owned. The public pages do not copy private SA source code, user project files, license material or secrets from the engineering wiki.
 
 ## Local preview
 

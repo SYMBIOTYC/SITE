@@ -1,0 +1,49 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { resolveLocale, translateText } from "../assets/i18n.mjs";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const data = JSON.parse(fs.readFileSync(path.join(root, "data/translations.json"), "utf8"));
+
+test("language negotiation supports English, Ukrainian, Russian, French and Simplified Chinese", () => {
+  assert.equal(resolveLocale("uk-UA"), "uk");
+  assert.equal(resolveLocale("ru-RU"), "ru");
+  assert.equal(resolveLocale("fr-CA"), "fr");
+  assert.equal(resolveLocale("zh-CN"), "zh");
+  assert.equal(resolveLocale("zh-Hans"), "zh");
+  assert.equal(resolveLocale("en-GB"), "en");
+  assert.equal(resolveLocale("de-DE"), "en");
+});
+
+test("translation dictionaries cover all four non-English site languages", () => {
+  for (const locale of ["uk", "ru", "fr", "zh"]) {
+    assert.ok(Object.keys(data.languages[locale] || {}).length >= 900, locale + " dictionary must be populated");
+    assert.ok(data.languages[locale].Products, locale + " Products translation");
+    assert.ok(data.languages[locale].Documentation, locale + " Documentation translation");
+    assert.ok(data.languages[locale]["We turn ambitious ideas into useful software."], locale + " homepage headline");
+  }
+});
+
+test("translation lookup preserves product names and falls back for unknown identifiers", () => {
+  assert.equal(translateText("SYMBIOTYC", "ru", data.languages), "SYMBIOTYC");
+  assert.equal(translateText("Untranslated technical identifier", "fr", data.languages), "Untranslated technical identifier");
+  assert.notEqual(translateText("Products", "uk", data.languages), "Products");
+  assert.notEqual(translateText("Private repository", "zh", data.languages), "Private repository");
+});
+
+test("every public page references both supplied brand assets and the language initializer", () => {
+  const rootPages = ["index.html", "projects.html", "releases.html"];
+  const productPages = fs.readdirSync(path.join(root, "products")).filter((name) => name.endsWith(".html")).map((name) => "products/" + name);
+  const docPages = fs.readdirSync(path.join(root, "documentation")).filter((name) => name.endsWith(".html")).map((name) => "documentation/" + name);
+  for (const page of [...rootPages, ...productPages, ...docPages]) {
+    const html = fs.readFileSync(path.join(root, page), "utf8");
+    assert.ok(html.includes("logo-symbiotyc-black.png"), page + " must show the supplied black logo");
+    assert.ok(html.includes("i18n.mjs"), page + " must load language support");
+    assert.match(html, /lang="en"/, page + " must retain English as the source language");
+  }
+  assert.ok(fs.existsSync(path.join(root, "assets/logo-symbiotyc-black.png")));
+  assert.ok(fs.existsSync(path.join(root, "assets/logo-symbiotyc-white.png")));
+});

@@ -1,4 +1,5 @@
 import { filterServices } from "./app.mjs";
+import { applyTranslations, getIntlLocale, i18nReady } from "./i18n.mjs";
 import { groupRoadmap, isValidProduct, isValidRelease, isValidRoadmapItem, sortReleases } from "./site-data.mjs";
 
 function element(tag, className, text) {
@@ -9,7 +10,7 @@ function element(tag, className, text) {
 }
 
 function formatDate(value) {
-  return new Intl.DateTimeFormat("en", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" })
+  return new Intl.DateTimeFormat(getIntlLocale(), { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" })
     .format(new Date(value));
 }
 
@@ -17,6 +18,7 @@ function setMessage(target, message) {
   if (!target) return;
   target.replaceChildren(element("p", "empty-message", message));
   target.hidden = false;
+  applyTranslations();
 }
 
 function renderLatestRelease(releases) {
@@ -78,6 +80,7 @@ function renderReleases(data) {
     list.append(article);
   }
   renderLatestRelease(valid);
+  applyTranslations();
 }
 
 
@@ -101,6 +104,7 @@ function renderProducts(data) {
     target.append(link);
   }
   if (!products.length) setMessage(target, "The product directory is being prepared.");
+  applyTranslations();
 }
 
 const ROADMAP_LABELS = {
@@ -136,6 +140,7 @@ function renderRoadmap(data) {
     column.append(header, cards);
     target.append(column);
   }
+  applyTranslations();
 }
 
 async function loadPublicData() {
@@ -163,6 +168,7 @@ async function loadPublicData() {
 export { filterServices };
 
 if (typeof document !== "undefined") {
+  await i18nReady;
   const searchInput = document.querySelector("#project-search");
   const rows = [...document.querySelectorAll("[data-project]")];
   const count = document.querySelector("#project-count");

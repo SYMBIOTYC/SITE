@@ -1,4 +1,5 @@
 import { filterReleases } from "./site-data.mjs";
+import { applyTranslations, getIntlLocale, i18nReady } from "./i18n.mjs";
 
 function make(tag, className, text) {
   const node = document.createElement(tag);
@@ -7,10 +8,11 @@ function make(tag, className, text) {
   return node;
 }
 function fmt(value) {
-  return new Intl.DateTimeFormat("en", {year:"numeric",month:"short",day:"numeric",timeZone:"UTC"}).format(new Date(value));
+  return new Intl.DateTimeFormat(getIntlLocale(), {year:"numeric",month:"short",day:"numeric",timeZone:"UTC"}).format(new Date(value));
 }
 
 async function start() {
+  await i18nReady;
   const target = document.querySelector("#release-list");
   const empty = document.querySelector("#release-empty");
   const count = document.querySelector("#release-count");
@@ -65,6 +67,7 @@ async function start() {
         row.append(dot, body, side);
         target.append(row);
       }
+      applyTranslations();
     }
     productSelect.addEventListener("change", render);
     search.addEventListener("input", render);
@@ -72,6 +75,7 @@ async function start() {
   } catch {
     target.replaceChildren(make("p", "empty", "Release data is temporarily unavailable."));
     if (empty) empty.classList.add("hidden");
+    applyTranslations();
   }
 }
 if (typeof document !== "undefined") start();

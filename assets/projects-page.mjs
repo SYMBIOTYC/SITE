@@ -1,4 +1,5 @@
 import { filterPortfolio } from "./projects-data.mjs";
+import { applyTranslations, i18nReady } from "./i18n.mjs";
 
 const DATA_URL = "./data/projects.json";
 const GROUP_LABELS = {
@@ -23,6 +24,7 @@ function visibilityLabel(value) {
 }
 
 async function start() {
+  await i18nReady;
   const root = document.querySelector("#portfolio-results");
   const search = document.querySelector("#portfolio-search");
   const count = document.querySelector("#portfolio-count");
@@ -73,6 +75,7 @@ async function start() {
         const active = button.dataset.portfolioFilter === selected;
         button.setAttribute("aria-pressed", String(active));
       }
+      applyTranslations();
     }
 
     search?.addEventListener("input", render);
@@ -89,6 +92,7 @@ async function start() {
       empty.hidden = false;
       empty.textContent = "The project inventory is temporarily unavailable.";
     }
+    applyTranslations();
   }
 }
 

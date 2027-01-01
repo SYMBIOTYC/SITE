@@ -757,7 +757,6 @@ def main() -> None:
 
         # Audit every product, documentation and company page before deployment.
         audit_all_public_pages(page, runtime_errors)
-        audit_mobile_performance(page)
 
         # Representative product and documentation pages must also fit mobile screens.
         page.set_viewport_size({"width": 390, "height": 844})

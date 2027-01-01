@@ -183,3 +183,10 @@ test("mobile performance evaluator uses valid resource extension and locale path
   assert.ok(browser.includes(String.raw`/\/data\/translations\/[^/]+\.json$/i`));
   assert.ok(!browser.includes(String.raw`/\\/data\\/translations`));
 });
+
+test("performance routes are measured once before the interactive smoke suite", () => {
+  const browser = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
+  const main = browser.slice(browser.indexOf("def main()"));
+  assert.match(main, /performance_pages = \[[\s\S]*?audit_page_performance\(browser, route\)/);
+  assert.doesNotMatch(main, /audit_mobile_performance\(page\)/);
+});

@@ -83,7 +83,9 @@ test("browser smoke suite checks keyboard focus and internal anchor targets", ()
 
 test("all public pages are checked at mobile, narrow and tablet widths", () => {
   const browser = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
-  assert.match(browser, /for width in \(320, 390, 650, 768\)/);
+  assert.match(browser, /responsiveViewports = \(320, 390, 650, 768\)/);
+  assert.ok(browser.includes("for width in responsiveViewports"));
+  assert.ok(browser.includes("mobileOverflow.append"));
   assert.match(browser, /document\.documentElement\.scrollWidth/);
   assert.match(browser, /page\.set_viewport_size\(\{"width": 1440/);
 });

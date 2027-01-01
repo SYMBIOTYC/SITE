@@ -427,3 +427,8 @@ footer a{color:#ecece8!important}
 .project-card-compact .project-card-summary{min-height:28px}
 .project-card-compact .project-card-detail{padding-top:0}
 @media(max-width:390px){#featured-project-grid,.portfolio-grid{grid-template-columns:1fr}}
+
+
+/* High-contrast keyboard focus on dark surfaces */
+:focus-visible{outline:2px solid #8fb0ff!important;outline-offset:4px!important}
+.language-switcher:focus-visible{outline:2px solid #8fb0ff!important;outline-offset:3px!important}

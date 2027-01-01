@@ -36,3 +36,9 @@ test("supplied logo master is used without a footer circle", () => {
   assert.match(css, /\.footer-symbol\{display:contents/i);
   assert.match(i18n, /className = "footer-logo"/);
 });
+
+test("keyboard focus indicators remain visible on the dark theme", () => {
+  const css = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
+  assert.match(css, /:focus-visible\s*\{[^}]*outline:\s*2px solid #8fb0ff!important/i);
+  assert.match(css, /\.language-switcher:focus-visible\s*\{[^}]*outline:\s*2px solid #8fb0ff!important/i);
+});

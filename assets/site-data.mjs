@@ -54,7 +54,7 @@ export function isValidProduct(product) {
     typeof product.description === "string" && product.description.trim() &&
     typeof product.publicUrl === "string" && product.publicUrl.startsWith("https://") &&
     typeof product.repoUrl === "string" && product.repoUrl.startsWith("https://") &&
-    typeof product.docPath === "string" && /^[a-z0-9-]+\\.html$/.test(product.docPath) &&
+    typeof product.docPath === "string" && /^[a-z0-9-]+\.html$/.test(product.docPath) &&
     Array.isArray(product.interfaces) && product.interfaces.length > 0 &&
     Array.isArray(product.capabilities) && product.capabilities.length > 0 &&
     Array.isArray(product.boundaries) && product.boundaries.length > 0

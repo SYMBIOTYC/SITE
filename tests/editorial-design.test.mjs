@@ -50,3 +50,25 @@ test("editorial design keeps the interface responsive and respects reduced motio
   assert.match(styles, /@media\(max-width:650px\)/);
   assert.match(styles, /prefers-reduced-motion/);
 });
+
+
+test("footer brand mark has no circular background or container", () => {
+  const styles = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
+  const footerRule = styles.match(/\.footer-symbol\s*\{[^}]*\}/g)?.at(-1) || "";
+  assert.match(footerRule, /background:\s*transparent/i);
+  assert.match(footerRule, /border-radius:\s*0/i);
+  assert.match(footerRule, /width:\s*auto/i);
+  assert.match(footerRule, /height:\s*auto/i);
+  assert.match(footerRule, /box-shadow:\s*none/i);
+});
+
+test("each product page uses its own dedicated illustration asset", () => {
+  const productFiles = fs.readdirSync(path.join(root, "products")).filter((name) => name.endsWith(".html"));
+  const illustrations = productFiles.map((file) => {
+    const html = fs.readFileSync(path.join(root, "products", file), "utf8");
+    const source = html.match(/<figure class="product-page-art">\s*<img[^>]*src="\.\.\/assets\/([^"]+)"/)?.[1];
+    assert.ok(source, file + " must reference a local art asset");
+    return source;
+  });
+  assert.equal(new Set(illustrations).size, productFiles.length, "every product page must have a distinct art asset");
+});

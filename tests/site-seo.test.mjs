@@ -13,7 +13,7 @@ function htmlFiles(directory = root, relative = "") {
     const full = path.join(directory, entry.name);
     const name = relative ? relative + "/" + entry.name : entry.name;
     if (entry.isDirectory()) return htmlFiles(full, name);
-    return entry.isFile() && entry.name.endsWith(".html") ? [name] : [];
+    return entry.isFile() && entry.name.endsWith(".html") && name !== "404.html" ? [name] : [];
   }).sort();
 }
 

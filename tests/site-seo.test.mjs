@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const siteOrigin = "https://symbiotyc.net";
+const origin = "https://symbiotyc.net";
 
 function htmlFiles(directory = root, relative = "") {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -18,18 +18,14 @@ function htmlFiles(directory = root, relative = "") {
 }
 
 function attribute(tag, name) {
-  const found = [...tag.matchAll(/([a-z-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)]
-    .find((match) => match[1].toLowerCase() === name.toLowerCase());
-  return found?.[2] ?? found?.[3] ?? "";
+  for (const match of tag.matchAll(/([a-z:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
+    if (match[1].toLowerCase() === name) return match[2] ?? match[3] ?? "";
+  }
+  return "";
 }
 
-function findMeta(html, key, value) {
-  return (html.match(/<meta\b[^>]*>/gi) || [])
-    .find((tag) => attribute(tag, key) === value);
-}
-
-function findLink(html, key, value) {
-  return (html.match(/<link\b[^>]*>/gi) || [])
+function findTag(html, tagName, key, value) {
+  return (html.match(new RegExp("<" + tagName + "\\\\b[^>]*>", "gi")) || [])
     .find((tag) => attribute(tag, key) === value);
 }
 
@@ -40,21 +36,23 @@ test("every public page has unique canonical and share metadata", () => {
   for (const page of pages) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     const title = html.match(/<title>\s*([^<]+?)\s*<\/title>/i)?.[1]?.trim();
-    const description = attribute(findMeta(html, "name", "description") || "", "content");
-    const canonical = attribute(findLink(html, "rel", "canonical") || "", "href");
-    const ogTitle = attribute(findMeta(html, "property", "og:title") || "", "content");
-    const ogDescription = attribute(findMeta(html, "property", "og:description") || "", "content");
-    const ogUrl = attribute(findMeta(html, "property", "og:url") || "", "content");
+    const description = attribute(findTag(html, "meta", "name", "description") || "", "content");
+    const canonical = attribute(findTag(html, "link", "rel", "canonical") || "", "href");
+    const ogTitle = attribute(findTag(html, "meta", "property", "og:title") || "", "content");
+    const ogDescription = attribute(findTag(html, "meta", "property", "og:description") || "", "content");
+    const ogUrl = attribute(findTag(html, "meta", "property", "og:url") || "", "content");
+    const theme = attribute(findTag(html, "meta", "name", "theme-color") || "", "content");
     assert.ok(title, page + " must have a page title");
     assert.ok(description.length >= 50, page + " must have a useful meta description");
     assert.ok(canonical, page + " must have a canonical URL");
     assert.ok(ogTitle, page + " must have an Open Graph title");
     assert.ok(ogDescription, page + " must have an Open Graph description");
     assert.ok(ogUrl, page + " must have an Open Graph URL");
+    assert.equal(theme, "#080808", page + " browser chrome must match the dark theme");
     assert.equal(ogTitle, title, page + " Open Graph title must match the page title");
     assert.equal(ogDescription, description, page + " Open Graph description must match the meta description");
     assert.equal(canonical, ogUrl, page + " canonical and Open Graph URL must match");
-    assert.ok(canonical.startsWith(siteOrigin + "/"), page + " canonical must use HTTPS on the primary domain");
+    assert.ok(canonical.startsWith(origin + "/"), page + " canonical must use HTTPS on the primary domain");
     canonicals.push(canonical);
   }
   assert.equal(new Set(canonicals).size, canonicals.length, "every public page must have a unique canonical URL");
@@ -65,10 +63,11 @@ test("robots and XML sitemap cover every public HTML page", () => {
   const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
   const robots = fs.readFileSync(path.join(root, "robots.txt"), "utf8");
   assert.ok(robots.includes("User-agent: *"));
+  assert.ok(robots.includes("Allow: /"));
   assert.ok(robots.includes("Sitemap: https://symbiotyc.net/sitemap.xml"));
   assert.ok(sitemap.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'));
   for (const page of pages) {
     const pathUrl = page === "index.html" ? "/" : "/" + page;
-    assert.ok(sitemap.includes("<loc>" + siteOrigin + pathUrl + "</loc>"), page + " must be listed in sitemap.xml");
+    assert.ok(sitemap.includes("<loc>" + origin + pathUrl + "</loc>"), page + " must be listed in sitemap.xml");
   }
 });

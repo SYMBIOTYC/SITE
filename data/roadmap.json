@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "company-website",
+      "area": "Company platform",
+      "title": "Company website and product hub",
+      "description": "Present the SYMBIOTYC company, product portfolio, public releases and roadmap in one place.",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "release-center",
+      "area": "Release operations",
+      "title": "Public release center",
+      "description": "Publish versioned announcements and change notes through the authenticated company release workflow.",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "ai-saas-pages",
+      "area": "Product portfolio",
+      "title": "AI and SaaS product pages",
+      "description": "Add dedicated product pages with capabilities, documentation and release history.",
+      "status": "PLANNED"
+    },
+    {
+      "id": "customer-workspace",
+      "area": "Customer experience",
+      "title": "Customer self-service workspace",
+      "description": "Explore a unified customer area for product access, subscriptions and usage.",
+      "status": "PLANNED"
+    }
+  ]
+}

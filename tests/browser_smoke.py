@@ -11,6 +11,12 @@ from urllib.parse import unquote, urlsplit
 from playwright.sync_api import sync_playwright
 
 BASE_URL = os.environ.get("SYMBIOTYC_BASE_URL", "http://127.0.0.1:4173").rstrip("/")
+PERFORMANCE_ROUTES = (
+    "/index.html",
+    "/projects.html",
+    "/products/symbiotyc-cloud.html",
+    "/documentation/sa-system-map.html",
+)
 OUTPUT_DIR = Path(os.environ.get("SYMBIOTYC_SCREENSHOT_DIR", "/tmp/symbiotyc-browser-smoke"))
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -135,7 +141,7 @@ def audit_visual_accessibility(page, route: str) -> dict:
 
 
 def audit_page_performance(page, route: str) -> dict:
-    """Record core paint, layout, transfer and synthetic interaction metrics."""
+    """Record paint, layout, interaction and resource-transfer metrics."""
     report = page.evaluate("""() => {
         const resources = performance.getEntriesByType("resource");
         const navigation = performance.getEntriesByType("navigation")[0];
@@ -159,20 +165,41 @@ def audit_page_performance(page, route: str) -> dict:
                 );
             }
         }
-        const transferBudgetBytes = resources.reduce(
+        const pathname = (entry) => {
+            try { return new URL(entry.name).pathname; } catch { return ""; }
+        };
+        const bytes = (entries) => entries.reduce(
             (total, entry) => total + (entry.transferSize || 0), 0
         );
+        const navigationTransferBytes = navigation?.transferSize || 0;
+        const scriptTransferBytes = bytes(resources.filter((entry) =>
+            entry.initiatorType === "script" || /\\.m?js$/i.test(pathname(entry))
+        ));
+        const stylesheetTransferBytes = bytes(resources.filter((entry) =>
+            /\\.css$/i.test(pathname(entry))
+        ));
+        const imageTransferBytes = bytes(resources.filter((entry) =>
+            entry.initiatorType === "img" ||
+            /\\.(png|webp|svg|jpe?g|avif|gif)$/i.test(pathname(entry))
+        ));
+        const transferBudgetBytes = navigationTransferBytes + bytes(resources);
         const translationRequests = resources
-            .filter((entry) => new URL(entry.name).pathname.includes("/data/translations/"))
-            .map((entry) => new URL(entry.name).pathname);
+            .filter((entry) => pathname(entry).includes("/data/translations/"))
+            .map(pathname);
         return {
             firstContentfulPaintMs,
             largestContentfulPaintMs,
             cumulativeLayoutShift,
             syntheticInteractionMaxMs: Number(syntheticInteractionMaxMs.toFixed(2)),
+            eventTimingMaxMs: Number((observer.eventTimingMaxMs || 0).toFixed(2)),
+            navigationTransferBytes,
+            scriptTransferBytes,
+            stylesheetTransferBytes,
+            imageTransferBytes,
             transferBudgetBytes,
             translationRequests,
-            navigationType: navigation?.type || "unknown"
+            navigationType: navigation?.type || "unknown",
+            viewportWidth: window.innerWidth
         };
     }""")
     report["route"] = route
@@ -194,10 +221,27 @@ def audit_page_performance(page, route: str) -> dict:
     assert len(report["translationRequests"]) <= 1, (
         f"{route} must request only the selected locale dictionary: {report}"
     )
-    (OUTPUT_DIR / "performance-report.json").write_text(
-        json.dumps(report, indent=2) + "\n", encoding="utf-8"
-    )
     return report
+
+
+def audit_mobile_performance(page) -> dict:
+    """Capture a comparable mobile performance profile for four critical routes."""
+    performance_pages = []
+    for route in PERFORMANCE_ROUTES:
+        page.set_viewport_size({"width": 390, "height": 844})
+        visit(page, route)
+        report = audit_page_performance(page, route)
+        performance_pages.append(report)
+
+    result = {
+        "fieldCruxAvailable": False,
+        "fieldCruxNote": "Synthetic GitHub Actions Chromium data; no field CrUX connector is configured.",
+        "performance_pages": performance_pages
+    }
+    (OUTPUT_DIR / "performance-report.json").write_text(
+        json.dumps(result, indent=2) + "\\n", encoding="utf-8"
+    )
+    return result
 
 
 def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
@@ -511,7 +555,8 @@ def main() -> None:
         page.add_init_script("""(() => {
             window.__symbiotycPerformance = {
                 largestContentfulPaintMs: 0,
-                cumulativeLayoutShift: 0
+                cumulativeLayoutShift: 0,
+                eventTimingMaxMs: 0
             };
             try {
                 new PerformanceObserver((list) => {
@@ -530,12 +575,21 @@ def main() -> None:
                     }
                 }).observe({type: "layout-shift", buffered: true});
             } catch {}
+            try {
+                new PerformanceObserver((list) => {
+                    for (const entry of list.getEntries()) {
+                        if (entry.interactionId) {
+                            window.__symbiotycPerformance.eventTimingMaxMs =
+                                Math.max(window.__symbiotycPerformance.eventTimingMaxMs, entry.duration);
+                        }
+                    }
+                }).observe({type: "event", buffered: true, durationThreshold: 16});
+            } catch {}
         })();""")
         page.on("pageerror", lambda error: runtime_errors.append(str(error)))
 
         # Homepage: data, project cards, dark theme and five-column desktop layout.
         visit(page, "/index.html")
-        audit_page_performance(page, "/index.html")
         page.keyboard.press("Tab")
         assert page.evaluate("document.activeElement?.classList.contains('skip-link')"), (
             "The first keyboard stop should be the skip-to-content link"
@@ -652,6 +706,7 @@ def main() -> None:
 
         # Audit every product, documentation and company page before deployment.
         audit_all_public_pages(page, runtime_errors)
+        audit_mobile_performance(page)
 
         # Representative product and documentation pages must also fit mobile screens.
         page.set_viewport_size({"width": 390, "height": 844})

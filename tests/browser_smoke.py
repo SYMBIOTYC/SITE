@@ -115,6 +115,12 @@ def main() -> None:
         assert image_state["complete"] and image_state["width"] > 0 and image_state["height"] > 0, (
             f"Homepage hero illustration did not load: {image_state}"
         )
+        overlay_background = page.locator(".hero-art-panel").evaluate(
+            "(panel) => getComputedStyle(panel, '::after').backgroundColor"
+        )
+        assert overlay_background == "rgba(0, 0, 0, 0)", (
+            f"Hero frame overlay must remain transparent, got {overlay_background}"
+        )
         page.evaluate("window.scrollTo(0, 0)")
         page.screenshot(path=str(OUTPUT_DIR / "homepage-desktop.png"), full_page=True)
 

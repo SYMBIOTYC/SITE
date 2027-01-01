@@ -66,3 +66,10 @@ test("all public HTML pages load the shared dark company theme", () => {
   const css = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
   assert.ok(css.includes("html,body{background:#080808!important;color:#f4f4f2!important}"));
 });
+
+
+test("hero artwork remains visible beneath its transparent frame overlay", () => {
+  const css = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
+  assert.ok(css.includes(".hero-art-panel:after{background:transparent!important;border-color:#30302c!important}"));
+  assert.ok(css.includes("#featured-project-grid{background:#080808!important;border-color:#252523!important}"));
+});

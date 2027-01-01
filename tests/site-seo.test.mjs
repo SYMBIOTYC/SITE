@@ -18,7 +18,10 @@ function htmlFiles(directory = root, relative = "") {
 }
 
 function attribute(tag, name) {
-  return tag.match(new RegExp("\\b" + name + "\\s*=\\s*[\\"']([^\\"']*)[\\"']", "i"))?.[1] || "";
+  const safeName = name.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\$&");
+  const doubleQuoted = tag.match(new RegExp(`${safeName}\\\\s*=\\\\s*"([^"]*)"`, "i"));
+  const singleQuoted = tag.match(new RegExp(`${safeName}\\\\s*=\\\\s*'([^']*)'`, "i"));
+  return doubleQuoted?.[1] ?? singleQuoted?.[1] ?? "";
 }
 
 function findMeta(html, key, value) {

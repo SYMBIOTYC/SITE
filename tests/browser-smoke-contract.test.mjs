@@ -27,3 +27,11 @@ test("browser smoke suite covers homepage, catalogue, locale, 404 and mobile lay
   assert.match(script, /pageerror/);
   assert.match(script, /set_viewport_size/);
 });
+
+test("Pages workflow uses one Playwright setup and one browser smoke run", () => {
+  assert.equal((workflow.match(/- name: Setup Python/g) || []).length, 1);
+  assert.equal((workflow.match(/- name: Install Playwright browsers/g) || []).length, 1);
+  assert.equal((workflow.match(/- name: Start static site server/g) || []).length, 1);
+  assert.equal((workflow.match(/- name: Run browser smoke tests/g) || []).length, 1);
+  assert.equal((workflow.match(/- name: Upload browser screenshots/g) || []).length, 1);
+});

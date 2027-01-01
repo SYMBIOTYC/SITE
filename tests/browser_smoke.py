@@ -77,6 +77,8 @@ def main() -> None:
             timeout=15000,
         )
         assert result_cards.count() == 10, f"Expected 10 projects per page, got {result_cards.count()}"
+        page.locator('[data-portfolio-filter="official"]').click()
+        assert result_cards.count() == 10, "Company filter should render the first ten company projects"
         page.screenshot(path=str(OUTPUT_DIR / "projects-desktop.png"), full_page=True)
 
         search = page.locator("#portfolio-search")

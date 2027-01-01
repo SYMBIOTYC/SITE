@@ -540,11 +540,10 @@ main .section h2,main .section h3{color:#f4f4f2!important}
   font-weight:650;
   line-height:1.2;
   text-decoration:none!important;
-  transition:top .15s ease;
+  transition:none;
 }
 .skip-link:focus,.skip-link:focus-visible{
   top:12px;
   outline:2px solid #8fb0ff!important;
   outline-offset:3px;
 }
-@media(prefers-reduced-motion:reduce){.skip-link{transition:none}}

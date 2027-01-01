@@ -229,11 +229,11 @@ def audit_page_performance(browser, route: str) -> dict:
         });
         const sum = (entries) => entries.reduce((total, entry) => total + entry.bytes, 0);
         const scripts = resources.filter((entry) =>
-            /\\.(?:m?js)$/i.test(entry.path) || entry.initiatorType === "script");
+            /\.(?:m?js)$/i.test(entry.path) || entry.initiatorType === "script");
         const stylesheets = resources.filter((entry) =>
-            /\\.css$/i.test(entry.path) || entry.initiatorType === "css");
+            /\.css$/i.test(entry.path) || entry.initiatorType === "css");
         const images = resources.filter((entry) =>
-            /\\.(?:svg|png|jpe?g|webp|avif)$/i.test(entry.path) || entry.initiatorType === "img");
+            /\.(?:svg|png|jpe?g|webp|avif)$/i.test(entry.path) || entry.initiatorType === "img");
         const navigationTransferBytes = Number(
             navigation?.transferSize || navigation?.encodedBodySize || 0
         );
@@ -244,7 +244,7 @@ def audit_page_performance(browser, route: str) -> dict:
         const eventTimingMaxMs = state.eventTimingDurations?.length
             ? Number(Math.max(...state.eventTimingDurations).toFixed(1)) : null;
         const translationRequests = resources
-            .filter((entry) => /\\/data\\/translations\\/[^/]+\\.json$/i.test(entry.path))
+            .filter((entry) => /\/data\/translations\/[^/]+\.json$/i.test(entry.path))
             .map((entry) => entry.path);
         return {
             navigationTransferBytes,

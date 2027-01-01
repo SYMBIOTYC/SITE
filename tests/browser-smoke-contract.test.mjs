@@ -175,3 +175,11 @@ test("browser audit checks every referenced local image, stylesheet, script and 
   assert.ok(browser.includes("link[rel='manifest']"));
   assert.ok(browser.includes("link[rel='icon']"));
 });
+
+test("mobile performance evaluator uses valid resource extension and locale path regexes", () => {
+  const browser = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
+  assert.ok(browser.includes(String.raw/`/\.(?:m?js)$/i`));
+  assert.ok(browser.includes(String.raw/`/\.css$/i`));
+  assert.ok(browser.includes(String.raw`/\/data\/translations\/[^/]+\.json$/i`));
+  assert.ok(!browser.includes(String.raw`/\\/data\\/translations`));
+});

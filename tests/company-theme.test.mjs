@@ -132,3 +132,10 @@ test("wide documentation tables scroll inside their wrapper on narrow screens", 
   assert.match(css, /main \.doc-table-wrap\{[\s\S]*?overflow-x:auto/);
   assert.match(css, /main \.doc-table\{min-width:640px\}/);
 });
+
+
+test("mobile documentation layout clips page overflow while tables scroll locally", () => {
+  const css = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
+  assert.match(css, /@media\(max-width:820px\)\{[\s\S]*?main\.main\{overflow-x:clip!important\}/);
+  assert.match(css, /main\.main \.doc-table-wrap\{box-sizing:border-box;max-width:100%!important;overflow-x:auto!important\}/);
+});

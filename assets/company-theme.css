@@ -593,3 +593,11 @@ main .doc-table-wrap{
   -webkit-overflow-scrolling:touch;
 }
 main .doc-table{min-width:640px}
+
+
+/* Keep overflowing documentation content inside the main scroll region */
+@media(max-width:820px){
+  main.main{overflow-x:clip!important}
+  main.main .doc-section{min-width:0!important;max-width:100%!important}
+  main.main .doc-table-wrap{box-sizing:border-box;max-width:100%!important;overflow-x:auto!important}
+}

@@ -35,3 +35,8 @@ test("Pages workflow uses one Playwright setup and one browser smoke run", () =>
   assert.equal((workflow.match(/- name: Run browser smoke tests/g) || []).length, 1);
   assert.equal((workflow.match(/- name: Upload browser screenshots/g) || []).length, 1);
 });
+
+test("browser screenshot output matches the upload artifact directory", () => {
+  assert.match(workflow, /SYMBIOTYC_SCREENSHOT_DIR:\s*\$\{\{ runner\.temp \}\}\/symbiotyc-browser-smoke/);
+  assert.match(workflow, /path:\s*\$\{\{ runner\.temp \}\}\/symbiotyc-browser-smoke\//);
+});

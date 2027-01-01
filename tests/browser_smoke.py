@@ -108,9 +108,18 @@ def main() -> None:
             "(node) => getComputedStyle(node).gridTemplateColumns"
         )
         assert len(columns.split()) == 5, f"Expected five desktop columns, got {columns}"
+        hero_image = page.locator(".hero-artwork")
+        image_state = hero_image.evaluate(
+            "(image) => ({complete: image.complete, width: image.naturalWidth, height: image.naturalHeight})"
+        )
+        assert image_state["complete"] and image_state["width"] > 0 and image_state["height"] > 0, (
+            f"Homepage hero illustration did not load: {image_state}"
+        )
+        page.evaluate("window.scrollTo(0, 0)")
+        page.screenshot(path=str(OUTPUT_DIR / "homepage-desktop.png"), full_page=True)
+
         cards.first.locator("summary").click()
         assert cards.first.get_attribute("open") is not None, "Project details should open"
-        page.screenshot(path=str(OUTPUT_DIR / "homepage-desktop.png"), full_page=True)
 
         # Language selector persists its choice across route changes.
         language = page.locator("#site-language")

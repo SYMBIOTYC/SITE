@@ -87,3 +87,15 @@ test("a pre-rendered language selector receives one change handler without recur
   assert.match(binding, /addEventListener\(["']change["']/);
   assert.doesNotMatch(binding, /bindLanguageSelector\(select\)/);
 });
+
+
+test("shared navigation adds a keyboard skip link and names every navigation landmark", () => {
+  const source = fs.readFileSync(path.join(root, "assets/i18n.mjs"), "utf8");
+  assert.match(source, /function mountSkipLink\(\)/);
+  assert.match(source, /main\.setAttribute\(["']tabindex["'],\s*["']-1["']\)/);
+  assert.match(source, /nav\.setAttribute\(["']aria-label["']/);
+  for (const locale of ["uk", "ru", "fr", "zh"]) {
+    assert.ok(data.languages[locale]["Skip to main content"], locale + " skip-link translation");
+    assert.ok(data.languages[locale]["Section navigation"], locale + " navigation landmark translation");
+  }
+});

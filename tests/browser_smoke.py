@@ -57,6 +57,38 @@ def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
             f"{route} must load the shared company theme"
         )
 
+        accessibility = page.evaluate("""() => {
+            const main = document.querySelector("main");
+            const skip = [...document.querySelectorAll("body > .skip-link")];
+            const navs = [...document.querySelectorAll("nav")].map((node) => ({
+                label: node.getAttribute("aria-label") || node.getAttribute("aria-labelledby") && document.getElementById(node.getAttribute("aria-labelledby"))?.textContent.trim()
+            }));
+            const missingAlt = [...document.querySelectorAll("img")].filter((node) => !node.hasAttribute("alt")).map((node) => node.src);
+            const unnamed = [...document.querySelectorAll('a[href],button,input:not([type="hidden"]),select,textarea')]
+                .filter((node) => {
+                    const labels = [...(node.labels || [])].map((label) => label.textContent.trim()).join(" ");
+                    const labelledBy = (node.getAttribute("aria-labelledby") || "").split(/\\s+/)
+                        .map((id) => document.getElementById(id)?.textContent.trim() || "").join(" ");
+                    return !(node.getAttribute("aria-label") || node.getAttribute("title") || labels || labelledBy || node.innerText || node.value || [...node.querySelectorAll("img[alt]")].map((image) => image.alt).join(" ")).trim();
+                }).map((node) => node.outerHTML.slice(0, 180));
+            return {
+                mainId: main?.id,
+                mainTabIndex: main?.getAttribute("tabindex"),
+                skipCount: skip.length,
+                skipTarget: skip[0]?.getAttribute("href"),
+                navs,
+                missingAlt,
+                unnamed
+            };
+        }""")
+        assert accessibility["mainId"], f"{route} must identify its main content landmark"
+        assert accessibility["mainTabIndex"] == "-1", f"{route} main landmark must accept programmatic focus"
+        assert accessibility["skipCount"] == 1, f"{route} must have one skip link"
+        assert accessibility["skipTarget"] == f"#{accessibility['mainId']}", f"{route} skip link must target main content"
+        assert all(item["label"] for item in accessibility["navs"]), f"{route} has an unnamed navigation landmark: {accessibility['navs']}"
+        assert not accessibility["missingAlt"], f"{route} has images without alt attributes: {accessibility['missingAlt']}"
+        assert not accessibility["unnamed"], f"{route} has unnamed interactive elements: {accessibility['unnamed']}"
+
         colors = page.locator("body").evaluate(
             "(node) => ({background: getComputedStyle(node).backgroundColor, color: getComputedStyle(node).color})"
         )
@@ -210,6 +242,17 @@ def main() -> None:
 
         # Homepage: data, project cards, dark theme and five-column desktop layout.
         visit(page, "/index.html")
+        page.keyboard.press("Tab")
+        assert page.evaluate("document.activeElement?.classList.contains('skip-link')"), (
+            "The first keyboard stop should be the skip-to-content link"
+        )
+        assert page.locator(".skip-link").evaluate("(node) => getComputedStyle(node).top") == "12px", (
+            "The skip link should become visible when focused"
+        )
+        page.keyboard.press("Enter")
+        assert page.evaluate("document.activeElement?.id === 'main-content'"), (
+            "Activating the skip link should move focus to the main landmark"
+        )
         cards = expect_featured_projects(page)
         background = page.locator("body").evaluate("(node) => getComputedStyle(node).backgroundColor")
         assert background == "rgb(8, 8, 8)", f"Expected dark body background, got {background}"

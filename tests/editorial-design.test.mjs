@@ -10,7 +10,7 @@ const styles = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf
 const app = fs.readFileSync(path.join(root, "assets/site-app.mjs"), "utf8");
 
 test("homepage has an editorial hero with responsive original artwork", () => {
-  assert.match(home, /class="editorial-hero"/);
+  assert.match(home, /class="[^"]*\\beditorial-hero\\b/);
   assert.match(home, /class="hero-artwork"/);
   assert.match(home, /assets\/hero-art\.svg/);
   assert.match(home, /class="hero-bottom"/);

@@ -44,6 +44,7 @@ def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
     assert len(html_pages) >= 28, f"Expected the complete public site, found {len(html_pages)} HTML pages"
 
     local_html_links: set[str] = set()
+    local_html_fragments: set[str] = set()
     for file_path in html_pages:
         route = "/" + file_path.as_posix()
         response = page.goto(f"{BASE_URL}{route}", wait_until="networkidle")
@@ -81,12 +82,87 @@ def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
                     f"{route} has a light surface in {selector}: {backgrounds}"
                 )
 
+        accessibility = page.evaluate("""() => {
+            const textOf = (node) => (node.innerText || node.textContent || "")
+                .replace(/\\s+/g, " ").trim();
+            const isVisible = (node) => {
+                const style = getComputedStyle(node);
+                return node.getClientRects().length > 0 &&
+                    style.display !== "none" && style.visibility !== "hidden" &&
+                    !node.closest("[hidden], [aria-hidden='true']");
+            };
+            const referencedName = (node) => {
+                const ids = (node.getAttribute("aria-labelledby") || "")
+                    .split(/\\s+/).filter(Boolean);
+                return ids.map((id) => document.getElementById(id))
+                    .filter(Boolean).map(textOf).join(" ").trim();
+            };
+            const accessibleName = (node) => {
+                const labels = node.labels
+                    ? Array.from(node.labels).map(textOf).join(" ").trim()
+                    : "";
+                const imageAlt = Array.from(node.querySelectorAll("img[alt]"))
+                    .map((image) => image.getAttribute("alt") || "")
+                    .filter(Boolean).join(" ").trim();
+                const svgTitle = Array.from(node.querySelectorAll("svg title"))
+                    .map(textOf).filter(Boolean).join(" ").trim();
+                const value = node instanceof HTMLInputElement &&
+                    ["button", "submit", "reset"].includes(node.type)
+                    ? (node.value || node.type) : "";
+                return [
+                    node.getAttribute("aria-label") || "",
+                    referencedName(node),
+                    labels,
+                    imageAlt,
+                    svgTitle,
+                    textOf(node),
+                    value,
+                    node.getAttribute("title") || ""
+                ].find((candidate) => candidate.trim()) || "";
+            };
+            const ids = Array.from(document.querySelectorAll("[id]"))
+                .map((node) => node.id);
+            const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+            const controls = Array.from(document.querySelectorAll(
+                "a[href], button, input:not([type='hidden']), select, textarea, " +
+                "[role='button'], [role='link'], [role='tab'], summary"
+            )).filter(isVisible);
+            const unnamed = controls.filter((node) => !accessibleName(node))
+                .map((node) => node.outerHTML.slice(0, 200));
+            const missingImageAlt = Array.from(document.images)
+                .filter((image) => !image.hasAttribute("alt"))
+                .map((image) => image.currentSrc || image.src);
+            const blankLinksWithoutNoopener = Array.from(
+                document.querySelectorAll("a[target='_blank']")
+            ).filter((link) => !/(^|\\s)noopener(\\s|$)/i.test(link.rel))
+                .map((link) => link.href);
+            const positiveTabindex = Array.from(document.querySelectorAll("[tabindex]"))
+                .filter((node) => Number(node.getAttribute("tabindex")) > 0)
+                .map((node) => node.outerHTML.slice(0, 200));
+            const missingLanguage = !document.documentElement.getAttribute("lang");
+            const mainLandmarks = document.querySelectorAll("main").length;
+            return {
+                missingImageAlt,
+                unnamedControls: unnamed,
+                duplicateIds: [...new Set(duplicates)],
+                blankLinksWithoutNoopener,
+                positiveTabindex,
+                missingLanguage,
+                mainLandmarks: mainLandmarks === 1 ? [] : [mainLandmarks]
+            };
+        }""")
+        for check, failures in accessibility.items():
+            assert not failures, f"{route} accessibility audit failed for {check}: {failures}"
+
+
         for href in page.locator("a[href]").evaluate_all("(nodes) => nodes.map(node => node.href)"):
             target = urlsplit(href)
             if target.netloc and target.netloc != base.netloc:
                 continue
             if target.path.lower().endswith(".html"):
                 local_html_links.add(target.path)
+            if target.fragment and (not target.netloc or target.netloc == base.netloc):
+                local_html_fragments.add(href)
 
         if file_path.as_posix() == "documentation/sa-system-map.html":
             page.screenshot(path=str(OUTPUT_DIR / "documentation-system-map.png"), full_page=True)
@@ -100,6 +176,21 @@ def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
             broken_links.append(f"{target} -> HTTP {response.status}")
 
     assert not broken_links, "Broken internal HTML links:\\n" + "\\n".join(broken_links)
+
+    broken_fragments: list[str] = []
+    for href in sorted(local_html_fragments):
+        response = page.goto(href, wait_until="networkidle")
+        target_exists = page.evaluate("""() => {
+            let id = location.hash.slice(1);
+            try { id = decodeURIComponent(id); } catch {}
+            return Boolean(document.getElementById(id)) ||
+                Array.from(document.querySelectorAll("a[name]"))
+                    .some((anchor) => anchor.name === id);
+        }""")
+        if response is None or response.status != 200 or not target_exists:
+            broken_fragments.append(href)
+
+    assert not broken_fragments, "Broken internal anchor links:\\n" + "\\n".join(broken_fragments)
     print(f"Audited {len(html_pages)} HTML pages and {len(local_html_links)} unique internal HTML links.")
 
 
@@ -141,6 +232,16 @@ def main() -> None:
         )
         page.evaluate("window.scrollTo(0, 0)")
         page.screenshot(path=str(OUTPUT_DIR / "homepage-desktop.png"), full_page=True)
+
+        page.keyboard.press("Tab")
+        focus_state = page.evaluate("""() => ({
+            visible: document.activeElement.matches(":focus-visible"),
+            outline: getComputedStyle(document.activeElement).outlineStyle,
+            target: document.activeElement.tagName
+        })""")
+        assert focus_state["visible"] and focus_state["outline"] != "none", (
+            f"Keyboard focus indicator must be visible: {focus_state}"
+        )
 
         cards.first.locator("summary").click()
         assert cards.first.get_attribute("open") is not None, "Project details should open"

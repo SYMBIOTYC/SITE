@@ -60,3 +60,23 @@ test("404 browser locale checks wait for asynchronous dictionary application", (
   assert.match(script, /document\.documentElement\.lang === 'ru'/);
   assert.match(script, /page\.wait_for_function/);
 });
+
+
+test("browser smoke suite audits accessible controls, images, landmarks and IDs", () => {
+  const browser = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
+  for (const token of [
+    "missingImageAlt",
+    "unnamedControls",
+    "duplicateIds",
+    "blankLinksWithoutNoopener",
+    "positiveTabindex",
+    "mainLandmarks"
+  ]) assert.ok(browser.includes(token), "browser audit must check " + token);
+});
+
+test("browser smoke suite checks keyboard focus and internal anchor targets", () => {
+  const browser = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
+  assert.ok(browser.includes("focus-visible"));
+  assert.ok(browser.includes("local_html_fragments"));
+  assert.ok(browser.includes("Broken internal anchor links"));
+});

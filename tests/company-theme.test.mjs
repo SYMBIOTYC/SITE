@@ -73,3 +73,12 @@ test("hero artwork remains visible beneath its transparent frame overlay", () =>
   assert.ok(css.includes(".hero-art-panel:after{background:transparent!important;border-color:#30302c!important}"));
   assert.ok(css.includes("#featured-project-grid{background:#080808!important;border-color:#252523!important}"));
 });
+
+
+test("legacy product and documentation components receive dark surfaces", () => {
+  const css = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
+  assert.ok(css.includes(".tabsbar,.tabs{"));
+  assert.ok(css.includes(".interface,.card{"));
+  assert.ok(css.includes(".doc-flow-step{"));
+  assert.ok(css.includes("main h1,main h2,main h3,main h4{color:#f4f4f2!important}"));
+});

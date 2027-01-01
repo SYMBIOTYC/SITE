@@ -63,6 +63,16 @@ def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
             f"{route} must render on the black company background, got {colors['background']}"
         )
 
+        for selector in (".tabs", ".tabsbar", ".interface", ".doc-flow-step"):
+            surfaces = page.locator(selector)
+            if surfaces.count():
+                backgrounds = surfaces.evaluate_all(
+                    "(nodes) => nodes.map(node => getComputedStyle(node).backgroundColor)"
+                )
+                assert all(color not in ("rgb(255, 255, 255)", "rgb(250, 250, 248)") for color in backgrounds), (
+                    f"{route} has a light surface in {selector}: {backgrounds}"
+                )
+
         for href in page.locator("a[href]").evaluate_all("(nodes) => nodes.map(node => node.href)"):
             target = urlsplit(href)
             if target.netloc and target.netloc != base.netloc:

@@ -487,3 +487,35 @@ footer a{color:#ecece8!important}
   .not-found-page{width:calc(100% - 32px);min-height:calc(100vh - 70px)}
   .not-found-actions{flex-direction:column;align-items:stretch}
 }
+
+
+/* Complete dark tokens for legacy product and documentation components */
+.tabsbar,.tabs{
+  background:#101010!important;
+  color:#f4f4f2!important;
+  border-color:#30302d!important;
+}
+.tabs a,.tabsbar a{color:#b8b8b2!important}
+.tabs a:hover,.tabsbar a:hover{color:#fff!important}
+main h1,main h2,main h3,main h4{color:#f4f4f2!important}
+main .section-intro{color:#aaa9a4!important}
+.interface,.card{
+  background:#10100f!important;
+  color:#e9e9e5!important;
+  border:1px solid #30302d!important;
+  box-shadow:none!important;
+}
+.interface h3,.card h2,.card h3{color:#f4f4f2!important}
+.interface p,.card p{color:#b8b8b2!important}
+.interface .num,.num{
+  color:#c2c2bc!important;
+  border-color:#454540!important;
+}
+.doc-flow-step{
+  background:#10100f!important;
+  color:#e9e9e5!important;
+  border-color:#30302d!important;
+}
+.doc-flow-step b{color:#f4f4f2!important}
+.doc-flow-step span{color:#b8b8b2!important}
+.doc-flow-arrow{color:#92928c!important}

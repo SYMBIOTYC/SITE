@@ -151,3 +151,19 @@ test("browser smoke suite records mobile performance metrics and enforces a tran
     "translationRequests"
   ]) assert.ok(browser.includes(token), "performance audit must report " + token);
 });
+
+
+test("performance lab covers four mobile routes and separates transfer, paint and Event Timing metrics", () => {
+  const browser = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
+  for (const token of [
+    "PERFORMANCE_ROUTES",
+    "width": 390,
+    "navigationTransferBytes",
+    "eventTimingMaxMs",
+    "scriptTransferBytes",
+    "stylesheetTransferBytes",
+    "imageTransferBytes",
+    "performance_pages",
+    "fieldCruxAvailable"
+  ]) assert.ok(browser.includes(token), "mobile performance report must include " + token);
+});

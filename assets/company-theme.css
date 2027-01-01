@@ -281,3 +281,7 @@ footer a{color:#f1f0ec!important}
  .product-page-art img{aspect-ratio:1.45}
  .portfolio-editorial-art img,.release-editorial-art img{aspect-ratio:1.35}
 }
+
+/* The supplied white master is inverted for dark marks on light surfaces. */
+.brand-symbol{filter:invert(1)}
+.footer-symbol img{filter:none!important}

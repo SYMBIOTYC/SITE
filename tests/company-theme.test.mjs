@@ -26,3 +26,10 @@ test("company pages use the shared responsive design system", () => {
   assert.match(extended, /portfolio-item/);
   assert.match(extended, /doc-flow/);
 });
+
+
+test("supplied logo master is used in both contrast variants", () => {
+  const css = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
+  assert.match(css, /\.brand-symbol\s*\{[^}]*filter:\s*invert\(1\)/);
+  assert.match(css, /\.footer-symbol img\s*\{[^}]*filter:\s*none/i);
+});

@@ -19,6 +19,7 @@ SYMBIOTYC develops web applications, AI-powered SaaS products, animation softwar
 - `data/products.json` — company product catalog and interface metadata.
 - `data/releases.json` — published, versioned product releases.
 - `data/roadmap.json` — public roadmap workflow states.
+- `robots.txt` and `sitemap.xml` — crawler policy and canonical indexable routes; `404.html` is a branded, localized, `noindex` recovery page.
 
 The public pages use native HTML, CSS and JavaScript modules, with no frontend framework or third-party runtime dependency. The homepage keeps static copy below 200 words and shows only nine featured projects; full descriptions are disclosed when a project card is opened. The project directory shows ten items per page. The language selector supports English, Ukrainian, Russian, French and Simplified Chinese, remembers the user's choice and detects a supported browser language on first visit. The associated-project group is shown separately and is not represented as company-owned. The public pages do not copy private SA source code, user project files, license material or secrets from the engineering wiki.
 
@@ -52,26 +53,36 @@ Edit `data/roadmap.json` and commit the change to `main`. Supported statuses are
 
 ## Deployment and tests
 
-Push to `main`. `.github/workflows/pages.yml` runs the complete Node.js test suite and deploys the repository root to GitHub Pages.
+Push to `main). `.github/workflows/pages.yml` runs both the Node.js regression suite and the Chromium Playwright browser suite before publishing to GitHub Pages.
+
+The deployment gate checks:
+- All public HTML routes load with the shared dark theme and have a primary heading.
+- Local HTML links resolve successfully.
+- The homepage renders nine featured projects in the five-column desktop layout, with the hero artwork loaded.
+- Project filtering, search, pagination and language persistence work.
+- Product and documentation pages, the noindex 404 page, mobile layouts and browser runtime errors are checked.
+- Browser screenshots are uploaded as the `symbiotyc-browser-smoke` Actions artifact (seven-day retention).
+
+Run the checks locally:
+
+```sh
+node --test tests/*.test.mjs
+python -m pip install -r requirements-browser.txt
+python -m playwright install chromium
+python -m http.server 4173
+```
+
+In a second terminal, run `python tests/browser_smoke.py`. The browser test defaults to `http://127.0.0.1:4173`; set `SYMBIOTYC_BASE_URL` to use a different local server.
 
 ## Agent skills
 
-The repository vendors two task-relevant skills from [anthropics/skills](https://github.com/anthropics/skills), under Apache-2.0. They are stored in the Claude Code project skill layout and can be invoked by compatible agents:
+Six curated skills from [anthropics/skills](https://github.com/anthropics/skills), revision `719bc4d770751e89b8937629f83a2f87bcdef070`, are stored in `.claude/skills/`:
 
-- `.claude/skills/frontend-design/SKILL.md` — deliberate visual direction, typography, responsive layout, accessibility and design critique. Use when changing the site UI.
-- `.claude/skills/webapp-testing/SKILL.md` — Playwright-based browser verification, DOM inspection, screenshots and console checks. Use for site runtime and regression testing.
-
-The original per-skill `LICENSE.txt` files are retained beside each skill. These are agent instructions, not website runtime dependencies. Anthropic's other skills are not copied wholesale: document-generation and Anthropic-brand skills are not relevant to this static company website.
-
-## Agent skills
-
-Curated Anthropic Agent Skills are included under `.claude/skills/`, sourced from [anthropics/skills](https://github.com/anthropics/skills), revision `719bc4d770751e89b8937629f83a2f87bcdef070`:
-
-- `frontend-design` — visual direction, typography, layout and critique.
+- `frontend-design` — visual direction, typography, responsive layout and critique.
 - `webapp-testing` — browser verification with Playwright.
 - `algorithmic-art` — original generative artwork.
 - `brand-guidelines` — consistent brand application.
 - `theme-factory` — reusable theme tokens.
 - `web-artifacts-builder` — complete web artifact workflows.
 
-See `AGENTS.md` for repository-specific usage and constraints. Each skill directory includes its license notice.
+See `AGENTS.md` for repository-specific usage and constraints. Each skill directory retains its own license notice. Skills are agent instructions, not website runtime dependencies.

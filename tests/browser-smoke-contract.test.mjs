@@ -40,3 +40,14 @@ test("browser screenshot output matches the upload artifact directory", () => {
   assert.match(workflow, /SYMBIOTYC_SCREENSHOT_DIR:\s*\$\{\{ runner\.temp \}\}\/symbiotyc-browser-smoke/);
   assert.match(workflow, /path:\s*\$\{\{ runner\.temp \}\}\/symbiotyc-browser-smoke\//);
 });
+
+
+test("browser smoke suite audits every public page and checks internal HTML links", () => {
+  const script = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
+  assert.match(script, /def audit_all_public_pages\\(page, runtime_errors/);
+  assert.match(script, /Path\\("\\."\\)\\.rglob\\("\\*\\.html"\\)/);
+  assert.match(script, /company-theme\\.css/);
+  assert.match(script, /Broken internal HTML links/);
+  assert.match(script, /documentation\\/sa-system-map\\.html/);
+  assert.match(script, /products\\/symbiotyc-cloud\\.html/);
+});

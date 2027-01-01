@@ -42,3 +42,27 @@ test("keyboard focus indicators remain visible on the dark theme", () => {
   assert.match(css, /:focus-visible\s*\{[^}]*outline:\s*2px solid #8fb0ff!important/i);
   assert.match(css, /\.language-switcher:focus-visible\s*\{[^}]*outline:\s*2px solid #8fb0ff!important/i);
 });
+
+
+test("all public HTML pages load the shared dark company theme", () => {
+  function collectHtml(directory = root, relative = "") {
+    return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+      if (entry.name.startsWith(".") || entry.name === "node_modules") return [];
+      const full = path.join(directory, entry.name);
+      const name = relative ? relative + "/" + entry.name : entry.name;
+      if (entry.isDirectory()) return collectHtml(full, name);
+      return entry.isFile() && entry.name.endsWith(".html") ? [name] : [];
+    }).sort();
+  }
+
+  const htmlPages = collectHtml();
+  assert.ok(htmlPages.length >= 28, "theme audit must cover the complete public site");
+  for (const page of htmlPages) {
+    const html = fs.readFileSync(path.join(root, page), "utf8");
+    const href = page.includes("/") ? "../assets/company-theme.css" : "./assets/company-theme.css";
+    assert.ok(html.includes(href), page + " must load the shared theme");
+  }
+
+  const css = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
+  assert.match(css, /html,body\\{background:#080808!important;color:#f4f4f2!important\\}/i);
+});

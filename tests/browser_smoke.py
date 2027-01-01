@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
 
@@ -29,6 +30,59 @@ def expect_featured_projects(page):
     cards = page.locator("#featured-project-grid > details.project-card")
     assert cards.count() == 9, f"Expected 9 featured projects, got {cards.count()}"
     return cards
+
+
+
+
+def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
+    """Open every public HTML route and verify the shared design system and local links."""
+    base = urlsplit(BASE_URL)
+    html_pages = sorted(
+        path for path in Path(".").rglob("*.html")
+        if not any(part.startswith(".") or part == "node_modules" for part in path.parts)
+    )
+    assert len(html_pages) >= 28, f"Expected the complete public site, found {len(html_pages)} HTML pages"
+
+    local_html_links: set[str] = set()
+    for file_path in html_pages:
+        route = "/" + file_path.as_posix()
+        response = page.goto(f"{BASE_URL}{route}", wait_until="networkidle")
+        assert response is not None and response.status == 200, (
+            f"{route} must return HTTP 200, got {response.status if response else 'no response'}"
+        )
+        assert page.title().strip(), f"{route} must have a document title"
+        assert page.locator("h1").count() >= 1, f"{route} must have a primary heading"
+        assert page.locator('link[rel="stylesheet"][href*="company-theme.css"]').count() == 1, (
+            f"{route} must load the shared company theme"
+        )
+
+        colors = page.locator("body").evaluate(
+            "(node) => ({background: getComputedStyle(node).backgroundColor, color: getComputedStyle(node).color})"
+        )
+        assert colors["background"] == "rgb(8, 8, 8)", (
+            f"{route} must render on the black company background, got {colors['background']}"
+        )
+
+        for href in page.locator("a[href]").evaluate_all("(nodes) => nodes.map(node => node.href)"):
+            target = urlsplit(href)
+            if target.netloc and target.netloc != base.netloc:
+                continue
+            if target.path.lower().endswith(".html"):
+                local_html_links.add(target.path)
+
+        if file_path.as_posix() == "documentation/sa-system-map.html":
+            page.screenshot(path=str(OUTPUT_DIR / "documentation-system-map.png"), full_page=True)
+        elif file_path.as_posix() == "products/symbiotyc-cloud.html":
+            page.screenshot(path=str(OUTPUT_DIR / "product-symbiotyc-cloud.png"), full_page=True)
+
+    broken_links: list[str] = []
+    for target in sorted(local_html_links):
+        response = page.request.get(f"{base.scheme}://{base.netloc}{target}", timeout=10000)
+        if response.status != 200:
+            broken_links.append(f"{target} -> HTTP {response.status}")
+
+    assert not broken_links, "Broken internal HTML links:\\n" + "\\n".join(broken_links)
+    print(f"Audited {len(html_pages)} HTML pages and {len(local_html_links)} unique internal HTML links.")
 
 
 def main() -> None:
@@ -104,6 +158,16 @@ def main() -> None:
         assert page.locator('meta[name="robots"]').get_attribute("content") == "noindex,follow"
         assert page.locator(".not-found-page h1").inner_text().strip() == "That page isn't here."
         page.screenshot(path=str(OUTPUT_DIR / "not-found.png"), full_page=True)
+
+        # Audit every product, documentation and company page before deployment.
+        audit_all_public_pages(page, runtime_errors)
+
+        # Representative product and documentation pages must also fit mobile screens.
+        page.set_viewport_size({"width": 390, "height": 844})
+        for route in ("/products/symbiotyc-cloud.html", "/documentation/sa-system-map.html"):
+            visit(page, route)
+            overflow = page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
+            assert not overflow, f"{route} should not scroll horizontally at 390px"
 
         # Small-screen layout: project grid collapses to one column without overflow.
         page.set_viewport_size({"width": 390, "height": 844})

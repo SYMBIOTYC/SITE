@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="SYMBIOTYC — engineering, automation and cloud infrastructure.">
+  <title>SYMBIOTYC — Engineering the connected future</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#090d18;color:#eef2ff}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 72% 8%,#1a2b51 0,transparent 42%),#090d18}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 48px));margin:auto}
+    header{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff14}
+    .brand{font-size:18px;font-weight:800;letter-spacing:.16em}.brand span{color:#7c9cff}
+    .status{font-size:12px;color:#a8b6d8;border:1px solid #ffffff20;border-radius:99px;padding:9px 13px}
+    main{padding:112px 0 90px}.eyebrow{color:#8da9ff;font-size:12px;letter-spacing:.22em;font-weight:700}
+    h1{font-size:clamp(48px,8vw,88px);line-height:.98;letter-spacing:-.065em;max-width:850px;margin:24px 0}
+    h1 em{font-style:normal;color:#8da9ff}.lead{font-size:clamp(17px,2vw,21px);line-height:1.65;color:#aebbd5;max-width:650px}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}.button{padding:14px 19px;border-radius:10px;font-weight:650;font-size:14px;border:1px solid #ffffff24}
+    .primary{background:#7595ff;color:#081022;border-color:#7595ff}.secondary{color:#e5eaff}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:88px}
+    .tile{padding:24px;border:1px solid #ffffff17;border-radius:16px;background:#111a2b99;min-height:170px}
+    .tile small{color:#8da9ff;letter-spacing:.12em;font-weight:700}.tile h2{font-size:19px;margin:18px 0 8px}.tile p{color:#aab7d0;line-height:1.55;font-size:14px;margin:0}
+    footer{border-top:1px solid #ffffff14;padding:24px 0;color:#8190ad;font-size:12px}
+    @media(max-width:700px){main{padding:82px 0 60px}.grid{grid-template-columns:1fr;margin-top:60px}.tile{min-height:auto}.status{display:none}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><a class="brand" href="/">SYMBIOT<span>YC</span></a><div class="status">Independent technology platform</div></header>
+    <main>
+      <div class="eyebrow">SYSTEMS · SOFTWARE · INFRASTRUCTURE</div>
+      <h1>Engineering the <em>connected</em> future.</h1>
+      <p class="lead">SYMBIOTYC builds software, automation and cloud infrastructure that connect tools, teams and ideas into dependable systems.</p>
+      <div class="actions"><a class="button primary" href="https://github.com/SYMBIOTYC">Explore GitHub</a><a class="button secondary" href="mailto:contact@symbiotyc.net">Contact</a></div>
+      <section class="grid" aria-label="Platform areas">
+        <article class="tile"><small>01 / ENGINEERING</small><h2>Software systems</h2><p>Tools and services designed to make complex workflows simpler and more reliable.</p></article>
+        <article class="tile"><small>02 / AUTOMATION</small><h2>Connected workflows</h2><p>Automation and agent-driven processes that reduce repetitive operational work.</p></article>
+        <article class="tile"><small>03 / CLOUD</small><h2>Cloud infrastructure</h2><p>Scalable compute, runners and platform services for modern development.</p></article>
+      </section>
+    </main>
+    <footer>© <span id="year">2027</span> SYMBIOTYC. All rights reserved.</footer>
+  </div>
+  <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+</body>
+</html>

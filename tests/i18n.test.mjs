@@ -112,3 +112,19 @@ test("mobile navigation is keyboard accessible and translated in every supported
     assert.ok(data.languages[locale]["Close navigation"], locale + " close-menu translation");
   }
 });
+
+
+test("runtime translation assets are split per locale and match the master dictionary", () => {
+  const source = fs.readFileSync(path.join(root, "assets/i18n.mjs"), "utf8");
+  assert.match(source, /async function loadLocaleDictionary\(locale\)/);
+  assert.match(source, /data\/translations\/\$\{locale\}\.json/);
+  assert.match(source, /if \(locale === "en"\)/);
+  assert.doesNotMatch(source, /new URL\(["']\.\.\/data\/translations\.json["']/);
+
+  for (const locale of ["uk", "ru", "fr", "zh"]) {
+    const file = path.join(root, "data", "translations", locale + ".json");
+    assert.ok(fs.existsSync(file), locale + " runtime dictionary must exist");
+    assert.deepEqual(JSON.parse(fs.readFileSync(file, "utf8")), data.languages[locale],
+      locale + " runtime dictionary must match the reviewed master source");
+  }
+});

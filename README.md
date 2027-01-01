@@ -21,7 +21,7 @@ Open `index.html` in a browser. The site uses native HTML, CSS and JavaScript mo
 2. Sign in with a GitHub account that has write access to `SYMBIOTYC/SITE`, then choose **Run workflow**.
 3. Enter the product name and slug, semantic version, channel, title, summary and release notes. An HTTPS link to the product's own release is optional.
 4. GitHub Actions validates the data, rejects duplicate product versions, updates `data/releases.json` and commits the release record to `main`.
-5. The Pages workflow runs the test suite and deploys the updated website. The release appears in the public feed after deployment.
+5. The same authenticated workflow uploads and deploys the updated Pages artifact. The release appears in the public feed when deployment completes.
 
 The static website does not store GitHub credentials. Publishing is performed by the authenticated GitHub Actions workflow; maintainers need repository write access.
 

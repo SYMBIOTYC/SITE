@@ -104,7 +104,11 @@ def audit_visual_accessibility(page, route: str) -> dict:
             const minimum = isLarge ? 3 : 4.5;
             if (ratio + 0.01 < minimum) contrastFailures.push({
                 text: text.slice(0, 72), ratio: Number(ratio.toFixed(2)), minimum,
-                color: style.color, background: style.backgroundColor,
+                selector: node.tagName.toLowerCase() + (node.id ? "#" + node.id : "") +
+                    (typeof node.className === "string" && node.className ? "." + node.className.trim().split(" ").join(".") : ""),
+                color: style.color,
+                effectiveBackground: "rgb(" + Math.round(background.r) + ", " +
+                    Math.round(background.g) + ", " + Math.round(background.b) + ")",
                 fontSize: style.fontSize, weight: style.fontWeight
             });
         }
@@ -314,7 +318,9 @@ def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
             page.screenshot(path=str(OUTPUT_DIR / "product-symbiotyc-cloud.png"), full_page=True)
 
         # Test narrow mobile and tablet layouts on every public route.
-        for width in (320, 390, 650, 768):
+        responsiveViewports = (320, 390, 650, 768)
+        mobileOverflow = []
+        for width in responsiveViewports:
             page.set_viewport_size({"width": width, "height": 844})
             page.wait_for_timeout(80)
             layout = page.evaluate("""() => ({
@@ -324,9 +330,9 @@ def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
                 header: document.querySelector("header")?.scrollWidth || 0,
                 main: document.querySelector("main")?.scrollWidth || 0
             })""")
-            assert layout["document"] <= width and layout["body"] <= width, (
-                f"{route} has horizontal overflow at {width}px: {layout}"
-            )
+            if layout["document"] > width or layout["body"] > width:
+                mobileOverflow.append({"width": width, "layout": layout})
+        assert not mobileOverflow, f"{route} has horizontal overflow: {mobileOverflow}"
         page.set_viewport_size({"width": 1440, "height": 1000})
 
     broken_links: list[str] = []

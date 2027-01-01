@@ -120,3 +120,8 @@ test("documentation hero copy meets dark-theme contrast requirements", () => {
   const css = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
   assert.match(css, /main \.page-hero p\{color:#b8b8b2!important\}/);
 });
+
+test("legacy documentation paragraphs and lists use accessible dark-theme text", () => {
+  const css = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
+  assert.match(css, /main p,main li,main td,main \.doc-list,main \.doc-steps,main \.lifecycle-index\{\s*color:#b8b8b2!important;/);
+});

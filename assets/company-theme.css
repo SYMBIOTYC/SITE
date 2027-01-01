@@ -575,3 +575,8 @@ main .steps,main .hero p,main .ref{color:#b8b8b2!important}
 
 /* Introductory documentation copy must remain readable on the dark background */
 main .page-hero p{color:#b8b8b2!important}
+
+/* Raise inherited text contrast across legacy documentation and product pages */
+main p,main li,main td,main .doc-list,main .doc-steps,main .lifecycle-index{
+  color:#b8b8b2!important;
+}

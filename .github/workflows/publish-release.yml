@@ -42,6 +42,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: company-release-publisher
@@ -50,6 +52,9 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout main
         uses: actions/checkout@v4
@@ -63,22 +68,31 @@ jobs:
         run: node --test tests/*.test.mjs
       - name: Add release to public feed
         env:
-          RELEASE_PRODUCT: \${{ inputs.product }}
-          RELEASE_PRODUCT_SLUG: \${{ inputs.product_slug }}
-          RELEASE_VERSION: \${{ inputs.version }}
-          RELEASE_CHANNEL: \${{ inputs.channel }}
-          RELEASE_TITLE: \${{ inputs.title }}
-          RELEASE_SUMMARY: \${{ inputs.summary }}
-          RELEASE_NOTES: \${{ inputs.notes }}
-          RELEASE_URL: \${{ inputs.url }}
+          RELEASE_PRODUCT: ${{ inputs.product }}
+          RELEASE_PRODUCT_SLUG: ${{ inputs.product_slug }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          RELEASE_CHANNEL: ${{ inputs.channel }}
+          RELEASE_TITLE: ${{ inputs.title }}
+          RELEASE_SUMMARY: ${{ inputs.summary }}
+          RELEASE_NOTES: ${{ inputs.notes }}
+          RELEASE_URL: ${{ inputs.url }}
         run: node scripts/publish-release.mjs
       - name: Commit and push release entry
         env:
-          RELEASE_PRODUCT_SLUG: \${{ inputs.product_slug }}
-          RELEASE_VERSION: \${{ inputs.version }}
+          RELEASE_PRODUCT_SLUG: ${{ inputs.product_slug }}
+          RELEASE_VERSION: ${{ inputs.version }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/releases.json
-          git commit -m "release: publish \${RELEASE_PRODUCT_SLUG} \${RELEASE_VERSION}"
+          git commit -m "release: publish ${RELEASE_PRODUCT_SLUG} ${RELEASE_VERSION}"
           git push origin HEAD:main
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload updated site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy updated site
+        id: deployment
+        uses: actions/deploy-pages@v4

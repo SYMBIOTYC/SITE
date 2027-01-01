@@ -1079,7 +1079,7 @@
       "Abstract SYMBIOTYC artwork with a blue sphere and orange arch": "Абстрактна ілюстрація SYMBIOTYC із синьою сферою та помаранчевою аркою",
       "Abstract artwork for intelligent product workflows": "Абстрактна ілюстрація інтелектуальних робочих процесів",
       "Software for what’s next.": "Програмне забезпечення для наступного кроку.",
-      "SYMBIOTYC · SOFTWARE COMPANY": "SYMBIOTYC · ПРОГРАМНА КОМПАНІЯ",
+      "SYMBIOTYC · SOFTWARE COMPANY": "SYMBIOTYC · КОМПАНІЯ-РОЗРОБНИК ПЗ",
       "Web · AI · SaaS · Cloud": "Веб · ШІ · SaaS · Хмара",
       "Latest releases": "Останні релізи",
       "WEB / AI / SAAS": "ВЕБ / ШІ / SAAS",
@@ -1107,7 +1107,13 @@
       "AI & software": "ШІ та програмне забезпечення",
       "Creative tools": "Інструменти для творчості",
       "Web products": "Вебпродукти",
-      "Developer tools": "Інструменти розробника"
+      "Developer tools": "Інструменти розробника",
+      "SYMBIOTYC — Software for what’s next": "SYMBIOTYC — Програмне забезпечення для наступного кроку",
+      "Docs": "Документація",
+      "SELECTED PROJECTS": "ОБРАНІ ПРОЄКТИ",
+      "RELEASES": "РЕЛІЗИ",
+      "ROADMAP": "ПЛАН РОЗВИТКУ",
+      "No public releases yet.": "Публічних релізів поки немає."
     },
     "ru": {
       "Documentation · SYMBIOTYC": "Документация · SYMBIOTYC",
@@ -2186,7 +2192,7 @@
       "Abstract SYMBIOTYC artwork with a blue sphere and orange arch": "Абстрактная иллюстрация SYMBIOTYC с синей сферой и оранжевой аркой",
       "Abstract artwork for intelligent product workflows": "Абстрактная иллюстрация интеллектуальных рабочих процессов",
       "Software for what’s next.": "Программное обеспечение для следующего шага.",
-      "SYMBIOTYC · SOFTWARE COMPANY": "SYMBIOTYC · ПРОГРАММНАЯ КОМПАНИЯ",
+      "SYMBIOTYC · SOFTWARE COMPANY": "SYMBIOTYC · КОМПАНИЯ-РАЗРАБОТЧИК ПО",
       "Web · AI · SaaS · Cloud": "Веб · ИИ · SaaS · Облако",
       "Latest releases": "Последние релизы",
       "WEB / AI / SAAS": "ВЕБ / ИИ / SAAS",
@@ -2214,7 +2220,13 @@
       "AI & software": "ИИ и программное обеспечение",
       "Creative tools": "Творческие инструменты",
       "Web products": "Веб-продукты",
-      "Developer tools": "Инструменты разработчика"
+      "Developer tools": "Инструменты разработчика",
+      "SYMBIOTYC — Software for what’s next": "SYMBIOTYC — Программное обеспечение для следующего шага",
+      "Docs": "Документация",
+      "SELECTED PROJECTS": "ИЗБРАННЫЕ ПРОЕКТЫ",
+      "RELEASES": "РЕЛИЗЫ",
+      "ROADMAP": "ПЛАН РАЗВИТИЯ",
+      "No public releases yet.": "Публичных релизов пока нет."
     },
     "fr": {
       "Documentation · SYMBIOTYC": "Documentation · SYMBIOTYC",
@@ -3293,7 +3305,7 @@
       "Abstract SYMBIOTYC artwork with a blue sphere and orange arch": "Illustration abstraite SYMBIOTYC avec une sphère bleue et une arche orange",
       "Abstract artwork for intelligent product workflows": "Illustration abstraite de flux de travail intelligents",
       "Software for what’s next.": "Des logiciels pour la suite.",
-      "SYMBIOTYC · SOFTWARE COMPANY": "SYMBIOTYC · ENTREPRISE LOGICIELLE",
+      "SYMBIOTYC · SOFTWARE COMPANY": "SYMBIOTYC · ÉDITEUR DE LOGICIELS",
       "Web · AI · SaaS · Cloud": "Web · IA · SaaS · Cloud",
       "Latest releases": "Dernières versions",
       "WEB / AI / SAAS": "WEB / IA / SAAS",
@@ -3321,7 +3333,13 @@
       "AI & software": "IA et logiciels",
       "Creative tools": "Outils créatifs",
       "Web products": "Produits web",
-      "Developer tools": "Outils pour développeurs"
+      "Developer tools": "Outils pour développeurs",
+      "SYMBIOTYC — Software for what’s next": "SYMBIOTYC — Des logiciels pour la suite",
+      "Docs": "Documentation",
+      "SELECTED PROJECTS": "PROJETS À LA UNE",
+      "RELEASES": "PUBLICATIONS",
+      "ROADMAP": "FEUILLE DE ROUTE",
+      "No public releases yet.": "Aucune publication publique pour le moment."
     },
     "zh": {
       "Documentation · SYMBIOTYC": "文档 · SYMBIOTYC",
@@ -4400,7 +4418,7 @@
       "Abstract SYMBIOTYC artwork with a blue sphere and orange arch": "SYMBIOTYC 抽象插画，包含蓝色球体与橙色拱门",
       "Abstract artwork for intelligent product workflows": "智能产品工作流主题抽象插画",
       "Software for what’s next.": "为下一步而打造的软件。",
-      "SYMBIOTYC · SOFTWARE COMPANY": "SYMBIOTYC · 软件公司",
+      "SYMBIOTYC · SOFTWARE COMPANY": "SYMBIOTYC · 软件开发公司",
       "Web · AI · SaaS · Cloud": "Web · AI · SaaS · 云",
       "Latest releases": "最新发布",
       "WEB / AI / SAAS": "WEB / AI / SAAS",
@@ -4428,7 +4446,13 @@
       "AI & software": "AI 与软件",
       "Creative tools": "创意工具",
       "Web products": "Web 产品",
-      "Developer tools": "开发者工具"
+      "Developer tools": "开发者工具",
+      "SYMBIOTYC — Software for what’s next": "SYMBIOTYC — 面向未来的软件",
+      "Docs": "文档",
+      "SELECTED PROJECTS": "精选项目",
+      "RELEASES": "发布记录",
+      "ROADMAP": "路线图",
+      "No public releases yet.": "暂无公开发布记录。"
     }
   }
 }

@@ -26,6 +26,12 @@ test("translation dictionaries cover all four non-English site languages", () =>
     assert.ok(data.languages[locale]["We turn ambitious ideas into useful software."], locale + " original homepage headline");
     assert.ok(data.languages[locale]["Software for the ideas shaping tomorrow."], locale + " editorial homepage headline");
     assert.ok(data.languages[locale]["Cloud & developer systems"], locale + " capability story");
+    assert.ok(data.languages[locale]["SELECTED PROJECTS"], locale + " homepage project label");
+    assert.ok(data.languages[locale].RELEASES, locale + " homepage release label");
+    assert.ok(data.languages[locale].ROADMAP, locale + " homepage roadmap label");
+    assert.ok(data.languages[locale]["No public releases yet."], locale + " empty release state");
+    assert.ok(data.languages[locale].Docs, locale + " compact navigation label");
+    assert.ok(data.languages[locale]["SYMBIOTYC — Software for what’s next"], locale + " homepage browser title");
   }
 });
 

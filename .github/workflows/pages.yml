@@ -55,6 +55,7 @@ jobs:
       - name: Run browser smoke tests
         env:
           SYMBIOTYC_BASE_URL: http://127.0.0.1:4173
+          SYMBIOTYC_SCREENSHOT_DIR: ${{ runner.temp }}/symbiotyc-browser-smoke
         run: python tests/browser_smoke.py
       - name: Stop static site server
         if: always()

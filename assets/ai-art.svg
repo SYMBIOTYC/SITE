@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" role="img" aria-labelledby="title">
+<title id="title">Intelligent workflow sculpture</title>
+<defs>
+ <linearGradient id="a-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1eee9"/><stop offset="1" stop-color="#e3e1e4"/></linearGradient>
+ <linearGradient id="a-violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9c9ff"/><stop offset=".48" stop-color="#8264ce"/><stop offset="1" stop-color="#34265d"/></linearGradient>
+ <linearGradient id="a-orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc39f"/><stop offset="1" stop-color="#df5631"/></linearGradient>
+ <linearGradient id="a-glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#b4c7d9" stop-opacity=".18"/></linearGradient>
+ <filter id="a-shadow"><feGaussianBlur stdDeviation="20"/></filter>
+</defs>
+<rect width="1000" height="700" fill="url(#a-bg)"/>
+<g fill="none" stroke="#aaa3ad" opacity=".5"><path d="M70 180 C250 70 490 90 650 210 S820 470 950 510" stroke-width="2"/><path d="M60 520 C220 300 510 260 730 360 S860 545 970 600" stroke-width="1.5"/></g>
+<ellipse cx="500" cy="575" rx="310" ry="42" fill="#685b75" opacity=".2" filter="url(#a-shadow)"/>
+<rect x="190" y="230" width="220" height="280" rx="32" fill="#fbfaf8" stroke="#d5d0d0" stroke-width="3" transform="rotate(-8 300 370)"/>
+<rect x="410" y="150" width="240" height="360" rx="34" fill="url(#a-violet)" transform="rotate(7 530 330)"/>
+<rect x="660" y="245" width="170" height="250" rx="28" fill="#e9e5df" stroke="#c7c0b9" stroke-width="3" transform="rotate(11 745 370)"/>
+<path d="M165 400 C290 150 520 100 650 265 C760 405 775 500 900 400" stroke="url(#a-glass)" stroke-width="42" fill="none" stroke-linecap="round"/>
+<path d="M165 400 C290 150 520 100 650 265 C760 405 775 500 900 400" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"/>
+<circle cx="300" cy="370" r="58" fill="url(#a-orange)"/>
+<circle cx="530" cy="315" r="82" fill="url(#a-violet)"/>
+<circle cx="745" cy="370" r="45" fill="#2b73c9"/>
+<g fill="#fff" opacity=".75"><circle cx="295" cy="353" r="8"/><circle cx="520" cy="292" r="12"/><circle cx="733" cy="355" r="7"/></g>
+<path d="M425 535 H650" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+<path d="M450 560 H620" stroke="#b9b0bf" stroke-width="2" stroke-linecap="round"/>
+</svg>

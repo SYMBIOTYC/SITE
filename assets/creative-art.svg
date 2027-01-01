@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" role="img" aria-labelledby="title">
+<title id="title">Creative motion sculpture</title>
+<defs>
+ <linearGradient id="c-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8efe8"/><stop offset="1" stop-color="#e6d9ce"/></linearGradient>
+ <linearGradient id="c-orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb189"/><stop offset="1" stop-color="#df4d2c"/></linearGradient>
+ <radialGradient id="c-blue" cx="30%" cy="20%"><stop stop-color="#b8d7ff"/><stop offset=".35" stop-color="#3976dc"/><stop offset="1" stop-color="#071b51"/></radialGradient>
+ <linearGradient id="c-glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".88"/><stop offset="1" stop-color="#b6cbd4" stop-opacity=".25"/></linearGradient>
+ <filter id="c-shadow"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1000" height="700" fill="url(#c-bg)"/>
+<g fill="none" stroke="#b9a99b" opacity=".45"><path d="M60 560 C200 70 590 40 940 460" stroke-width="2"/><path d="M20 610 C310 230 640 160 960 300" stroke-width="1.5"/></g>
+<ellipse cx="500" cy="580" rx="320" ry="35" fill="#78685c" opacity=".2" filter="url(#c-shadow)"/>
+<path d="M130 530 L255 270 L340 320 L225 560Z" fill="url(#c-orange)"/>
+<path d="M350 550 L505 200 L585 250 L430 590Z" fill="#d5c7b9"/>
+<path d="M565 550 L700 280 L785 325 L660 585Z" fill="#c7b7a8"/>
+<path d="M235 460 C335 300 475 250 610 315 C725 370 760 500 850 520" fill="none" stroke="url(#c-glass)" stroke-width="45" stroke-linecap="round"/>
+<path d="M235 460 C335 300 475 250 610 315 C725 370 760 500 850 520" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+<path d="M340 260 C440 150 570 150 675 245" fill="none" stroke="#e45a32" stroke-width="22" stroke-linecap="round"/>
+<circle cx="345" cy="263" r="52" fill="url(#c-blue)"/>
+<circle cx="610" cy="315" r="70" fill="url(#c-blue)"/>
+<circle cx="850" cy="520" r="34" fill="url(#c-orange)"/>
+<circle cx="610" cy="315" r="70" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/>
+<path d="M590 255 C615 242 645 245 664 270" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".55"/>
+<g fill="#b7a99a"><circle cx="120" cy="170" r="5"/><circle cx="155" cy="170" r="5"/><circle cx="190" cy="170" r="5"/><circle cx="225" cy="170" r="5"/><circle cx="260" cy="170" r="5"/></g>
+</svg>

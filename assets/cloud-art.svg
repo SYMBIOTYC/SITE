@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" role="img" aria-labelledby="title">
+<title id="title">Cloud architecture sculpture</title>
+<defs>
+ <linearGradient id="s-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ecf1f3"/><stop offset="1" stop-color="#d7e0e3"/></linearGradient>
+ <linearGradient id="s-blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7db9ff"/><stop offset=".5" stop-color="#1e58bb"/><stop offset="1" stop-color="#071b4a"/></linearGradient>
+ <linearGradient id="s-orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc19d"/><stop offset="1" stop-color="#df5b35"/></linearGradient>
+ <linearGradient id="s-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#aab7bc"/><stop offset="1" stop-color="#e8edef"/></linearGradient>
+ <filter id="s-shadow"><feGaussianBlur stdDeviation="20"/></filter>
+</defs>
+<rect width="1000" height="700" fill="url(#s-bg)"/>
+<g stroke="#91a2aa" stroke-width="1" opacity=".35"><path d="M70 120 H930 M70 220 H930 M70 320 H930 M70 420 H930 M70 520 H930"/><path d="M170 60 V620 M270 60 V620 M370 60 V620 M470 60 V620 M570 60 V620 M670 60 V620 M770 60 V620 M870 60 V620"/></g>
+<ellipse cx="510" cy="570" rx="310" ry="37" fill="#52636a" opacity=".22" filter="url(#s-shadow)"/>
+<path d="M190 475 L500 600 L820 470" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>
+<g>
+ <path d="M190 360 L360 275 L530 360 L360 450Z" fill="#dce5e8"/>
+ <path d="M190 360 L360 450 L360 545 L190 455Z" fill="#aebdc3"/>
+ <path d="M360 450 L530 360 L530 455 L360 545Z" fill="#f6f8f8"/>
+ <path d="M430 260 L600 175 L770 260 L600 350Z" fill="url(#s-metal)"/>
+ <path d="M430 260 L600 350 L600 460 L430 370Z" fill="#c0cdd1"/>
+ <path d="M600 350 L770 260 L770 370 L600 460Z" fill="#e8eef0"/>
+ <path d="M540 430 L680 360 L820 430 L680 505Z" fill="url(#s-blue)"/>
+ <path d="M540 430 L680 505 L680 585 L540 510Z" fill="#17488e"/>
+ <path d="M680 505 L820 430 L820 510 L680 585Z" fill="#0a2a61"/>
+</g>
+<circle cx="360" cy="275" r="45" fill="url(#s-orange)"/>
+<circle cx="600" cy="175" r="30" fill="url(#s-blue)"/>
+<g fill="none" stroke="#e16b45" stroke-width="3"><path d="M110 490 C140 160 500 50 820 200"/><path d="M160 550 C330 630 760 625 900 380"/></g>
+<g fill="#f7fbfc" stroke="#91a5ae"><circle cx="110" cy="490" r="7"/><circle cx="820" cy="200" r="7"/><circle cx="900" cy="380" r="7"/></g>
+</svg>

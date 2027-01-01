@@ -2,6 +2,12 @@ import { filterServices } from "./app.mjs";
 import { applyTranslations, getIntlLocale, i18nReady } from "./i18n.mjs";
 import { groupRoadmap, isValidProduct, isValidRelease, isValidRoadmapItem, sortReleases } from "./site-data.mjs";
 
+const PRODUCT_ART = {
+  "spine-animator": { src: "./assets/creative-art.svg", alt: "Creative animation artwork" },
+  "cloud-psd-to-spine": { src: "./assets/ai-art.svg", alt: "AI-powered workflow artwork" },
+  "symbiotyc-cloud": { src: "./assets/cloud-art.svg", alt: "Cloud infrastructure artwork" },
+};
+
 function element(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -95,6 +101,14 @@ function renderProducts(data) {
     const link = element("a", "product-card");
     link.href = "./products/" + product.slug + ".html";
     link.setAttribute("aria-label", "View " + product.name);
+    const artwork = PRODUCT_ART[product.slug];
+    if (artwork) {
+      const image = element("img", "product-card-art");
+      image.src = artwork.src;
+      image.alt = artwork.alt;
+      image.loading = "lazy";
+      link.append(image);
+    }
     const meta = element("div", "product-card-meta");
     meta.append(element("span", "product-category", product.category));
     const title = element("h3", "", product.name);

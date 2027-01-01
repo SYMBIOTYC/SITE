@@ -23,7 +23,9 @@ test("translation dictionaries cover all four non-English site languages", () =>
     assert.ok(Object.keys(data.languages[locale] || {}).length >= 900, locale + " dictionary must be populated");
     assert.ok(data.languages[locale].Products, locale + " Products translation");
     assert.ok(data.languages[locale].Documentation, locale + " Documentation translation");
-    assert.ok(data.languages[locale]["We turn ambitious ideas into useful software."], locale + " homepage headline");
+    assert.ok(data.languages[locale]["We turn ambitious ideas into useful software."], locale + " original homepage headline");
+    assert.ok(data.languages[locale]["Software for the ideas shaping tomorrow."], locale + " editorial homepage headline");
+    assert.ok(data.languages[locale]["Cloud & developer systems"], locale + " capability story");
   }
 });
 

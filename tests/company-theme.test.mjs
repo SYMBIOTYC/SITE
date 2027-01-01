@@ -13,7 +13,7 @@ const pages = [
   "documentation/sa-infrastructure.html", "documentation/sa-integration-status.html"
 ];
 
-test("company pages use the shared responsive design system", () => {
+test("company pages use the shared responsive dark design system", () => {
   for (const page of pages) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     const href = page.includes("/") ? "../assets/company-theme.css" : "./assets/company-theme.css";
@@ -22,14 +22,17 @@ test("company pages use the shared responsive design system", () => {
   const base = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
   const extended = fs.readFileSync(path.join(root, "assets/extended-theme.css"), "utf8");
   assert.match(base, /extended-theme\.css/);
+  assert.match(base, /color-scheme:\s*dark/);
   assert.match(base, /prefers-reduced-motion/);
   assert.match(extended, /portfolio-item/);
   assert.match(extended, /doc-flow/);
 });
 
-
-test("supplied logo master is used in both contrast variants", () => {
+test("supplied logo master is used without a footer circle", () => {
   const css = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
+  const i18n = fs.readFileSync(path.join(root, "assets/i18n.mjs"), "utf8");
   assert.match(css, /\.brand-symbol\s*\{[^}]*filter:\s*invert\(1\)/);
-  assert.match(css, /\.footer-symbol img\s*\{[^}]*filter:\s*none/i);
+  assert.match(css, /\.footer-logo\{/);
+  assert.match(css, /\.footer-symbol\{display:contents/i);
+  assert.match(i18n, /className = "footer-logo"/);
 });

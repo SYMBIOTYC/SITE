@@ -2,44 +2,42 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="Browse the SYMBIOTYC and SpineAnimator software project portfolio, repositories and engineering systems.">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Explore all 82 software projects in the SYMBIOTYC ecosystem.">
 <link rel="canonical" href="https://symbiotyc.net/projects.html">
 <link rel="stylesheet" href="./assets/company-theme.css">
-<title>Projects & Portfolio · SYMBIOTYC</title>
+<title>Projects · SYMBIOTYC</title>
 </head>
 <body>
-<header><div class="wrap bar">
+<header class="topbar"><div class="wrap topbar-in">
   <a class="brand" href="./index.html"><img class="brand-symbol" src="./assets/logo-symbiotyc-black.webp" alt=""><span>SYMBIOTYC</span></a>
-  <nav class="nav" aria-label="Main navigation"><a href="./index.html#products">Products</a><a href="./projects.html">Projects</a><a href="./releases.html">Releases</a><a href="./index.html#roadmap">Roadmap</a><a href="./documentation/index.html">Documentation</a></nav>
-  <span class="spacer"></span><a class="github" href="https://github.com/SYMBIOTYC">GitHub ↗</a>
+  <nav class="nav" aria-label="Main navigation"><a href="./index.html#projects">Selected projects</a><a href="./projects.html">All projects</a><a href="./releases.html">Releases</a><a href="./documentation/index.html">Docs</a></nav>
+  <span class="spacer"></span><a class="github-link" href="https://github.com/SYMBIOTYC">GitHub ↗</a>
 </div></header>
 <main class="wrap main portfolio-page">
   <div class="crumb"><a href="./index.html">SYMBIOTYC</a> / Projects</div>
   <section class="portfolio-hero">
-    <span class="eyebrow">COMPANY & ENGINEERING PORTFOLIO</span>
-    <h1>Projects across the SYMBIOTYC ecosystem.</h1>
-    <p>Browse the software products, platform components and repositories behind our work. The directory starts with company and SpineAnimator repositories; related personal-owner projects are available as a separate group.</p>
+    <span class="eyebrow">PROJECT DIRECTORY</span>
+    <h1>All projects. One ecosystem.</h1>
+    <p>82 repositories across company products, engineering and associated projects.</p>
+    <p><a class="text-link" href="./projects.html?group=official">All company projects ↗</a></p>
   </section>
-  <figure class="portfolio-editorial-art"><img src="./assets/hero-art.svg" alt="Abstract SYMBIOTYC artwork with a blue sphere and orange arch" loading="lazy"></figure>
   <section class="portfolio-controls" aria-label="Project filters">
     <label class="portfolio-search-label" for="portfolio-search">Search projects</label>
-    <input id="portfolio-search" type="search" placeholder="Search by project, repository or capability…" autocomplete="off">
-    <div class="portfolio-filters" role="group" aria-label="Filter project ownership">
-      <button type="button" data-portfolio-filter="official" aria-pressed="true">Company portfolio</button>
+    <input id="portfolio-search" type="search" placeholder="Search project, repository or capability…" autocomplete="off">
+    <div class="portfolio-filters" role="group" aria-label="Filter projects">
+      <button type="button" data-portfolio-filter="all" aria-pressed="true">All 82</button>
+      <button type="button" data-portfolio-filter="official" aria-pressed="false">Company portfolio</button>
       <button type="button" data-portfolio-filter="SYMBIOTYC" aria-pressed="false">SYMBIOTYC</button>
       <button type="button" data-portfolio-filter="SpineAnimator" aria-pressed="false">SpineAnimator</button>
       <button type="button" data-portfolio-filter="associated" aria-pressed="false">Associated projects</button>
-      <button type="button" data-portfolio-filter="all" aria-pressed="false">All 82</button>
     </div>
-    <p class="portfolio-result-count"><strong id="portfolio-count">35</strong> repositories shown · snapshot 31 December 2026</p>
+    <p class="portfolio-result-count"><strong id="portfolio-count">82</strong> · Snapshot 31 Dec 2026</p>
   </section>
   <div id="portfolio-results" aria-live="polite"></div>
   <p class="empty-state" id="portfolio-empty" hidden>No projects match this search.</p>
-  <section class="portfolio-source-note">
-    <h2>About this inventory</h2>
-    <p>The repository list is sourced from the <a href="https://github.com/SYMBIOTYC/Ecosystem-Registry/blob/main/docs/github-repositories-inventory.md" target="_blank" rel="noopener noreferrer">SYMBIOTYC Ecosystem Registry</a>, snapshot dated 31 December 2026. Repository presence, visibility, current implementation, deployment readiness and legal ownership are separate facts. Personal-owner and related-workspace repositories are included for context and are not automatically represented as company-owned.</p>
-  </section>
+  <nav class="portfolio-pagination" id="portfolio-pagination" aria-label="Project pages"></nav>
+  <section class="portfolio-source-note"><p>Inventory source: <a href="https://github.com/SYMBIOTYC/Ecosystem-Registry/blob/main/docs/github-repositories-inventory.md" target="_blank" rel="noopener noreferrer">SYMBIOTYC Ecosystem Registry</a>, snapshot 31 December 2026. Associated repositories are shown separately and are not automatically represented as company-owned.</p></section>
 </main>
 <footer><div class="wrap">© 2027 SYMBIOTYC · <a href="./index.html">Company home</a></div></footer>
 <script type="module" src="./assets/projects-page.mjs"></script>

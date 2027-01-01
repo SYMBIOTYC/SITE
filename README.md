@@ -6,21 +6,21 @@ SYMBIOTYC develops web applications, AI-powered SaaS products, animation softwar
 
 ## Website structure
 
-- `index.html` — company homepage, products, latest release, full release feed and roadmap.
+- `index.html` — concise dark company homepage with nine featured projects in a full-bleed five-column grid, compact releases and roadmap.
 - `products/<slug>.html` — dedicated page for each catalogued product/project.
-- `projects.html` — searchable inventory of 82 repositories from the 2026-12-31 ecosystem snapshot, with ownership groups and visibility labels.
+- `projects.html` — full-width visual grid of all 82 repositories, unique project artwork generated from each repository identity, search and ownership filters, expandable full descriptions, and pagination at 10 projects per page. The company filter shows 35 SYMBIOTYC and SpineAnimator repositories.
 - `releases.html` — company release history with per-product filtering.
 - `documentation/` — product guides plus public summaries of the SA System Map, architecture, project lifecycle, infrastructure and integration status adapted from the private SA-Wiki.
 - `data/translations.json` and `assets/i18n.mjs` — five-language interface and content dictionaries (English, Ukrainian, Russian, French and Simplified Chinese), browser-language detection and a persistent language selector.
 - `assets/logo-symbiotyc-black.webp` / `assets/logo-symbiotyc-white.webp` — supplied transparent company marks for light and dark surfaces.
-- `assets/hero-art.svg`, `assets/creative-art.svg`, `assets/ai-art.svg`, `assets/cloud-art.svg` — original responsive editorial artwork used across the homepage, product cards and detail pages.
-- `assets/company-theme.css` — shared responsive visual system for a clean, minimal corporate interface.
+- `assets/hero-art.svg`, `assets/creative-art.svg`, `assets/ai-art.svg`, `assets/cloud-art.svg` — original responsive editorial artwork. `assets/projects-data.mjs` creates distinct SVG project cover art from each inventory entry without shipping 82 separate image files; `assets/project-cards.mjs` renders accessible expandable cards.
+- `assets/company-theme.css` — shared responsive dark visual system, five-column desktop project grids and compact mobile layouts.
 - `data/projects.json` — dated project and repository inventory sourced from Ecosystem-Registry.
 - `data/products.json` — company product catalog and interface metadata.
 - `data/releases.json` — published, versioned product releases.
 - `data/roadmap.json` — public roadmap workflow states.
 
-The public pages use native HTML, CSS and JavaScript modules, with no frontend framework or third-party runtime dependency. The language selector supports English, Ukrainian, Russian, French and Simplified Chinese, remembers the user's choice and detects a supported browser language on first visit. The associated-project group is shown separately and is not represented as company-owned. The public pages do not copy private SA source code, user project files, license material or secrets from the engineering wiki.
+The public pages use native HTML, CSS and JavaScript modules, with no frontend framework or third-party runtime dependency. The homepage keeps static copy below 200 words and shows only nine featured projects; full descriptions are disclosed when a project card is opened. The project directory shows ten items per page. The language selector supports English, Ukrainian, Russian, French and Simplified Chinese, remembers the user's choice and detects a supported browser language on first visit. The associated-project group is shown separately and is not represented as company-owned. The public pages do not copy private SA source code, user project files, license material or secrets from the engineering wiki.
 
 ## Local preview
 

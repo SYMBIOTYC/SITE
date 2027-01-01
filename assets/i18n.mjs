@@ -174,18 +174,15 @@ function mountLanguageSelector() {
 
 function mountFooterMark() {
   const footer = document.querySelector("footer .wrap");
-  if (!footer || footer.querySelector(".footer-symbol")) return;
-  const base = assetBase();
-  const mark = document.createElement("span");
-  mark.className = "footer-symbol";
-  mark.setAttribute("aria-hidden", "true");
+  if (!footer || footer.querySelector(".footer-logo")) return;
   const image = document.createElement("img");
-  image.src = base + "assets/logo-symbiotyc-white.webp";
+  image.className = "footer-logo";
+  image.src = assetBase() + "assets/logo-symbiotyc-white.webp";
   image.alt = "";
-  image.width = 19;
-  image.height = 19;
-  mark.append(image);
-  footer.prepend(mark);
+  image.width = 24;
+  image.height = 24;
+  image.setAttribute("aria-hidden", "true");
+  footer.prepend(image);
 }
 
 export async function initI18n() {

@@ -38,7 +38,8 @@ test("portfolio search tolerates spacing and punctuation", () => {
 
 test("portfolio and public SA documentation routes exist", () => {
   for (const file of [
-    "projects.html", "assets/projects-page.mjs", "assets/company-theme.css", "assets/extended-theme.css",
+    "projects.html", "assets/projects-page.mjs", "assets/project-cards.mjs", "assets/projects-data.mjs",
+    "assets/company-theme.css", "assets/extended-theme.css",
     "documentation/sa-system-map.html", "documentation/sa-architecture.html",
     "documentation/sa-project-lifecycle.html", "documentation/sa-infrastructure.html",
     "documentation/sa-integration-status.html"
@@ -46,8 +47,8 @@ test("portfolio and public SA documentation routes exist", () => {
   const html = fs.readFileSync(path.join(root, "projects.html"), "utf8");
   assert.match(html, /id="portfolio-search"/);
   assert.match(html, /data-portfolio-filter="official"/);
+  assert.match(html, /data-portfolio-filter="all"/);
 });
-
 
 test("all 82 projects receive unique generated artwork and compact descriptions", () => {
   const artwork = data.projects.map(projectArtworkPath);
@@ -62,20 +63,22 @@ test("all 82 projects receive unique generated artwork and compact descriptions"
 
 test("full portfolio uses 10-card pages, expandable full descriptions and pagination", () => {
   const page = fs.readFileSync(path.join(root, "assets/projects-page.mjs"), "utf8");
+  const cards = fs.readFileSync(path.join(root, "assets/project-cards.mjs"), "utf8");
   const html = fs.readFileSync(path.join(root, "projects.html"), "utf8");
   assert.match(page, /PAGE_SIZE\s*=\s*10/);
-  assert.match(page, /createElement\("details"\)|make\("details"/);
-  assert.match(page, /portfolio-artwork/);
+  assert.match(cards, /node\("details"/);
+  assert.match(cards, /project-card-artwork/);
+  assert.match(cards, /project-card-full-description/);
   assert.match(page, /portfolio-pagination/);
   assert.match(html, /id="portfolio-pagination"/);
   assert.match(html, /data-portfolio-filter="all"/);
 });
 
-test("homepage selects exactly nine named projects and links to company projects", () => {
-  const app = fs.readFileSync(path.join(root, "assets/projects-page.mjs"), "utf8");
+test("homepage selects nine featured projects and links to all company projects", () => {
+  const app = fs.readFileSync(path.join(root, "assets/site-app.mjs"), "utf8");
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   assert.match(app, /FEATURED_PROJECT_IDS/);
-  assert.match(app, /FEATURED_PROJECT_IDS[\s\S]*?slice\(0,\s*9\)/);
+  assert.match(app, /FEATURED_PROJECT_IDS[\s\S]*?slice\(0, 9\)/);
   assert.match(html, /id="featured-project-grid"/);
   assert.match(html, /id="all-company-projects"/);
 });

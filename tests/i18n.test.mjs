@@ -58,7 +58,7 @@ test("every public page references both supplied brand assets and the language i
 
 test("the not-found page supports all five site languages", () => {
   const html = fs.readFileSync(path.join(root, "404.html"), "utf8");
-  assert.match(html, /class=["']topbar-in["']/);
+  assert.match(html, /class=["'][^"']*\\btopbar-in\\b[^"']*["']/);
   assert.match(html, /assets\/i18n\.mjs/);
   assert.match(html, /id=["']site-language["']/);
   assert.match(html, /Company home/);

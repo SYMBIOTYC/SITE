@@ -40,3 +40,28 @@ export function groupRoadmap(items) {
     items: items.filter((item) => isValidRoadmapItem(item) && item.status === status),
   })).filter((group) => group.items.length > 0);
 }
+
+
+const PRODUCT_CATEGORIES = new Set(["AI animation","Animation tools","AI & media pipeline","Animation delivery","Engineering infrastructure","Cloud platform","Developer infrastructure"]);
+export function isValidProduct(product) {
+  return Boolean(
+    product && typeof product === "object" &&
+    typeof product.slug === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(product.slug) &&
+    typeof product.name === "string" && product.name.trim() &&
+    PRODUCT_CATEGORIES.has(product.category) &&
+    typeof product.tagline === "string" && product.tagline.trim() &&
+    typeof product.summary === "string" && product.summary.trim() &&
+    typeof product.description === "string" && product.description.trim() &&
+    typeof product.publicUrl === "string" && product.publicUrl.startsWith("https://") &&
+    typeof product.repoUrl === "string" && product.repoUrl.startsWith("https://") &&
+    typeof product.docPath === "string" && /^[a-z0-9-]+\\.html$/.test(product.docPath) &&
+    Array.isArray(product.interfaces) && product.interfaces.length > 0 &&
+    Array.isArray(product.capabilities) && product.capabilities.length > 0 &&
+    Array.isArray(product.boundaries) && product.boundaries.length > 0
+  );
+}
+
+export function filterReleases(releases, productSlug = "all") {
+  const valid = Array.isArray(releases) ? releases.filter(isValidRelease) : [];
+  return sortReleases(productSlug === "all" ? valid : valid.filter((release) => release.productSlug === productSlug));
+}

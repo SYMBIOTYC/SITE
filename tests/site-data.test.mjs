@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { sortReleases, isValidRelease, groupRoadmap } from "../assets/site-data.mjs";
+import { sortReleases, isValidRelease, groupRoadmap, isValidProduct } from "../assets/site-data.mjs";
 
 test("sorts releases newest first", () => {
   const result = sortReleases([

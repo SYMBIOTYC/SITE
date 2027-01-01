@@ -368,6 +368,42 @@ def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
     print(f"Audited {len(html_pages)} HTML pages and {len(local_html_links)} unique internal HTML links.")
 
 
+def expect_mobile_navigation(page, route: str, click_first_link: bool = False) -> None:
+    """Verify the mobile menu can open, close with Escape and return focus."""
+    page.set_viewport_size({"width": 390, "height": 844})
+    visit(page, route)
+    toggle = page.locator("header .mobile-nav-toggle")
+    navigation = page.locator("header nav.nav")
+    assert toggle.count() == 1, f"{route} must expose one mobile navigation toggle"
+    assert toggle.is_visible(), f"{route} mobile navigation toggle must be visible"
+    assert navigation.count() == 1, f"{route} must expose its primary navigation"
+    assert not navigation.is_visible(), f"{route} mobile navigation starts collapsed"
+    assert toggle.get_attribute("aria-expanded") == "false"
+
+    toggle.click()
+    assert toggle.get_attribute("aria-expanded") == "true", f"{route} menu should report expanded"
+    assert navigation.is_visible(), f"{route} menu should reveal its navigation links"
+    assert navigation.locator("a:visible").count() >= 3, f"{route} menu must preserve all navigation routes"
+
+    page.keyboard.press("Escape")
+    assert toggle.get_attribute("aria-expanded") == "false", f"{route} Escape should collapse the menu"
+    assert not navigation.is_visible(), f"{route} Escape should hide the menu"
+    assert page.evaluate("document.activeElement?.matches('.mobile-nav-toggle')"), (
+        f"{route} Escape should return focus to the menu toggle"
+    )
+
+    toggle.click()
+    if click_first_link:
+        navigation.locator("a:visible").first.click()
+        page.wait_for_timeout(80)
+        assert not page.locator("body").evaluate("(node) => node.classList.contains('mobile-nav-open')"), (
+            f"{route} selecting a route should close the mobile menu"
+        )
+    else:
+        page.keyboard.press("Escape")
+        assert toggle.get_attribute("aria-expanded") == "false"
+
+
 def main() -> None:
     runtime_errors: list[str] = []
 
@@ -518,6 +554,11 @@ def main() -> None:
         assert len(mobile_columns.split()) == 1, f"Expected one mobile column, got {mobile_columns}"
         overflow = page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
         assert not overflow, "Homepage should not scroll horizontally at 390px"
+
+        expect_mobile_navigation(page, "/index.html", click_first_link=True)
+        expect_mobile_navigation(page, "/products/spine-animator.html")
+        expect_mobile_navigation(page, "/documentation/sa-system-map.html")
+        expect_mobile_navigation(page, "/404.html")
 
         if runtime_errors:
             raise AssertionError("Browser JavaScript errors:\n" + "\n".join(runtime_errors))

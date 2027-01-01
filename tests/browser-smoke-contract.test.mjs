@@ -127,3 +127,12 @@ test("browser audit checks mobile overflow at narrow and standard phone widths o
     assert.ok(browser.includes(token), "responsive audit must check " + token);
   }
 });
+
+test("mobile menu browser checks cover open, Escape, route selection and focus return", () => {
+  const browser = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
+  assert.ok(browser.includes("def expect_mobile_navigation"));
+  assert.ok(browser.includes("aria-expanded"));
+  assert.ok(browser.includes("page.keyboard.press(\"Escape\")"));
+  assert.ok(browser.includes("mobile-nav-open"));
+  assert.ok(browser.includes("return focus to the menu toggle"));
+});

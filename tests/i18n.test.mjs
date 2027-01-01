@@ -99,3 +99,16 @@ test("shared navigation adds a keyboard skip link and names every navigation lan
     assert.ok(data.languages[locale]["Section navigation"], locale + " navigation landmark translation");
   }
 });
+
+test("mobile navigation is keyboard accessible and translated in every supported locale", () => {
+  const source = fs.readFileSync(path.join(root, "assets/i18n.mjs"), "utf8");
+  assert.match(source, /function mountMobileNavigation\(\)/);
+  assert.match(source, /aria-controls/);
+  assert.match(source, /aria-expanded/);
+  assert.match(source, /mobile-nav-open/);
+  assert.match(source, /event\.key === ["']Escape["']/);
+  for (const locale of ["uk", "ru", "fr", "zh"]) {
+    assert.ok(data.languages[locale]["Open navigation"], locale + " open-menu translation");
+    assert.ok(data.languages[locale]["Close navigation"], locale + " close-menu translation");
+  }
+});

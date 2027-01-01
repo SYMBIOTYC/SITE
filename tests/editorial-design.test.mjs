@@ -63,3 +63,11 @@ test("homepage contains less than 200 words of static copy", () => {
     .trim();
   assert.ok(visible.split(" ").filter(Boolean).length < 200);
 });
+
+test("hero artwork follows the SYMBIOTYC dark signal palette", () => {
+  const artwork = fs.readFileSync(path.join(root, "assets/hero-art.svg"), "utf8");
+  assert.match(artwork, /#07090d/i);
+  assert.match(artwork, /#6f9cff/i);
+  assert.match(artwork, /#f28a4b/i);
+  assert.doesNotMatch(artwork, /#f8f4ed|#e7dfd6/i);
+});

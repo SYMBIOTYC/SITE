@@ -56,7 +56,7 @@ h1 span { color: var(--yellow); }
 @keyframes blink { to { visibility: hidden; } }
 .terminal-state { margin-top: 39px; padding-top: 12px; border-top: 1px solid #2f343b; color: #aab1ba; font: 9px/1.4 ui-monospace, monospace; letter-spacing: .08em; }
 .state-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #efc56e; margin-right: 8px; }
-.visual-caption { display: flex; justify-content: space-between; margin-top: 13px; font: 9px ui-monospace, monospace; letter-spacing: .1em; color: #6f7680; }
+.visual-caption { display: flex; justify-content: space-between; margin-top: 13px; font: 9px ui-monospace, monospace; letter-spacing: .1em; color: #858c96; }
 .capacity-wrap { max-width: 1320px; margin: 0 auto; padding: 0 5vw; }
 .capacity-card { display: flex; align-items: center; gap: 18px; border: 1px solid #5a4a28; background: #1a1711; padding: 17px 20px; border-radius: 10px; }
 .capacity-icon { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 50%; background: #4d3a17; color: #f5cd77; font-weight: 800; flex: 0 0 auto; }

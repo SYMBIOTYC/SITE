@@ -108,13 +108,20 @@ footer a { color: #bdc2c9; }
   .security-grid { grid-template-columns: repeat(2,1fr); }
 }
 @media (max-width: 620px) {
-  .platform-topbar { padding: 0 18px; min-height: 64px; gap: 12px; }
-  .platform-topbar nav { display: none; }
-  .external-link { margin-left: auto; padding-left: 12px; font-size: 10px; }
+  .platform-topbar { padding: 0 18px; min-height: 64px; gap: 10px; }
+  .platform-topbar .wrap { width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+  .platform-topbar .bar { width: 100%; min-width: 0; gap: 10px; justify-content: space-between; }
+  .platform-brand { gap: 8px; font-size: 10px; letter-spacing: .08em; }
+  .platform-brand-mark { width: 26px; height: 26px; }
+  .platform-brand b { font-size: 9px; }
+  .platform-topbar nav,.platform-topbar .external-link,.platform-topbar .mobile-nav-toggle { display: none !important; }
+  .platform-topbar .spacer { display: none; }
+  .platform-topbar .language-control { margin-left: auto; flex: 0 0 auto; }
   .platform-hero { padding: 60px 20px 45px; min-height: unset; }
   .lead { font-size: 14px; }
   .platform-hero-points { display: grid; }
   .platform-hero-visual { width: 100%; }
+  .platform-hero-visual .window { transform: none; }
   .terminal { padding: 15px; min-height: 230px; font-size: 9px; }
   .capacity-wrap { padding: 0 18px; }
   .capacity-card { align-items: flex-start; padding: 14px; gap: 11px; }

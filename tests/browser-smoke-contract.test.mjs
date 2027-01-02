@@ -190,3 +190,31 @@ test("performance routes are measured once before the interactive smoke suite", 
   assert.match(main, /performance_pages = \[[\s\S]*?audit_page_performance\(browser, route\)/);
   assert.doesNotMatch(main, /audit_mobile_performance\(page\)/);
 });
+
+
+test("Cloud Runners browser admission flow is covered by a mocked closed Broker", () => {
+  const browser = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
+  assert.ok(browser.includes("def expect_browser_session_admission(page)"));
+  assert.ok(browser.includes("page.route(\"https://api.symbiotyc.net/v1/browser-sessions\", broker_mock)"));
+  assert.ok(browser.includes("session_creation_disabled"));
+  assert.ok(browser.includes("expect_browser_session_admission(page)"));
+});
+
+test("local Playwright may use an explicitly supplied browser without changing CI defaults", () => {
+  const browser = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
+  assert.ok(browser.includes("PLAYWRIGHT_CHROMIUM_EXECUTABLE"));
+  assert.ok(browser.includes("playwright.chromium.launch(**launch_options)"));
+  assert.ok(browser.includes("launch_options = {\"headless\": True}"));
+});
+
+
+test("public-page browser audit waits for document load and explicit i18n readiness, not network idle", () => {
+  const browser = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
+  const start = browser.indexOf("def audit_all_public_pages(");
+  const end = browser.indexOf("def expect_mobile_navigation(", start);
+  assert.ok(start >= 0 && end > start, "public page audit function must exist");
+  const audit = browser.slice(start, end);
+  assert.ok(audit.includes('wait_until="load"'));
+  assert.ok(audit.includes("document.querySelector('.skip-link') && document.querySelector('#site-language')"));
+  assert.ok(!audit.includes('wait_until="networkidle"'));
+});

@@ -18,15 +18,47 @@ header{height:60px;background:#24292f;color:#fff}.bar{height:100%;display:flex;a
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="apple-touch-icon" href="/assets/logo-symbiotyc-white.png">
+ <link rel="stylesheet" href="../assets/browser-sessions.css">
 </head><body>
 <header><div class="wrap bar"><a class="brand" href="../index.html"><img class="brand-symbol" src="../assets/logo-symbiotyc-black.webp" alt=""><span>SYMBIOTYC</span></a><nav class="nav" aria-label="Main navigation"><a href="../index.html#products">Products</a><a href="../projects.html">Projects</a><a href="../releases.html">Releases</a><a href="../index.html#roadmap">Roadmap</a><a href="../documentation/index.html">Documentation</a></nav><span class="spacer"></span><a class="org" href="https://github.com/SYMBIOTYC">GitHub ↗</a></div></header>
 <div class="wrap tabs"><a href="../index.html#overview">Company</a><a href="../index.html#products">Products</a><a href="../releases.html?product=cloud-runners">Product releases</a><a href="../documentation/cloud-platform.html">Documentation</a></div>
 <main class="wrap main"><div class="crumb"><a href="../index.html">SYMBIOTYC</a> / Products / Cloud Runners</div>
-<section class="hero"><span class="eyebrow">Developer infrastructure</span><h1>Cloud Runners</h1><p>Ubuntu-based CI runners and browser-ready workspaces for software workflows. The runner work described in SA-Wiki uses Ubuntu 24.04, an XFCE desktop, Chromium, Xvfb, VNC and noVNC for CI smoke and evidence capture. Cloud control-plane integration is a separate stage from the runner workflow itself.</p><div class="actions"><a class="button primary" href="https://github.com/SYMBIOTYC/CLOUD-COMPUTE" target="_blank" rel="noopener noreferrer">Open product / project ↗</a><a class="button" href="https://github.com/SYMBIOTYC/CLOUD-COMPUTE" target="_blank" rel="noopener noreferrer">Source repository ↗</a><a class="button" href="../releases.html?product=cloud-runners">Product releases</a></div><div class="stage">CI runner workflows have smoke evidence · customer session service remains pending</div><figure class="product-page-art"><img src="../assets/cloud-art.svg" alt="Cloud infrastructure artwork" loading="lazy"></figure></section>
+<section class="hero"><span class="eyebrow">Developer infrastructure</span><h1>Cloud Runners</h1><p>Ubuntu-based CI runners and browser-ready workspaces for software workflows. The runner work described in SA-Wiki uses Ubuntu 24.04, an XFCE desktop, Chromium, Xvfb, VNC and noVNC for CI smoke and evidence capture. Cloud control-plane integration is a separate stage from the runner workflow itself.</p><div class="actions"><a class="button primary" href="https://github.com/SYMBIOTYC/CLOUD-COMPUTE" target="_blank" rel="noopener noreferrer">Open product / project ↗</a><a class="button" href="https://github.com/SYMBIOTYC/CLOUD-COMPUTE" target="_blank" rel="noopener noreferrer">Source repository ↗</a><a class="button" href="../releases.html?product=cloud-runners">Product releases</a></div><div class="stage">Cloudflare Access login is configured for the private beta · session creation remains disabled until end-to-end validation.</div><figure class="product-page-art"><img src="../assets/cloud-art.svg" alt="Cloud infrastructure artwork" loading="lazy"></figure></section>
 <div class="grid"><article class="panel"><h2>Overview</h2><p>Task-scoped GitHub-hosted runner workflows for Linux desktop, Chromium browser automation and engineering validation. The runner work described in SA-Wiki uses Ubuntu 24.04, an XFCE desktop, Chromium, Xvfb, VNC and noVNC for CI smoke and evidence capture. Cloud control-plane integration is a separate stage from the runner workflow itself.</p></article><aside class="panel"><h2>Product links</h2><div class="links"><a href="https://github.com/SYMBIOTYC/CLOUD-COMPUTE" target="_blank" rel="noopener noreferrer">Product interface ↗</a><a href="https://github.com/SYMBIOTYC/CLOUD-COMPUTE" target="_blank" rel="noopener noreferrer">Cloud Compute runner source ↗</a><a href="../documentation/cloud-platform.html">Product documentation →</a></div></aside></div>
+<section class="section browser-session-section" id="browser-session-access" aria-labelledby="browser-session-title">
+  <span class="eyebrow">Private beta</span>
+  <h2 id="browser-session-title">Request a browser workspace</h2>
+  <p class="section-intro">Sign in with Cloudflare Access to verify your account, then request a bounded browser session. Session creation remains disabled while the end-to-end Runner lifecycle is being validated.</p>
+  <div class="browser-session-panel">
+    <div class="browser-session-auth">
+      <div>
+        <h3>Cloudflare Access</h3>
+        <p>The private beta is restricted to the approved account. Open Access in a new tab, complete sign-in, then return here.</p>
+      </div>
+      <a class="button" id="browser-session-login" href="https://api.symbiotyc.net/v1/browser-sessions" target="_blank" rel="noopener noreferrer">Open Cloudflare Access ↗</a>
+    </div>
+    <div class="browser-session-actions">
+      <div class="browser-session-field">
+        <label for="browser-session-ttl">Session length</label>
+        <select id="browser-session-ttl" name="ttlSeconds">
+          <option value="900">15 min</option>
+          <option value="1800">30 min</option>
+          <option value="3600">60 min</option>
+        </select>
+      </div>
+      <button type="button" id="browser-session-verify">Verify sign-in</button>
+      <button type="button" class="primary" id="browser-session-create" disabled>Request browser session</button>
+    </div>
+    <p class="browser-session-status" id="browser-session-status" role="status" aria-live="polite">Not signed in. Open Cloudflare Access in a new tab, complete sign-in, then verify access here.</p>
+    <div class="browser-session-result" id="browser-session-result" hidden>
+      <p><strong>Session expiry:</strong> <time id="browser-session-expires"></time></p>
+    </div>
+  </div>
+</section>
 <section class="section"><h2>Interfaces and workflow</h2><p class="section-intro">User-facing screens, workflow stages and documented API boundaries for this project.</p><div class="interfaces"><article class="interface"><div class="num">01</div><div><h3>Workflow dispatch</h3><p>Run an allow-listed Ubuntu desktop/browser workflow from GitHub Actions.</p></div></article><article class="interface"><div class="num">02</div><div><h3>Desktop and browser</h3><p>Start Xvfb, XFCE and headed Chromium within the hosted runner job.</p></div></article><article class="interface"><div class="num">03</div><div><h3>Evidence capture</h3><p>Capture browser and desktop screenshots and upload short-retention CI artifacts.</p></div></article><article class="interface"><div class="num">04</div><div><h3>Session broker target</h3><p>A separate authenticated Worker is intended to manage create/status/heartbeat/stop and remote access.</p></div></article></div></section>
 <section class="section two"><article class="panel"><h2>Capabilities</h2><ul><li>Ubuntu 24.04 GitHub-hosted CI execution.</li><li>XFCE desktop and headed Chromium smoke tests.</li><li>Loopback-only VNC/noVNC checks and evidence artifacts.</li><li>Runner workflow validation independent of persistent compute provisioning.</li></ul></article><article class="panel"><h2>Technical boundaries</h2><ul><li>GitHub-hosted runner jobs are ephemeral; local disks and processes end with the job.</li><li>Loopback VNC is not a public viewer. Do not expose it without authentication and protected transport.</li><li>The SA-Wiki status says broker secrets, session URL and end-to-end customer remote viewing remain pending.</li></ul></article></section>
 <section class="section"><h2>Product updates</h2><p class="section-intro">Release history is maintained per product in the SYMBIOTYC Release Center.</p><div class="links"><a href="../releases.html?product=cloud-runners">View Cloud Runners releases →</a><a href="../index.html#roadmap">Company roadmap →</a><a href="../documentation/cloud-platform.html">Product documentation →</a></div></section>
 <p class="source-note">Internal engineering source references used to prepare this product page: <code>docs/118-linux-browser-desktop-runner-cloudflare-2026-12-31.md</code> · <code>docs/119-symbiotyc-cloud-ubuntu-desktop-session-integration-2026-12-31.md</code>. Private engineering material and credentials are not copied into this public page.</p>
 </main><footer><div class="wrap">© 2027 SYMBIOTYC · Web · AI · SaaS · Software</div></footer><script type="module" src="../assets/i18n.mjs"></script>
+<script type="module" src="../assets/browser-session-panel.mjs"></script>
 </body></html>

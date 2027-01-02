@@ -139,3 +139,9 @@ test("mobile documentation layout clips page overflow while tables scroll locall
   assert.match(css, /@media\(max-width:820px\)\{[\s\S]*?main\.main\{overflow-x:clip!important\}/);
   assert.match(css, /main\.main \.doc-table-wrap\{box-sizing:border-box;max-width:100%!important;overflow-x:auto!important\}/);
 });
+
+
+test("panel and release panel headings maintain dark-theme contrast", () => {
+  const css = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
+  assert.ok(css.includes("main .panel h2,main .panel-head h2,main .note h2{color:#f4f4f2!important}"));
+});

@@ -523,6 +523,7 @@ main .section-intro{color:#aaa9a4!important}
 
 /* Keep legacy product section headings readable over dark surfaces */
 main .section h2,main .section h3{color:#f4f4f2!important}
+main .panel h2,main .panel-head h2,main .note h2{color:#f4f4f2!important}
 
 
 /* Keyboard skip navigation */

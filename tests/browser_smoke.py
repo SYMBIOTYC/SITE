@@ -313,9 +313,13 @@ def audit_all_public_pages(page, runtime_errors: list[str]) -> None:
     anchor_ids_by_path: dict[str, set[str]] = {}
     for file_path in html_pages:
         route = "/" + file_path.as_posix()
-        response = page.goto(f"{BASE_URL}{route}", wait_until="networkidle")
+        response = page.goto(f"{BASE_URL}{route}", wait_until="load")
         assert response is not None and response.status == 200, (
             f"{route} must return HTTP 200, got {response.status if response else 'no response'}"
+        )
+        page.wait_for_function(
+            "() => document.querySelector('.skip-link') && document.querySelector('#site-language')",
+            timeout=12000,
         )
         assert page.title().strip(), f"{route} must have a document title"
         assert page.locator("h1").count() >= 1, f"{route} must have a primary heading"
@@ -594,11 +598,83 @@ def expect_mobile_navigation(page, route: str, click_first_link: bool = False) -
         assert toggle.get_attribute("aria-expanded") == "false"
 
 
+def expect_browser_session_admission(page) -> None:
+    """Exercise the Cloud Runners UI with a mocked, fail-closed Broker response."""
+    requests = []
+    allowed_origin = BASE_URL
+
+    def broker_mock(route):
+        request = route.request
+        method = request.method
+        headers = {
+            "access-control-allow-origin": allowed_origin,
+            "access-control-allow-credentials": "true",
+            "access-control-allow-methods": "GET, POST, OPTIONS",
+            "access-control-allow-headers": "content-type",
+            "vary": "Origin",
+            "content-type": "application/json",
+        }
+        if method == "OPTIONS":
+            route.fulfill(status=204, headers=headers, body="")
+            return
+        if method == "GET":
+            requests.append({"method": method})
+            route.fulfill(status=200, headers=headers, body=json.dumps({"ok": True, "authenticated": True}))
+            return
+        if method == "POST":
+            payload = json.loads(request.post_data or "{}")
+            requests.append({"method": method, "body": payload})
+            route.fulfill(status=503, headers=headers, body=json.dumps({"ok": False, "error": "session_creation_disabled"}))
+            return
+        route.fulfill(status=405, headers=headers, body=json.dumps({"ok": False, "error": "method_not_allowed"}))
+
+    page.route("https://api.symbiotyc.net/v1/browser-sessions", broker_mock)
+    try:
+        visit(page, "/products/cloud-runners.html")
+        language = page.locator("#site-language")
+        assert language.count() == 1, "Cloud Runners should include the language selector"
+        if language.input_value() != "en":
+            language.select_option("en")
+            page.wait_for_function("() => document.documentElement.lang === 'en'")
+
+        login = page.locator("#browser-session-login")
+        assert login.get_attribute("href") == "https://api.symbiotyc.net/v1/browser-sessions"
+        assert login.get_attribute("target") == "_blank"
+        assert login.get_attribute("rel") == "noopener noreferrer"
+        create = page.locator("#browser-session-create")
+        assert create.is_disabled(), "Session creation must stay disabled until Access is verified"
+        assert not page.locator("#browser-session-result").is_visible(), "No session result should exist initially"
+
+        page.locator("#browser-session-verify").click()
+        page.wait_for_function("""() => document.querySelector('#browser-session-status')?.textContent.includes('Access verified.')""")
+        assert not create.is_disabled(), "A verified Access identity should unlock the request control"
+
+        page.locator("#browser-session-ttl").select_option("1800")
+        create.click()
+        page.wait_for_function("""() => document.querySelector('#browser-session-status')?.textContent.includes('Session creation is still disabled.')""")
+        assert create.is_disabled(), "A 503 admission gate must close the create action"
+        assert not page.locator("#browser-session-result").is_visible(), "A 503 must never render a created session"
+        assert [item["method"] for item in requests] == ["GET", "POST"]
+        payload = requests[-1]["body"]
+        assert payload["ttlSeconds"] == 1800, f"Selected TTL was not submitted: {payload}"
+        assert len(payload["idempotencyKey"]) == 36, f"Missing UUID idempotency key: {payload}"
+        page.screenshot(path=str(OUTPUT_DIR / "cloud-runners-session-admission.png"), full_page=True)
+    finally:
+        page.unroute("https://api.symbiotyc.net/v1/browser-sessions", broker_mock)
+
+
 def main() -> None:
     runtime_errors: list[str] = []
 
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=True)
+        launch_options = {"headless": True}
+        browser_executable = os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE", "").strip()
+        if browser_executable:
+            executable_path = Path(browser_executable).expanduser()
+            if not executable_path.is_file():
+                raise FileNotFoundError(f"PLAYWRIGHT_CHROMIUM_EXECUTABLE does not exist: {executable_path}")
+            launch_options["executable_path"] = str(executable_path)
+        browser = playwright.chromium.launch(**launch_options)
         performance_pages = [
             audit_page_performance(browser, route) for route in PERFORMANCE_ROUTES
         ]
@@ -757,6 +833,9 @@ def main() -> None:
 
         # Audit every product, documentation and company page before deployment.
         audit_all_public_pages(page, runtime_errors)
+
+        # Cloud Runners auth and admission flow uses a mocked Broker; no live session is requested.
+        expect_browser_session_admission(page)
 
         # Representative product and documentation pages must also fit mobile screens.
         page.set_viewport_size({"width": 390, "height": 844})

@@ -16,6 +16,20 @@ test("Pages deployment runs Playwright smoke checks before publishing", () => {
   assert.match(workflow, /Upload browser screenshots/);
 });
 
+test("Pages pull requests run validation without deploying production", () => {
+  assert.match(workflow, /pull_request:\s*\n\s*branches:\s*\[main\]/);
+  assert.match(workflow, /jobs:\s*\n\s*validate:/);
+  assert.match(workflow, /deploy:[\s\S]*?needs:\s*validate/);
+  assert.match(workflow, /deploy:[\s\S]*?if:\s*github\.event_name != 'pull_request'/);
+  assert.match(workflow, /deploy:[\s\S]*?github\.ref == 'refs\/heads\/main'/);
+});
+
+test("Pages validation and deployment use distinct permissions and concurrency groups", () => {
+  assert.match(workflow, /group:\s*pages-\$\{\{ github\.event\.pull_request\.number \|\| github\.ref \}\}/);
+  assert.match(workflow, /validate:[\s\S]*?runs-on:\s*ubuntu-latest/);
+  assert.match(workflow, /deploy:[\s\S]*?permissions:[\s\S]*?pages:\s*write[\s\S]*?id-token:\s*write/);
+});
+
 test("browser smoke suite covers homepage, catalogue, locale, 404 and mobile layout", () => {
   const script = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
   assert.match(script, /#featured-project-grid/);

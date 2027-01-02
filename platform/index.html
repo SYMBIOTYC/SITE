@@ -12,6 +12,7 @@
   <link rel="apple-touch-icon" href="/assets/logo-symbiotyc-white.png">
   <link rel="stylesheet" href="../assets/company-theme.css">
   <link rel="stylesheet" href="/platform/platform.css">
+  <script type="module" src="/assets/i18n.mjs"></script>
   <script type="module" src="/platform.mjs"></script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SYMBIOTYC Platform">
@@ -21,16 +22,19 @@
 </head>
 <body>
   <header class="platform-topbar">
-    <a class="platform-brand" href="https://symbiotyc.net/" aria-label="SYMBIOTYC">
-      <span class="platform-brand-mark">S</span>
-      <span>SYMBIOTYC <b>PLATFORM</b></span>
-    </a>
-    <nav aria-label="Основная навигация">
-      <a href="#workspaces">Ubuntu</a>
-      <a href="#connect">Подключение</a>
-      <a href="#security">Безопасность</a>
-    </nav>
-    <a class="external-link" href="https://github.com/SYMBIOTYC/CLOUD-COMPUTE">Инфраструктура ↗</a>
+    <div class="wrap bar">
+      <a class="platform-brand" href="https://symbiotyc.net/" aria-label="SYMBIOTYC">
+        <span class="platform-brand-mark">S</span>
+        <span>SYMBIOTYC <b>PLATFORM</b></span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#workspaces">Ubuntu</a>
+        <a href="#connect">Подключение</a>
+        <a href="#security">Безопасность</a>
+      </nav>
+      <span class="spacer"></span>
+      <a class="external-link" href="https://github.com/SYMBIOTYC/CLOUD-COMPUTE">Инфраструктура ↗</a>
+    </div>
   </header>
 
   <main>
@@ -73,7 +77,7 @@
     </section>
 
     <section class="platform-section workspace-section" id="workspaces">
-      <div class="section-heading">
+      <div class="platform-section-heading">
         <div>
           <div class="platform-eyebrow">01 / WORKSPACE LEASE</div>
           <h2>На какой срок нужна машина?</h2>
@@ -119,7 +123,7 @@
     </section>
 
     <section class="platform-section connect-section" id="connect">
-      <div class="section-heading">
+      <div class="platform-section-heading">
         <div>
           <div class="platform-eyebrow">02 / CONNECT YOUR SERVICES</div>
           <h2>Подключите свои веб-сервисы</h2>
@@ -146,11 +150,11 @@
           <span class="tag">HTTPS · WEBSOCKET</span>
         </article>
       </div>
-      <p class="section-note">Подключения выдаются после запуска машины. Сейчас реальные endpoint и SSH-ключи не создаются: рабочий host pool ещё не зарегистрирован.</p>
+      <p class="platform-section-note">Подключения выдаются после запуска машины. Сейчас реальные endpoint и SSH-ключи не создаются: рабочий host pool ещё не зарегистрирован.</p>
     </section>
 
     <section class="platform-section security-section" id="security">
-      <div class="section-heading">
+      <div class="platform-section-heading">
         <div>
           <div class="platform-eyebrow">03 / ANONYMOUS BY DESIGN</div>
           <h2>Без аккаунта. Но не без защиты.</h2>
@@ -167,9 +171,11 @@
   </main>
 
   <footer>
+    <div class="wrap">
     <span>© 2027 SYMBIOTYC PLATFORM</span>
     <span>Ubuntu · Browser · Service Connectivity</span>
     <a href="https://github.com/SYMBIOTYC/CLOUD-COMPUTE">Open infrastructure source ↗</a>
+    </div>
   </footer>
 </body>
 </html>

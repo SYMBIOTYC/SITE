@@ -16,6 +16,20 @@ test("Pages deployment runs Playwright smoke checks before publishing", () => {
   assert.match(workflow, /Upload browser screenshots/);
 });
 
+test("Pages pull requests run validation without deploying production", () => {
+  assert.match(workflow, /pull_request:\s*\n\s*branches:\s*\[main\]/);
+  assert.match(workflow, /jobs:\s*\n\s*validate:/);
+  assert.match(workflow, /deploy:[\s\S]*?needs:\s*validate/);
+  assert.match(workflow, /deploy:[\s\S]*?if:\s*github\.event_name != 'pull_request'/);
+  assert.match(workflow, /deploy:[\s\S]*?github\.ref == 'refs\/heads\/main'/);
+});
+
+test("Pages validation and deployment use distinct permissions and concurrency groups", () => {
+  assert.match(workflow, /group:\s*pages-\$\{\{ github\.event\.pull_request\.number \|\| github\.ref \}\}/);
+  assert.match(workflow, /validate:[\s\S]*?runs-on:\s*ubuntu-latest/);
+  assert.match(workflow, /deploy:[\s\S]*?permissions:[\s\S]*?pages:\s*write[\s\S]*?id-token:\s*write/);
+});
+
 test("browser smoke suite covers homepage, catalogue, locale, 404 and mobile layout", () => {
   const script = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
   assert.match(script, /#featured-project-grid/);
@@ -189,4 +203,35 @@ test("performance routes are measured once before the interactive smoke suite", 
   const main = browser.slice(browser.indexOf("def main()"));
   assert.match(main, /performance_pages = \[[\s\S]*?audit_page_performance\(browser, route\)/);
   assert.doesNotMatch(main, /audit_mobile_performance\(page\)/);
+});
+
+
+test("Cloud Runners browser admission flow is covered by a mocked closed Broker", () => {
+  const browser = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
+  assert.ok(browser.includes("def expect_browser_session_admission(page)"));
+  assert.ok(browser.includes("page.route(\"https://api.symbiotyc.net/v1/browser-sessions\", broker_mock)"));
+  assert.ok(browser.includes("session_creation_disabled"));
+  assert.ok(browser.includes('"createdAt": "2027-01-02T08:45:00.000Z"'));
+  assert.ok(browser.includes('"expiresAt": "2027-01-02T09:15:00.000Z"'));
+  assert.ok(browser.includes("Session request accepted."));
+  assert.ok(browser.includes("expect_browser_session_admission(page)"));
+});
+
+test("local Playwright may use an explicitly supplied browser without changing CI defaults", () => {
+  const browser = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
+  assert.ok(browser.includes("PLAYWRIGHT_CHROMIUM_EXECUTABLE"));
+  assert.ok(browser.includes("playwright.chromium.launch(**launch_options)"));
+  assert.ok(browser.includes("launch_options = {\"headless\": True}"));
+});
+
+
+test("public-page browser audit waits for document load and explicit i18n readiness, not network idle", () => {
+  const browser = fs.readFileSync(path.join(root, "tests/browser_smoke.py"), "utf8");
+  const start = browser.indexOf("def audit_all_public_pages(");
+  const end = browser.indexOf("def expect_mobile_navigation(", start);
+  assert.ok(start >= 0 && end > start, "public page audit function must exist");
+  const audit = browser.slice(start, end);
+  assert.ok(audit.includes('wait_until="load"'));
+  assert.ok(audit.includes("document.querySelector('.skip-link') && document.querySelector('#site-language')"));
+  assert.ok(!audit.includes('wait_until="networkidle"'));
 });

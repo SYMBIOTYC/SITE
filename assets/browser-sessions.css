@@ -1,0 +1,166 @@
+.browser-session-section {
+  border-bottom: 1px solid var(--line, #30302d);
+}
+
+.browser-session-section .browser-session-panel {
+  display: grid;
+  gap: 22px;
+  padding: 22px;
+  border: 1px solid var(--line, #30302d);
+  border-radius: 12px;
+  background: var(--white, #10100f);
+  color: var(--ink, #f4f4f2);
+}
+
+.browser-session-intro {
+  max-width: 720px;
+  color: var(--muted, #aaa9a4);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.browser-session-auth {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line, #30302d);
+}
+
+.browser-session-auth h3 {
+  margin: 0 0 5px;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 620;
+}
+
+.browser-session-auth p {
+  margin: 0;
+  max-width: 620px;
+  color: var(--muted, #aaa9a4);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.browser-session-actions {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.browser-session-field {
+  display: grid;
+  gap: 6px;
+  min-width: 170px;
+}
+
+.browser-session-field label {
+  color: var(--muted, #aaa9a4);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.browser-session-field select {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--line, #54544f);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+}
+
+.browser-session-field option {
+  color: #111;
+  background: #fff;
+}
+
+.browser-session-actions button {
+  min-height: 40px;
+  padding: 9px 16px;
+  border: 1px solid var(--line, #54544f);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.browser-session-actions button.primary {
+  border-color: var(--black, #f2f2ef);
+  background: var(--black, #f2f2ef);
+  color: var(--white, #080808);
+}
+
+.browser-session-actions button:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+}
+
+.browser-session-actions button:focus-visible,
+.browser-session-field select:focus-visible {
+  outline: 2px solid #8fb0ff;
+  outline-offset: 4px;
+}
+
+.browser-session-status {
+  margin: 0;
+  min-height: 1.6em;
+  color: var(--muted, #aaa9a4);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.browser-session-status[data-state="success"] {
+  color: #2f9d65;
+}
+
+.browser-session-status[data-state="error"] {
+  color: #d66b5e;
+}
+
+.browser-session-result {
+  padding-top: 15px;
+  border-top: 1px solid var(--line, #30302d);
+}
+
+.browser-session-result p {
+  margin: 0;
+  color: var(--muted, #aaa9a4);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.browser-session-result strong {
+  color: inherit;
+}
+
+@media (max-width: 650px) {
+  .browser-session-section .browser-session-panel {
+    padding: 17px;
+  }
+
+  .browser-session-auth {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .browser-session-auth .button {
+    width: 100%;
+  }
+
+  .browser-session-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .browser-session-field,
+  .browser-session-actions button {
+    width: 100%;
+  }
+}

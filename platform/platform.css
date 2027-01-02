@@ -21,6 +21,10 @@ button { font: inherit; }
   min-height: 74px; padding: 0 max(5vw, 22px); display: flex; align-items: center;
   gap: 36px; border-bottom: 1px solid var(--line); background: rgba(9,10,12,.92);
 }
+.platform-nav-toggle { display: none; border: 1px solid var(--line); background: transparent; color: #f1f2f3; width: 40px; height: 38px; border-radius: 7px; cursor: pointer; margin-left: auto; }
+.platform-nav-toggle span,.platform-nav-toggle span::before,.platform-nav-toggle span::after { display: block; width: 17px; height: 1px; background: currentColor; position: relative; margin: auto; content: ""; }
+.platform-nav-toggle span::before { position: absolute; top: -6px; }
+.platform-nav-toggle span::after { position: absolute; top: 6px; }
 .platform-brand { display: inline-flex; align-items: center; gap: 11px; font-size: 12px; letter-spacing: .11em; font-weight: 750; white-space: nowrap; }
 .platform-brand b { color: var(--yellow); font-size: 10px; margin-left: 5px; }
 .platform-brand-mark { display: grid; place-items: center; width: 31px; height: 31px; background: var(--yellow); color: #090a0c; border-radius: 8px; font-size: 17px; font-weight: 900; }
@@ -109,8 +113,16 @@ footer a { color: #bdc2c9; }
 }
 @media (max-width: 620px) {
   .platform-topbar { padding: 0 18px; min-height: 64px; gap: 12px; }
+  .platform-nav-toggle { display: inline-grid; place-items: center; }
   .platform-topbar nav { display: none; }
-  .external-link { margin-left: auto; padding-left: 12px; font-size: 10px; }
+  body.platform-nav-open .platform-topbar nav {
+    display: flex; position: absolute; z-index: 20; top: 64px; left: 12px; right: 12px;
+    flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 8px;
+    border: 1px solid var(--line); border-radius: 9px; background: #111317;
+  }
+  body.platform-nav-open .platform-topbar nav a { padding: 13px 12px; border-bottom: 1px solid var(--line); }
+  body.platform-nav-open .platform-topbar nav a:last-child { border-bottom: 0; }
+  .external-link { margin-left: 0; padding-left: 12px; font-size: 10px; }
   .platform-hero { padding: 60px 20px 45px; min-height: unset; }
   .lead { font-size: 14px; }
   .platform-hero-points { display: grid; }

@@ -43,3 +43,19 @@ const initiallySelected = buttons.find(button => button.getAttribute("aria-press
 if (initiallySelected) selectTerm(initiallySelected);
 
 initialiseOwnerPreview();
+
+const navigationToggle = document.querySelector(".platform-nav-toggle");
+const platformNavigation = document.querySelector("#platform-navigation");
+if (navigationToggle && platformNavigation) {
+  navigationToggle.addEventListener("click", () => {
+    const expanded = navigationToggle.getAttribute("aria-expanded") !== "true";
+    navigationToggle.setAttribute("aria-expanded", String(expanded));
+    navigationToggle.setAttribute("aria-label", expanded ? "Закрыть меню" : "Открыть меню");
+    document.body.classList.toggle("platform-nav-open", expanded);
+  });
+  platformNavigation.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    navigationToggle.setAttribute("aria-expanded", "false");
+    navigationToggle.setAttribute("aria-label", "Открыть меню");
+    document.body.classList.remove("platform-nav-open");
+  }));
+}

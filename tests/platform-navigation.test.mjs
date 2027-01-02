@@ -18,14 +18,20 @@ test("CLOUD platform navigation links back to the main SYMBIOTYC site", () => {
   assert.match(nav, /href="https:\/\/symbiotyc\.net\/?"[^>]*>SYMBIOTYC<\/a>/i);
 });
 
-test("platform mobile navigation has an accessible working toggle", () => {
-  const script = fs.readFileSync(path.join(root, "platform/platform.mjs"), "utf8");
-  const css = fs.readFileSync(path.join(root, "platform/platform.css"), "utf8");
-  assert.match(platform, /class="platform-nav-toggle"[^>]*aria-expanded="false"[^>]*aria-controls="platform-navigation"/);
+test("platform mobile navigation uses the shared accessible site menu", () => {
+  const i18n = fs.readFileSync(path.join(root, "assets/i18n.mjs"), "utf8");
+  const css = fs.readFileSync(path.join(root, "assets/company-theme.css"), "utf8");
   assert.match(platform, /id="platform-navigation"/);
-  assert.match(script, /navigationToggle\.addEventListener\("click"/);
-  assert.match(script, /platform-nav-open/);
-  assert.match(css, /body\.platform-nav-open \.platform-topbar nav/);
+  assert.match(platform, /assets\/i18n\.mjs/);
+  assert.match(i18n, /mountMobileNavigation\(\)/);
+  assert.match(css, /body\.mobile-nav-open header \.nav/);
+});
+
+test("platform header and owner preview fit narrow mobile viewports", () => {
+  const css = fs.readFileSync(path.join(root, "platform/platform.css"), "utf8");
+  assert.match(css, /\.platform-topbar \.spacer,\.platform-topbar \.external-link\s*\{\s*display:\s*none/);
+  assert.match(css, /\.platform-brand b\s*\{\s*display:\s*none/);
+  assert.match(css, /\.owner-preview-link\s*\{[^}]*max-width:\s*calc\(100% - 53px\)/);
 });
 
 test("platform visual caption text meets the site's minimum contrast threshold", () => {

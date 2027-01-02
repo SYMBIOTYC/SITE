@@ -1,2 +1,172 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><title>SYMBIOTYC Platform</title></head><body></body></html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Публичная платформа SYMBIOTYC для изолированных Ubuntu workspace с Chromium, удалённым браузером и подключением собственных веб-сервисов.">
+  <meta name="theme-color" content="#090a0c">
+  <title>SYMBIOTYC Platform — Ubuntu Workspaces</title>
+  <link rel="canonical" href="https://platform.symbiotyc.net/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/platform.css">
+  <script type="module" src="/platform.mjs"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SYMBIOTYC Platform">
+  <meta property="og:title" content="SYMBIOTYC Platform — Ubuntu Workspaces">
+  <meta property="og:description" content="Анонимный запуск Ubuntu workspace с браузером и подключением собственных веб-сервисов.">
+  <meta property="og:url" content="https://platform.symbiotyc.net/">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="https://symbiotyc.net/" aria-label="SYMBIOTYC">
+      <span class="brand-mark">S</span>
+      <span>SYMBIOTYC <b>PLATFORM</b></span>
+    </a>
+    <nav aria-label="Основная навигация">
+      <a href="#workspaces">Ubuntu</a>
+      <a href="#connect">Подключение</a>
+      <a href="#security">Безопасность</a>
+    </nav>
+    <a class="external-link" href="https://github.com/SYMBIOTYC/CLOUD-COMPUTE">Инфраструктура ↗</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> PUBLIC CLOUD WORKSPACE</div>
+        <h1>Ваша Ubuntu.<br><span>Ваш браузер.</span><br>Ваши сервисы.</h1>
+        <p class="lead">Изолированная Ubuntu-среда с полноценным Chromium, удалённым рабочим столом и сетевым подключением к вашим веб-сервисам.</p>
+        <div class="hero-points">
+          <span>Без обязательной регистрации</span>
+          <span>Без оплаты со стороны пользователя</span>
+          <span>Вы сами выбираете срок</span>
+        </div>
+        <a class="text-link" href="#workspaces">Выбрать срок аренды <span>↓</span></a>
+      </div>
+      <div class="hero-visual" aria-label="Схема Ubuntu workspace">
+        <div class="window">
+          <div class="window-bar"><i></i><i></i><i></i><span>ubuntu@workspace:~</span></div>
+          <div class="terminal">
+            <p><b>SYMBIOTYC CLOUD</b> / Ubuntu 24.04</p>
+            <p><span class="prompt">ubuntu@workspace:~$</span> chromium --start-maximized</p>
+            <p class="muted">Launching isolated browser workspace…</p>
+            <p><span class="prompt">ubuntu@workspace:~$</span> <span class="cursor"></span></p>
+            <div class="terminal-state"><span class="state-dot"></span> HOST POOL: WAITING FOR ENROLLMENT</div>
+          </div>
+        </div>
+        <div class="visual-caption">ISOLATED LINUX WORKSPACE <span>01 / 04</span></div>
+      </div>
+    </section>
+
+    <section class="capacity-wrap" aria-live="polite">
+      <div class="capacity-card">
+        <div class="capacity-icon">!</div>
+        <div class="capacity-copy">
+          <strong id="capacityStatus">Нет подключённых постоянных Ubuntu-хостов</strong>
+          <p id="capacityDetails">Публичная платформа и контрольный контур готовятся. Запуск реальной машины включится после подключения и проверки первого постоянного хоста.</p>
+        </div>
+        <span class="capacity-count">0 ONLINE</span>
+      </div>
+    </section>
+
+    <section class="section workspace-section" id="workspaces">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">01 / WORKSPACE LEASE</div>
+          <h2>На какой срок нужна машина?</h2>
+          <p>Выберите один из четырёх сроков. Срок фиксируется сервером при создании workspace.</p>
+        </div>
+        <span class="free-label">0 ₽ / для пользователя</span>
+      </div>
+
+      <div class="duration-grid" role="group" aria-label="Срок аренды Ubuntu workspace">
+        <button class="duration-card selected" type="button" data-term="hour" data-seconds="3600" aria-pressed="true">
+          <span class="duration-value">1 <small>час</small></span>
+          <span class="duration-caption">Быстрая задача</span>
+          <span class="duration-meta">3 600 секунд</span>
+        </button>
+        <button class="duration-card" type="button" data-term="day" data-seconds="86400" aria-pressed="false">
+          <span class="duration-value">1 <small>день</small></span>
+          <span class="duration-caption">Рабочая сессия</span>
+          <span class="duration-meta">24 часа</span>
+        </button>
+        <button class="duration-card" type="button" data-term="month" data-seconds="2592000" aria-pressed="false">
+          <span class="duration-value">1 <small>месяц</small></span>
+          <span class="duration-caption">Постоянное окружение</span>
+          <span class="duration-meta">Календарный месяц</span>
+        </button>
+        <button class="duration-card" type="button" data-term="year" data-seconds="31536000" aria-pressed="false">
+          <span class="duration-value">1 <small>год</small></span>
+          <span class="duration-caption">Долгосрочный workspace</span>
+          <span class="duration-meta">Календарный год</span>
+        </button>
+      </div>
+
+      <div class="launch-panel">
+        <div class="launch-summary">
+          <span class="label">ВЫБРАННЫЙ СРОК</span>
+          <strong id="selectedTerm">1 час</strong>
+          <span class="muted" id="selectedSeconds">3 600 секунд</span>
+        </div>
+        <div class="launch-action">
+          <button id="launchButton" class="launch-button" type="button" disabled>Запустить Ubuntu <span>→</span></button>
+          <p id="launchHint">Запуск станет доступен после подключения постоянного Ubuntu-хоста.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section connect-section" id="connect">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">02 / CONNECT YOUR SERVICES</div>
+          <h2>Подключите свои веб-сервисы</h2>
+          <p>Workspace должен уметь открывать ваши сайты и безопасно публиковать выбранные вами сервисы.</p>
+        </div>
+      </div>
+      <div class="connect-grid">
+        <article class="connect-card">
+          <div class="card-index">A</div>
+          <h3>Браузер и веб-приложения</h3>
+          <p>Chromium в удалённой Ubuntu-среде. Открывайте любой публичный или доступный вам веб-сервис.</p>
+          <span class="tag">CHROMIUM · noVNC</span>
+        </article>
+        <article class="connect-card">
+          <div class="card-index">B</div>
+          <h3>SSH-доступ</h3>
+          <p>Персональный SSH endpoint и одноразовые учётные данные с ограничением доступа только к вашей машине.</p>
+          <span class="tag">SSH · KEY-BASED</span>
+        </article>
+        <article class="connect-card">
+          <div class="card-index">C</div>
+          <h3>HTTPS-туннель</h3>
+          <p>Публикация выбранного порта вашего приложения через отдельный HTTPS-адрес без открытия входящих портов на вашем устройстве.</p>
+          <span class="tag">HTTPS · WEBSOCKET</span>
+        </article>
+      </div>
+      <p class="section-note">Подключения выдаются после запуска машины. Сейчас реальные endpoint и SSH-ключи не создаются: рабочий host pool ещё не зарегистрирован.</p>
+    </section>
+
+    <section class="section security-section" id="security">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">03 / ANONYMOUS BY DESIGN</div>
+          <h2>Без аккаунта. Но не без защиты.</h2>
+          <p>Публичный вход не должен означать общий доступ к чужим машинам.</p>
+        </div>
+      </div>
+      <div class="security-grid">
+        <div><strong>01</strong><h3>Анонимный запуск</h3><p>Пользователь сможет создать workspace без OAuth, email и аккаунта SYMBIOTYC.</p></div>
+        <div><strong>02</strong><h3>Изоляция устройств</h3><p>У каждой машины будет отдельный capability-token. Отпечаток браузера не будет использоваться как пароль или единственный фактор защиты.</p></div>
+        <div><strong>03</strong><h3>Автоматическое завершение</h3><p>Сервер проверяет срок аренды. По истечении срока workspace и его публичные подключения отзываются.</p></div>
+        <div><strong>04</strong><h3>Защита от злоупотреблений</h3><p>Лимиты по IP и устройству, проверка автоматизированных запросов и ограничения ресурсов.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2027 SYMBIOTYC PLATFORM</span>
+    <span>Ubuntu · Browser · Service Connectivity</span>
+    <a href="https://github.com/SYMBIOTYC/CLOUD-COMPUTE">Open infrastructure source ↗</a>
+  </footer>
+</body>
+</html>

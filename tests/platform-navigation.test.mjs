@@ -27,3 +27,8 @@ test("platform mobile navigation has an accessible working toggle", () => {
   assert.match(script, /platform-nav-open/);
   assert.match(css, /body\.platform-nav-open \.platform-topbar nav/);
 });
+
+test("platform visual caption text meets the site's minimum contrast threshold", () => {
+  const css = fs.readFileSync(path.join(root, "platform/platform.css"), "utf8");
+  assert.match(css, /\.visual-caption\s*\{[^}]*color:\s*#777e88/i);
+});

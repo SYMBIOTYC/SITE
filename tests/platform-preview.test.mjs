@@ -12,13 +12,15 @@ test("owner preview does not publish a shared desktop capability in static HTML"
   assert.match(page, /class="owner-preview-card"/);
   assert.match(page, /id="ownerPreviewLink"[^>]*aria-disabled="true"/);
   assert.doesNotMatch(page, /https:\/\/desktop(?:-[a-f0-9]{32})?\.symbiotyc\.net\/vnc\.html/);
-  assert.match(page, /OWNER PREVIEW \/ 6-HOUR SESSION/);
+  assert.match(page, /OWNER PREVIEW \/ TEMPORARY TEST HOST/);
 });
 
 test("temporary owner preview stays separate from public workspace admission", () => {
   assert.match(page, /id="capacityStatus"/);
-  assert.match(page, /No persistent Ubuntu host|Нет подключённых постоянных Ubuntu-хостов/);
-  assert.match(page, /id="launchButton"[^>]*disabled/);
+  assert.match(page, /Публичных серверов пока нет/);
+  assert.match(page, /data-available="false"/);
+  assert.match(page, /id="launchButton"/);
+  assert.doesNotMatch(page, /id="launchButton"[^>]*disabled/);
   assert.match(page, /public host pool/i);
 });
 

@@ -10,7 +10,7 @@ const platform = fs.readFileSync(path.join(root, "platform/index.html"), "utf8")
 
 test("main site navigation links to the public CLOUD platform", () => {
   const nav = main.match(/<nav class="nav"[\s\S]*?<\/nav>/)?.[0] ?? "";
-  assert.match(nav, /href="https:\/\/platform\.symbiotyc\.net\/?"[^>]*>CLOUD<\/a>/i);
+  assert.match(nav, /href="https:\/\/platform\.symbiotyc\.net\/?"[^>]*>SYMBIOTYC CLOUD<\/a>/i);
 });
 
 test("CLOUD platform navigation links back to the main SYMBIOTYC site", () => {
@@ -30,7 +30,7 @@ test("platform mobile navigation uses the shared accessible site menu", () => {
 test("platform header and owner preview fit narrow mobile viewports", () => {
   const css = fs.readFileSync(path.join(root, "platform/platform.css"), "utf8");
   assert.match(css, /\.platform-topbar \.spacer,\.platform-topbar \.external-link\s*\{\s*display:\s*none/);
-  assert.match(css, /\.platform-brand b\s*\{\s*display:\s*none/);
+  assert.match(css, /\.platform-brand b\s*\{\s*display:\s*inline/);
   assert.match(css, /\.owner-preview-link\s*\{[^}]*max-width:\s*calc\(100% - 53px\)/);
 });
 

@@ -7,31 +7,32 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const page = fs.readFileSync(path.join(root, "platform/index.html"), "utf8");
 
-test("public platform offers the four exact workspace lease terms", () => {
-  for (const [term, seconds] of [
-    ["hour", "3600"],
-    ["day", "86400"],
-    ["month", "2592000"],
-    ["year", "31536000"],
-  ]) {
-    assert.match(page, new RegExp('data-term="' + term + '"[^>]*data-seconds="' + seconds + '"'));
+test("public SYMBIOTYC CLOUD offers the four server types and five rental terms", () => {
+  for (const type of ["linux-terminal", "ubuntu-gui", "windows-gui", "macos-gui"]) {
+    assert.match(page, new RegExp(`data-machine-type="${type}"`));
   }
+  for (const [term, days] of [["day", "1"], ["week", "7"], ["month", "30"], ["year", "365"], ["forever", "0"]]) {
+    assert.match(page, new RegExp(`data-term="${term}"[^>]*data-days="${days}"`));
+  }
+  assert.match(page, /data-term="forever"[^>]*data-paid="true"/);
 });
 
-test("public workspace launch does not require a Cloudflare Access or user-account sign-in", () => {
+test("public rental does not require Cloudflare Access or user-account sign-in", () => {
   assert.match(page, /id="launchButton"/);
   assert.doesNotMatch(page, /Cloudflare Access|cf-access|Sign in required|Log in to continue/i);
-  assert.match(page, /Anonymous access|Без аккаунта|Анонимный доступ/i);
+  assert.match(page, /Без обязательной регистрации|Без аккаунта/);
 });
 
-test("the UI never pretends an Ubuntu VM can start without an enrolled persistent host", () => {
+test("the UI reports an empty public host pool instead of pretending a server started", () => {
   assert.match(page, /id="capacityStatus"/);
-  assert.match(page, /No persistent Ubuntu host|Нет подключённых постоянных Ubuntu-хостов/i);
-  assert.match(page, /id="launchButton"[^>]*disabled/);
+  assert.match(page, /Публичных серверов пока нет/);
+  assert.match(page, /data-available="false"/);
+  assert.doesNotMatch(page, /id="launchButton"[^>]*disabled/);
 });
 
-test("the platform documents private browser access and outbound service connections", () => {
-  assert.match(page, /noVNC|Browser workspace/i);
-  assert.match(page, /SSH/i);
-  assert.match(page, /HTTPS tunnel|HTTPS-туннел/i);
+test("server connection methods are described without publishing shared endpoints", () => {
+  assert.match(page, /noVNC|web desktop/i);
+  assert.match(page, /SSH/);
+  assert.match(page, /HTTPS-туннель/);
+  assert.match(page, /RDP/);
 });

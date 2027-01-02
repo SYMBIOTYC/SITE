@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Публичная платформа SYMBIOTYC для изолированных Ubuntu workspace с Chromium, удалённым браузером и подключением собственных веб-сервисов.">
+  <meta name="description" content="SYMBIOTYC CLOUD: аренда Linux Terminal, Ubuntu GUI, Windows GUI и macOS GUI на 1, 7, 30 или 365 дней либо бессрочно.">
   <meta name="theme-color" content="#080808">
-  <title>SYMBIOTYC Platform — Ubuntu Workspaces</title>
+  <title>SYMBIOTYC CLOUD — Аренда серверов</title>
   <link rel="canonical" href="https://symbiotyc.net/platform/index.html">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="manifest" href="/site.webmanifest">
@@ -15,21 +15,21 @@
   <script type="module" src="/assets/i18n.mjs"></script>
   <script type="module" src="./platform.mjs"></script>
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="SYMBIOTYC Platform">
-  <meta property="og:title" content="SYMBIOTYC Platform — Ubuntu Workspaces">
-  <meta property="og:description" content="Публичная платформа SYMBIOTYC для изолированных Ubuntu workspace с Chromium, удалённым браузером и подключением собственных веб-сервисов.">
+  <meta property="og:site_name" content="SYMBIOTYC CLOUD">
+  <meta property="og:title" content="SYMBIOTYC CLOUD — Аренда серверов">
+  <meta property="og:description" content="SYMBIOTYC CLOUD: аренда Linux Terminal, Ubuntu GUI, Windows GUI и macOS GUI на 1, 7, 30 или 365 дней либо бессрочно.">
   <meta property="og:url" content="https://symbiotyc.net/platform/index.html">
 </head>
 <body>
   <header class="platform-topbar">
     <div class="wrap bar">
-      <a class="platform-brand" href="https://symbiotyc.net/" aria-label="SYMBIOTYC">
+      <a class="platform-brand" href="https://platform.symbiotyc.net/" aria-label="SYMBIOTYC CLOUD">
         <span class="platform-brand-mark">S</span>
-        <span>SYMBIOTYC <b>PLATFORM</b></span>
+        <span>SYMBIOTYC <b>CLOUD</b></span>
       </a>
       <nav class="nav" id="platform-navigation" aria-label="Основная навигация">
-        <a href="#workspaces">Ubuntu</a>
-        <a href="#connect">Подключение</a>
+        <a href="#workspaces">Аренда серверов</a>
+        <a href="#connect">Возможности</a>
         <a href="#security">Безопасность</a>
         <a href="https://symbiotyc.net/">SYMBIOTYC</a>
       </nav>
@@ -41,28 +41,28 @@
   <main>
     <section class="platform-hero">
       <div class="platform-hero-copy">
-        <div class="platform-eyebrow"><span class="pulse"></span> PUBLIC CLOUD WORKSPACE</div>
-        <h1>Ваша Ubuntu.<br><span>Ваш браузер.</span><br>Ваши сервисы.</h1>
-        <p class="lead">Изолированная Ubuntu-среда с полноценным Chromium, удалённым рабочим столом и сетевым подключением к вашим веб-сервисам.</p>
+        <div class="platform-eyebrow"><span class="pulse"></span> SYMBIOTYC CLOUD / SERVER RENTALS</div>
+        <h1>Сервер под вашу задачу.<br><span>Доступ одной кнопкой.</span></h1>
+        <p class="lead">Выберите Linux Terminal, Ubuntu GUI, Windows GUI или macOS GUI. Укажите срок аренды — от одного дня до бессрочного платного доступа.</p>
         <div class="platform-hero-points">
           <span>Без обязательной регистрации</span>
-          <span>Без оплаты со стороны пользователя</span>
-          <span>Вы сами выбираете срок</span>
+          <span>1, 7, 30 или 365 дней</span>
+          <span>Бессрочная платная аренда</span>
         </div>
-        <a class="platform-text-link" href="#workspaces">Выбрать срок аренды <span>↓</span></a>
+        <a class="platform-text-link" href="#workspaces">Выбрать сервер <span>↓</span></a>
       </div>
-      <div class="platform-hero-visual" aria-label="Схема Ubuntu workspace">
+      <div class="platform-hero-visual" aria-label="Терминал SYMBIOTYC CLOUD">
         <div class="window">
-          <div class="window-bar"><i></i><i></i><i></i><span>ubuntu@workspace:~</span></div>
+          <div class="window-bar"><i></i><i></i><i></i><span>cloud@rental:~</span></div>
           <div class="terminal">
-            <p><b>SYMBIOTYC CLOUD</b> / Ubuntu 24.04</p>
-            <p><span class="prompt">ubuntu@workspace:~$</span> chromium --start-maximized</p>
-            <p class="muted">Launching isolated browser workspace…</p>
-            <p><span class="prompt">ubuntu@workspace:~$</span> <span class="cursor"></span></p>
-            <div class="terminal-state"><span class="state-dot"></span> HOST POOL: WAITING FOR ENROLLMENT</div>
+            <p><b>SYMBIOTYC CLOUD</b> / RENTAL CONTROL</p>
+            <p><span class="prompt">cloud@rental:~$</span> choose-server --type ubuntu-gui</p>
+            <p class="muted">Checking compatible host capacity…</p>
+            <p><span class="prompt">cloud@rental:~$</span> <span class="cursor"></span></p>
+            <div class="terminal-state"><span class="state-dot"></span> PUBLIC HOST POOL: AWAITING ENROLLMENT</div>
           </div>
         </div>
-        <div class="visual-caption">ISOLATED LINUX WORKSPACE <span>01 / 04</span></div>
+        <div class="visual-caption">FOUR SERVER TYPES <span>ONE RENTAL FLOW</span></div>
       </div>
     </section>
 
@@ -70,17 +70,17 @@
       <div class="capacity-card">
         <div class="capacity-icon">!</div>
         <div class="capacity-copy">
-          <strong id="capacityStatus">Нет подключённых постоянных Ubuntu-хостов</strong>
-          <p id="capacityDetails">Публичная платформа и контрольный контур готовятся. Запуск реальной машины включится после подключения и проверки первого постоянного хоста.</p>
+          <strong id="capacityStatus">Публичных серверов пока нет</strong>
+          <p id="capacityDetails">Пул хостов для четырёх типов машин ещё не подключён. Выбор и расчёт аренды уже доступны, но сервер не будет создан до подтверждения реальной ёмкости.</p>
         </div>
-        <span class="capacity-count">0 ONLINE</span>
+        <span class="capacity-count">0 / 4 TYPES ONLINE</span>
       </div>
       <div class="owner-preview-card" aria-label="Owner-only temporary Ubuntu desktop">
         <div class="owner-preview-icon">LIVE</div>
         <div class="owner-preview-copy">
-          <div class="platform-eyebrow">OWNER PREVIEW / 6-HOUR SESSION</div>
-          <strong>Temporary Ubuntu desktop is online</strong>
-          <p>This test machine is owner-only, expires automatically after six hours, and is separate from the public host pool.</p>
+          <div class="platform-eyebrow">OWNER PREVIEW / TEMPORARY TEST HOST</div>
+          <strong>Личный тестовый Ubuntu GUI запущен</strong>
+          <p>Это временная машина владельца, а не слот публичной аренды. Она не считается доступной ёмкостью для пользователей.</p>
           <p class="owner-preview-status" id="ownerPreviewStatus" aria-live="polite">Личный доступ к машине не подключён в этом браузере.</p>
         </div>
         <a class="owner-preview-link" id="ownerPreviewLink" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener noreferrer">Open active desktop <span>↗</span></a>
@@ -90,45 +90,82 @@
     <section class="platform-section workspace-section" id="workspaces">
       <div class="platform-section-heading">
         <div>
-          <div class="platform-eyebrow">01 / WORKSPACE LEASE</div>
-          <h2>На какой срок нужна машина?</h2>
-          <p>Выберите один из четырёх сроков. Срок фиксируется сервером при создании workspace.</p>
+          <div class="platform-eyebrow">01 / SERVER CONFIGURATION</div>
+          <h2>Выберите тип сервера</h2>
+          <p>Сначала выберите операционную систему и режим работы, затем срок аренды. Для всех вариантов используется одна кнопка оформления.</p>
         </div>
-        <span class="free-label">0 ₽ / для пользователя</span>
+        <span class="free-label">4 типа серверов</span>
       </div>
 
-      <div class="duration-grid" role="group" aria-label="Срок аренды Ubuntu workspace">
-        <button class="duration-card selected" type="button" data-term="hour" data-seconds="3600" aria-pressed="true">
-          <span class="duration-value">1 <small>час</small></span>
-          <span class="duration-caption">Быстрая задача</span>
-          <span class="duration-meta">3 600 секунд</span>
+      <div class="machine-grid" role="group" aria-label="Тип сервера">
+        <button class="machine-card selected" type="button" data-machine-type="linux-terminal" data-available="false" aria-pressed="true">
+          <span class="machine-icon terminal-icon">$_</span>
+          <span class="machine-name">Linux Terminal</span>
+          <span class="machine-description">Linux-сервер без графического стола. SSH, shell, CLI и фоновые процессы.</span>
+          <span class="machine-status">Нет свободных узлов</span>
         </button>
-        <button class="duration-card" type="button" data-term="day" data-seconds="86400" aria-pressed="false">
+        <button class="machine-card" type="button" data-machine-type="ubuntu-gui" data-available="false" aria-pressed="false">
+          <span class="machine-icon ubuntu-icon">U</span>
+          <span class="machine-name">Ubuntu GUI</span>
+          <span class="machine-description">Полноценный Linux desktop с браузером и удалённым управлением.</span>
+          <span class="machine-status">Нет свободных узлов</span>
+        </button>
+        <button class="machine-card" type="button" data-machine-type="windows-gui" data-available="false" aria-pressed="false">
+          <span class="machine-icon windows-icon">⊞</span>
+          <span class="machine-name">Windows GUI</span>
+          <span class="machine-description">Удалённый рабочий стол Windows для приложений и повседневной работы.</span>
+          <span class="machine-status">Нет свободных узлов</span>
+        </button>
+        <button class="machine-card" type="button" data-machine-type="macos-gui" data-available="false" aria-pressed="false">
+          <span class="machine-icon macos-icon">⌘</span>
+          <span class="machine-name">macOS GUI</span>
+          <span class="machine-description">Удалённый рабочий стол macOS на совместимом Apple-хосте.</span>
+          <span class="machine-status">Нет свободных узлов</span>
+        </button>
+      </div>
+
+      <div class="lease-heading">
+        <h3>Срок аренды</h3>
+        <p>Фиксированные сроки не требуют оплаты. Бессрочная аренда оформляется платно.</p>
+      </div>
+      <div class="duration-grid" role="group" aria-label="Срок аренды">
+        <button class="duration-card selected" type="button" data-term="day" data-days="1" data-paid="false" aria-pressed="true">
           <span class="duration-value">1 <small>день</small></span>
-          <span class="duration-caption">Рабочая сессия</span>
+          <span class="duration-caption">На сутки</span>
           <span class="duration-meta">24 часа</span>
         </button>
-        <button class="duration-card" type="button" data-term="month" data-seconds="2592000" aria-pressed="false">
-          <span class="duration-value">1 <small>месяц</small></span>
-          <span class="duration-caption">Постоянное окружение</span>
-          <span class="duration-meta">Календарный месяц</span>
+        <button class="duration-card" type="button" data-term="week" data-days="7" data-paid="false" aria-pressed="false">
+          <span class="duration-value">7 <small>дней</small></span>
+          <span class="duration-caption">На неделю</span>
+          <span class="duration-meta">7 суток</span>
         </button>
-        <button class="duration-card" type="button" data-term="year" data-seconds="31536000" aria-pressed="false">
-          <span class="duration-value">1 <small>год</small></span>
-          <span class="duration-caption">Долгосрочный workspace</span>
-          <span class="duration-meta">Календарный год</span>
+        <button class="duration-card" type="button" data-term="month" data-days="30" data-paid="false" aria-pressed="false">
+          <span class="duration-value">30 <small>дней</small></span>
+          <span class="duration-caption">На месяц</span>
+          <span class="duration-meta">30 суток</span>
+        </button>
+        <button class="duration-card" type="button" data-term="year" data-days="365" data-paid="false" aria-pressed="false">
+          <span class="duration-value">365 <small>дней</small></span>
+          <span class="duration-caption">На год</span>
+          <span class="duration-meta">365 суток</span>
+        </button>
+        <button class="duration-card forever-card" type="button" data-term="forever" data-days="0" data-paid="true" aria-pressed="false">
+          <span class="duration-value forever-value">∞</span>
+          <span class="duration-caption">Навсегда</span>
+          <span class="duration-meta paid-meta">Платная аренда</span>
         </button>
       </div>
 
       <div class="launch-panel">
         <div class="launch-summary">
-          <span class="label">ВЫБРАННЫЙ СРОК</span>
-          <strong id="selectedTerm">1 час</strong>
-          <span class="muted" id="selectedSeconds">3 600 секунд</span>
+          <span class="label">ВАШ ЗАКАЗ</span>
+          <strong id="selectedMachine">Linux Terminal</strong>
+          <span class="muted" id="selectedTerm">1 день</span>
+          <span class="price-label" id="selectedPrice">Без оплаты</span>
         </div>
         <div class="launch-action">
-          <button id="launchButton" class="launch-button" type="button" disabled>Запустить Ubuntu <span>→</span></button>
-          <p id="launchHint">Запуск станет доступен после подключения постоянного Ubuntu-хоста.</p>
+          <button id="launchButton" class="launch-button" type="button">Взять в аренду <span>→</span></button>
+          <p id="launchHint" role="status" aria-live="polite">Нет подтверждённых серверов выбранного типа. Аренда пока недоступна.</p>
         </div>
       </div>
     </section>
@@ -137,54 +174,60 @@
       <div class="platform-section-heading">
         <div>
           <div class="platform-eyebrow">02 / CONNECT YOUR SERVICES</div>
-          <h2>Подключите свои веб-сервисы</h2>
-          <p>Workspace должен уметь открывать ваши сайты и безопасно публиковать выбранные вами сервисы.</p>
+          <h2>Работайте из любой системы</h2>
+          <p>Подключайтесь через подходящий интерфейс. Конкретный протокол выдаётся после подтверждённого запуска сервера.</p>
         </div>
       </div>
       <div class="connect-grid">
         <article class="connect-card">
           <div class="card-index">A</div>
-          <h3>Браузер и веб-приложения</h3>
-          <p>Chromium в удалённой Ubuntu-среде. Открывайте любой публичный или доступный вам веб-сервис.</p>
-          <span class="tag">CHROMIUM · noVNC</span>
+          <h3>Linux Terminal</h3>
+          <p>Изолированная командная строка, SSH и отдельная файловая система для задач пользователя.</p>
+          <span class="tag">LINUX · SSH · SHELL</span>
         </article>
         <article class="connect-card">
           <div class="card-index">B</div>
-          <h3>SSH-доступ</h3>
-          <p>Персональный SSH endpoint и одноразовые учётные данные с ограничением доступа только к вашей машине.</p>
-          <span class="tag">SSH · KEY-BASED</span>
+          <h3>Ubuntu GUI</h3>
+          <p>Полноценный графический рабочий стол и браузер, доступные через защищённый web desktop.</p>
+          <span class="tag">UBUNTU · WEB DESKTOP</span>
         </article>
         <article class="connect-card">
           <div class="card-index">C</div>
+          <h3>Windows GUI и macOS GUI</h3>
+          <p>Графические среды Windows и macOS на совместимых хостах с изоляцией рабочего пространства и пользовательским доступом.</p>
+          <span class="tag">RDP · APPLE HOST · REMOTE DESKTOP</span>
+        </article>
+        <article class="connect-card">
+          <div class="card-index">D</div>
           <h3>HTTPS-туннель</h3>
-          <p>Публикация выбранного порта вашего приложения через отдельный HTTPS-адрес без открытия входящих портов на вашем устройстве.</p>
+          <p>Публикация выбранного порта приложения через отдельный HTTPS-адрес без открытия входящих портов на вашем устройстве.</p>
           <span class="tag">HTTPS · WEBSOCKET</span>
         </article>
       </div>
-      <p class="platform-section-note">Подключения выдаются после запуска машины. Сейчас реальные endpoint и SSH-ключи не создаются: рабочий host pool ещё не зарегистрирован.</p>
+      <p class="platform-section-note">Это целевые режимы продукта. Реальные SSH/RDP/web desktop endpoints будут показаны только после подключения и проверки совместимых хостов.</p>
     </section>
 
     <section class="platform-section security-section" id="security">
       <div class="platform-section-heading">
         <div>
-          <div class="platform-eyebrow">03 / ANONYMOUS BY DESIGN</div>
-          <h2>Без аккаунта. Но не без защиты.</h2>
-          <p>Публичный вход не должен означать общий доступ к чужим машинам.</p>
+          <div class="platform-eyebrow">02 / RENTAL SECURITY</div>
+          <h2>Приватная аренда без общего доступа.</h2>
+          <p>Каждый сервер, пользовательский диск и удалённое подключение изолируются отдельно.</p>
         </div>
       </div>
       <div class="security-grid">
-        <div><strong>01</strong><h3>Анонимный запуск</h3><p>Пользователь сможет создать workspace без OAuth, email и аккаунта SYMBIOTYC.</p></div>
-        <div><strong>02</strong><h3>Изоляция устройств</h3><p>У каждой машины будет отдельный capability-token. Отпечаток браузера не будет использоваться как пароль или единственный фактор защиты.</p></div>
-        <div><strong>03</strong><h3>Автоматическое завершение</h3><p>Сервер проверяет срок аренды. По истечении срока workspace и его публичные подключения отзываются.</p></div>
-        <div><strong>04</strong><h3>Защита от злоупотреблений</h3><p>Лимиты по IP и устройству, проверка автоматизированных запросов и ограничения ресурсов.</p></div>
+        <div><strong>01</strong><h3>Без обязательного аккаунта</h3><p>Для временной аренды не требуется вход через Cloudflare, email или аккаунт SYMBIOTYC.</p></div>
+        <div><strong>02</strong><h3>Изоляция каждого сервера</h3><p>У каждого арендатора отдельная машина, доступ и файловая система. Capability-токены не публикуются.</p></div>
+        <div><strong>03</strong><h3>Срок под контролем сервера</h3><p>Сроки 1, 7, 30 и 365 дней завершаются автоматически. Бессрочная аренда не истекает и требует оплаты.</p></div>
+        <div><strong>04</strong><h3>Совместимые хосты</h3><p>Windows и macOS выдаются только на проверенной совместимой инфраструктуре; лицензии и оплата подтверждаются до запуска.</p></div>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
-    <span>© 2027 SYMBIOTYC PLATFORM</span>
-    <span>Ubuntu · Browser · Service Connectivity</span>
+    <span>© 2027 SYMBIOTYC CLOUD</span>
+    <span>Linux · Ubuntu · Windows · macOS</span>
     <a href="https://github.com/SYMBIOTYC/CLOUD-COMPUTE">Open infrastructure source ↗</a>
     </div>
   </footer>

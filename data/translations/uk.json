@@ -1143,5 +1143,9 @@
   "The session queue is full. Try again later.": "Черга сеансів заповнена. Спробуйте пізніше.",
   "The session service returned an invalid response.": "Сервіс сеансів повернув некоректну відповідь.",
   "Could not reach the session service. Check your connection and try again.": "Не вдалося зв’язатися із сервісом сеансів. Перевірте з’єднання та повторіть спробу.",
-  "Session request accepted. The desktop is not connected yet.": "Запит на сеанс прийнято. Підключення до робочого столу ще не готове."
+  "Session request accepted. The desktop is not connected yet.": "Запит на сеанс прийнято. Підключення до робочого столу ще не готове.",
+  "OWNER PREVIEW / 6-HOUR SESSION": "ПОПЕРЕДНІЙ ПЕРЕГЛЯД ВЛАСНИКА / СЕСІЯ 6 ГОДИН",
+  "Temporary Ubuntu desktop is online": "Тимчасовий робочий стіл Ubuntu працює",
+  "This test machine is owner-only, expires automatically after six hours, and is separate from the public host pool.": "Ця тестова машина доступна лише власнику, автоматично завершиться через шість годин і не входить до публічного пулу хостів.",
+  "Open active desktop": "Відкрити активний робочий стіл"
 }

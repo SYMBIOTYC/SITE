@@ -1,3 +1,5 @@
+import { initialiseOwnerPreview } from "./owner-preview.mjs";
+
 const terms = new Map([
   ["hour", { label: "1 час", seconds: 3600 }],
   ["day", { label: "1 день", seconds: 86400 }],
@@ -39,3 +41,5 @@ for (const button of buttons) {
 
 const initiallySelected = buttons.find(button => button.getAttribute("aria-pressed") === "true") || buttons[0];
 if (initiallySelected) selectTerm(initiallySelected);
+
+initialiseOwnerPreview();

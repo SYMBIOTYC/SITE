@@ -41,7 +41,7 @@ The API accepts only the enumerated `leaseTerm` values; it computes `expiresAt` 
 
 ## Current verified blocker (2027-01-02)
 
-The Worker Registry/control-plane implementation exists and its lifecycle tests passed, but production contains **no enrolled or online persistent Ubuntu host**. The `ubuntu-time-desktop` Tunnel has no connector and no public DNS route. The GitHub-hosted Ubuntu Runner smoke workflow has passed, but its VM is destroyed when the job ends and cannot satisfy a one-day, one-month or one-year lease.
+The Worker Registry/control-plane implementation exists and its lifecycle tests passed, but production contains **no enrolled or online persistent Ubuntu host**. An owner-only temporary preview is backed by a six-hour GitHub-hosted Ubuntu Runner through the `ubuntu-time-desktop` Cloudflare Tunnel. Its randomized noVNC hostname is transferred to the owner browser through a URL fragment, immediately removed from the address bar, and kept only in that tab’s `sessionStorage`; it is never embedded in public HTML or repository source. The preview is not a persistent host and does not count toward public host-pool capacity; the Runner VM is destroyed when the job ends and cannot satisfy a one-day, one-month or one-year public lease.
 
 Cloudflare Pages is suitable for the static public portal at no cost. Cloudflare Containers currently has no free compute allocation; its published Containers usage is included only with the Workers Paid plan, which has a $5/month base charge plus usage. Do not enable this runtime or add billing in this project without a user-approved budget. Until a zero-cost persistent host is enrolled and verified, keep workspace creation disabled and show the real capacity state.
 

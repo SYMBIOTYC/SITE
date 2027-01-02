@@ -1147,7 +1147,11 @@
       "The session queue is full. Try again later.": "Черга сеансів заповнена. Спробуйте пізніше.",
       "The session service returned an invalid response.": "Сервіс сеансів повернув некоректну відповідь.",
       "Could not reach the session service. Check your connection and try again.": "Не вдалося зв’язатися із сервісом сеансів. Перевірте з’єднання та повторіть спробу.",
-      "Session request accepted. The desktop is not connected yet.": "Запит на сеанс прийнято. Підключення до робочого столу ще не готове."
+      "Session request accepted. The desktop is not connected yet.": "Запит на сеанс прийнято. Підключення до робочого столу ще не готове.",
+      "OWNER PREVIEW / 6-HOUR SESSION": "ПОПЕРЕДНІЙ ПЕРЕГЛЯД ВЛАСНИКА / СЕСІЯ 6 ГОДИН",
+      "Temporary Ubuntu desktop is online": "Тимчасовий робочий стіл Ubuntu працює",
+      "This test machine is owner-only, expires automatically after six hours, and is separate from the public host pool.": "Ця тестова машина доступна лише власнику, автоматично завершиться через шість годин і не входить до публічного пулу хостів.",
+      "Open active desktop": "Відкрити активний робочий стіл"
     },
     "ru": {
       "Documentation · SYMBIOTYC": "Документация · SYMBIOTYC",
@@ -2294,7 +2298,11 @@
       "The session queue is full. Try again later.": "Очередь сеансов заполнена. Попробуйте позже.",
       "The session service returned an invalid response.": "Сервис сеансов вернул некорректный ответ.",
       "Could not reach the session service. Check your connection and try again.": "Не удалось связаться с сервисом сеансов. Проверьте соединение и повторите попытку.",
-      "Session request accepted. The desktop is not connected yet.": "Запрос на сеанс принят. Подключение к рабочему столу пока не готово."
+      "Session request accepted. The desktop is not connected yet.": "Запрос на сеанс принят. Подключение к рабочему столу пока не готово.",
+      "OWNER PREVIEW / 6-HOUR SESSION": "ПРЕДПРОСМОТР ВЛАДЕЛЬЦА / СЕССИЯ 6 ЧАСОВ",
+      "Temporary Ubuntu desktop is online": "Временный рабочий стол Ubuntu запущен",
+      "This test machine is owner-only, expires automatically after six hours, and is separate from the public host pool.": "Эта тестовая машина доступна только владельцу, автоматически завершится через шесть часов и не входит в публичный пул хостов.",
+      "Open active desktop": "Открыть активный рабочий стол"
     },
     "fr": {
       "Documentation · SYMBIOTYC": "Documentation · SYMBIOTYC",
@@ -3441,7 +3449,11 @@
       "The session queue is full. Try again later.": "La file des sessions est pleine. Réessayez plus tard.",
       "The session service returned an invalid response.": "Le service de session a renvoyé une réponse invalide.",
       "Could not reach the session service. Check your connection and try again.": "Impossible de joindre le service de session. Vérifiez votre connexion et réessayez.",
-      "Session request accepted. The desktop is not connected yet.": "Demande de session acceptée. Le bureau n’est pas encore connecté."
+      "Session request accepted. The desktop is not connected yet.": "Demande de session acceptée. Le bureau n’est pas encore connecté.",
+      "OWNER PREVIEW / 6-HOUR SESSION": "APERÇU PROPRIÉTAIRE / SESSION DE 6 HEURES",
+      "Temporary Ubuntu desktop is online": "Le bureau Ubuntu temporaire est en ligne",
+      "This test machine is reserved for the owner, expires automatically after six hours and stays separate from the public host pool.": "Cette machine de test est réservée au propriétaire, expire automatiquement après six heures et reste séparée du pool public.",
+      "Open active desktop": "Ouvrir le bureau actif"
     },
     "zh": {
       "Documentation · SYMBIOTYC": "文档 · SYMBIOTYC",
@@ -4588,7 +4600,11 @@
       "The session queue is full. Try again later.": "会话队列已满。请稍后重试。",
       "The session service returned an invalid response.": "会话服务返回了无效响应。",
       "Could not reach the session service. Check your connection and try again.": "无法连接会话服务。请检查网络连接后重试。",
-      "Session request accepted. The desktop is not connected yet.": "会话申请已受理。桌面尚未连接。"
+      "Session request accepted. The desktop is not connected yet.": "会话申请已受理。桌面尚未连接。",
+      "OWNER PREVIEW / 6-HOUR SESSION": "所有者预览 / 6 小时会话",
+      "Temporary Ubuntu desktop is online": "临时 Ubuntu 桌面已启动",
+      "This test machine is reserved for the owner, expires automatically after six hours and stays separate from the public host pool.": "此测试机器仅限所有者访问，六小时后自动结束，且不属于公共主机池。",
+      "Open active desktop": "打开当前桌面"
     }
   }
 }

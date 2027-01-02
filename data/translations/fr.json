@@ -1143,5 +1143,9 @@
   "The session queue is full. Try again later.": "La file des sessions est pleine. Réessayez plus tard.",
   "The session service returned an invalid response.": "Le service de session a renvoyé une réponse invalide.",
   "Could not reach the session service. Check your connection and try again.": "Impossible de joindre le service de session. Vérifiez votre connexion et réessayez.",
-  "Session request accepted. The desktop is not connected yet.": "Demande de session acceptée. Le bureau n’est pas encore connecté."
+  "Session request accepted. The desktop is not connected yet.": "Demande de session acceptée. Le bureau n’est pas encore connecté.",
+  "OWNER PREVIEW / 6-HOUR SESSION": "APERÇU PROPRIÉTAIRE / SESSION DE 6 HEURES",
+  "Temporary Ubuntu desktop is online": "Le bureau Ubuntu temporaire est en ligne",
+  "This test machine is reserved for the owner, expires automatically after six hours and stays separate from the public host pool.": "Cette machine de test est réservée au propriétaire, expire automatiquement après six heures et reste séparée du pool public.",
+  "Open active desktop": "Ouvrir le bureau actif"
 }

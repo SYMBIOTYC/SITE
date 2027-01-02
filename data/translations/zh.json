@@ -1143,5 +1143,9 @@
   "The session queue is full. Try again later.": "会话队列已满。请稍后重试。",
   "The session service returned an invalid response.": "会话服务返回了无效响应。",
   "Could not reach the session service. Check your connection and try again.": "无法连接会话服务。请检查网络连接后重试。",
-  "Session request accepted. The desktop is not connected yet.": "会话申请已受理。桌面尚未连接。"
+  "Session request accepted. The desktop is not connected yet.": "会话申请已受理。桌面尚未连接。",
+  "OWNER PREVIEW / 6-HOUR SESSION": "所有者预览 / 6 小时会话",
+  "Temporary Ubuntu desktop is online": "临时 Ubuntu 桌面已启动",
+  "This test machine is reserved for the owner, expires automatically after six hours and stays separate from the public host pool.": "此测试机器仅限所有者访问，六小时后自动结束，且不属于公共主机池。",
+  "Open active desktop": "打开当前桌面"
 }

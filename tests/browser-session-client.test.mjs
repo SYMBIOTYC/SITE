@@ -11,8 +11,8 @@ const idempotencyKey = "7f7b89f8-9c8a-4b9f-9f3d-1bba2c0e9a61";
 const validSession = {
   id: sessionId,
   status: "queued",
+  createdAt: "2027-01-02T08:45:00.000Z",
   expiresAt: "2027-01-02T09:00:00.000Z",
-  ttlSeconds: 900,
 };
 
 function jsonResponse(body, status = 200) {
@@ -143,6 +143,7 @@ test("successful session responses expose only the public session fields", async
   });
   assert.equal("userKey" in result.session, false);
   assert.equal("workflowRunId" in result.session, false);
+  assert.equal("ttlSeconds" in result.session, false);
 });
 
 test("malformed broker JSON and malformed session payloads fail closed", async () => {

@@ -211,6 +211,9 @@ test("Cloud Runners browser admission flow is covered by a mocked closed Broker"
   assert.ok(browser.includes("def expect_browser_session_admission(page)"));
   assert.ok(browser.includes("page.route(\"https://api.symbiotyc.net/v1/browser-sessions\", broker_mock)"));
   assert.ok(browser.includes("session_creation_disabled"));
+  assert.ok(browser.includes('"createdAt": "2027-01-02T08:45:00.000Z"'));
+  assert.ok(browser.includes('"expiresAt": "2027-01-02T09:15:00.000Z"'));
+  assert.ok(browser.includes("Session request accepted."));
   assert.ok(browser.includes("expect_browser_session_admission(page)"));
 });
 

@@ -41,17 +41,18 @@ function publicSession(session) {
   }
   if (typeof session.id !== "string" || !UUID_PATTERN.test(session.id)
       || !SESSION_STATUSES.has(session.status)
+      || typeof session.createdAt !== "string"
+      || !Number.isFinite(Date.parse(session.createdAt))
       || typeof session.expiresAt !== "string"
       || !Number.isFinite(Date.parse(session.expiresAt))
-      || !Number.isInteger(session.ttlSeconds)
-      || session.ttlSeconds < 60 || session.ttlSeconds > 3600) {
+      || Date.parse(session.expiresAt) <= Date.parse(session.createdAt)) {
     throw new BrowserSessionError("invalid_broker_response", 0);
   }
   return {
     id: session.id,
     status: session.status,
+    createdAt: session.createdAt,
     expiresAt: session.expiresAt,
-    ttlSeconds: session.ttlSeconds,
   };
 }
 

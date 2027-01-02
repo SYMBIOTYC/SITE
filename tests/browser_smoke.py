@@ -601,6 +601,7 @@ def expect_mobile_navigation(page, route: str, click_first_link: bool = False) -
 def expect_browser_session_admission(page) -> None:
     """Exercise the Cloud Runners UI with a mocked, fail-closed Broker response."""
     requests = []
+    post_attempt = 0
     allowed_origin = BASE_URL
 
     def broker_mock(route):
@@ -622,8 +623,25 @@ def expect_browser_session_admission(page) -> None:
             route.fulfill(status=200, headers=headers, body=json.dumps({"ok": True, "authenticated": True}))
             return
         if method == "POST":
+            nonlocal post_attempt
             payload = json.loads(request.post_data or "{}")
             requests.append({"method": method, "body": payload})
+            post_attempt += 1
+            if post_attempt == 1:
+                session = {
+                    "id": "b8d24a5d-1f91-4a5b-9a1b-c4ed9fdb68de",
+                    "status": "queued",
+                    "createdAt": "2027-01-02T08:45:00.000Z",
+                    "expiresAt": "2027-01-02T09:15:00.000Z",
+                    "startedAt": None,
+                    "stoppedAt": None,
+                    "workflowRunId": None,
+                    "lastHeartbeatAt": None,
+                }
+                route.fulfill(status=201, headers=headers, body=json.dumps({
+                    "ok": True, "session": session, "reused": False,
+                }))
+                return
             route.fulfill(status=503, headers=headers, body=json.dumps({"ok": False, "error": "session_creation_disabled"}))
             return
         route.fulfill(status=405, headers=headers, body=json.dumps({"ok": False, "error": "method_not_allowed"}))
@@ -651,13 +669,20 @@ def expect_browser_session_admission(page) -> None:
 
         page.locator("#browser-session-ttl").select_option("1800")
         create.click()
+        page.wait_for_function("""() => document.querySelector('#browser-session-status')?.textContent.includes('Session request accepted.')""")
+        result = page.locator("#browser-session-result")
+        assert result.is_visible(), "A valid Worker session record should render its expiry"
+        assert page.locator("#browser-session-expires").get_attribute("datetime") == "2027-01-02T09:15:00.000Z"
+
+        create.click()
         page.wait_for_function("""() => document.querySelector('#browser-session-status')?.textContent.includes('Session creation is still disabled.')""")
         assert create.is_disabled(), "A 503 admission gate must close the create action"
-        assert not page.locator("#browser-session-result").is_visible(), "A 503 must never render a created session"
-        assert [item["method"] for item in requests] == ["GET", "POST"]
-        payload = requests[-1]["body"]
-        assert payload["ttlSeconds"] == 1800, f"Selected TTL was not submitted: {payload}"
-        assert len(payload["idempotencyKey"]) == 36, f"Missing UUID idempotency key: {payload}"
+        assert not result.is_visible(), "A 503 must never render a created session"
+        assert [item["method"] for item in requests] == ["GET", "POST", "POST"]
+        for item in requests[1:]:
+            payload = item["body"]
+            assert payload["ttlSeconds"] == 1800, f"Selected TTL was not submitted: {payload}"
+            assert len(payload["idempotencyKey"]) == 36, f"Missing UUID idempotency key: {payload}"
         page.screenshot(path=str(OUTPUT_DIR / "cloud-runners-session-admission.png"), full_page=True)
     finally:
         page.unroute("https://api.symbiotyc.net/v1/browser-sessions", broker_mock)
